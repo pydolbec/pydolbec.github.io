@@ -1,0 +1,448 @@
+/* A single reading surface for the story, its illustrations and the decision. */
+body[data-phase]{--gutter:clamp(14px,2.2vw,44px);--spread:min(1660px,100% - 2 * var(--gutter));--jade:#174a40;--ink:#271e16;--cream:#f7ead1;--accent:#884223;--type:clamp(1.25rem,1.48vw,1.55rem);margin:0;padding:0;min-height:100dvh;color:var(--ink);font:1.25rem/1.38 Georgia,serif}
+body[data-phase] footer,.mast header>strong::before,.mast header>strong::after,.mast .budget-head:before,.mast #stamp,body[data-phase] .paper::after,body[data-phase] .paper::before,body[data-phase] button:before,body[data-phase] button:after{display:none}
+.mast{display:flex;align-items:center;width:var(--spread);margin:auto;gap:20px;min-height:clamp(54px,7.6vh,78px);color:#fff3da}
+.mast header,.mast nav.toolbar{display:flex;position:static;align-items:center;justify-content:space-between;padding:0;gap:10px;margin:0;border:0;box-shadow:none;background:transparent;max-width:none;width:auto}
+.mast header{flex:1}.mast header>strong,.mast .budget-head{color:inherit;padding:0;background:none;box-shadow:none;border:none;transform:none;clip-path:none}
+.mast header>strong{font:italic 700 clamp(1.65rem,2.25vw,2.6rem)/1 Georgia,serif;letter-spacing:-.045em}
+.mast .budget-head{display:flex;align-items:center;gap:10px;min-width:0}
+.mast .budget-head span{background:none;font:600 1rem/1.15 system-ui;letter-spacing:0;padding:0;color:#ead5ad;text-transform:none}
+.mast .budget-head strong{font:bold 1.35rem/1.15 Georgia,serif;color:inherit;letter-spacing:0}
+body[data-role=street] .mast .budget-head strong{font-size:1.6rem}
+.mast .toolbar{flex-wrap:nowrap}
+.mast .toolbar button{min-height:38px;border:1px solid transparent;padding:5px 10px;background:none;color:inherit;font:600 1rem/1.2 system-ui;transform:none}
+.mast .toolbar button:hover,.mast .toolbar button[aria-pressed=true]{background:var(--cream);color:#142a25}
+.mast .toolbar button:focus-visible,body[data-phase] button:focus-visible{outline:3px solid #db853f;outline-offset:2px}
+.mast #save-status{padding:4px 6px;font:600 .92rem/1.2 system-ui;color:#ffdc98}
+body[data-phase] main#main{width:var(--spread);margin:0 auto;padding:0 0 8px;max-width:none}
+body #main .paper{margin:auto;box-shadow:0 7px 22px #0004;border:none;color:var(--ink);padding:clamp(14px,1.45vw,30px);background:var(--paper-grain),#f3e3c8;max-width:none;border-radius:3px;animation:none}
+body #main .play{--space:clamp(12px,1.8vh,24px);display:grid;gap:var(--space);padding-block:var(--space);min-width:0;grid-template-columns:minmax(0,1fr)}
+.play .scene-heading,.scene-title,.scene-meta,.play .culture-context,.play .tally{display:flex;align-items:center;gap:16px}
+.play .scene-heading{justify-content:space-between}
+.play .scene-title{min-width:0}
+.play .scene-title time{font:700 clamp(1.25rem,1.65vw,1.7rem)/1 Georgia;color:var(--accent);letter-spacing:.02em}
+.play .scene-heading h1{font:700 clamp(1.75rem,2.8vw,3rem)/1.08 Georgia,serif;margin:0;letter-spacing:-.025em;max-width:none}
+.play .scene-meta{font:500 1rem/1.25 system-ui;color:#644c38;white-space:nowrap}
+.play button[data-context],.paper button.back-link{min-height:32px;display:inline-block;padding:4px 0;margin:0;font:650 1rem/1.2 system-ui;width:auto;color:var(--jade);background:none;box-shadow:none;transform:none;border:none;text-decoration:underline;text-underline-offset:4px}
+#main .play .culture-context{padding:10px 16px;background:#dbe2cb;color:#183f35;margin:0;border:0;border-left:5px solid #29614f}
+#main .play .culture-context .eyebrow,#main .play .culture-context h2,.cash-now .balance-copy{display:none}
+#main .play .culture-context:before{content:'Challenge';font:750 .94rem/1.2 system-ui;letter-spacing:.055em;text-transform:uppercase;color:#245344}
+#main .play .culture-context p{margin:0;max-width:none;font:var(--type)/1.25 Georgia,serif;color:inherit}
+#main .sequence{min-width:0}
+#main .street-page{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:none;border:0;padding:0;margin:0;align-items:start}
+#main .street-page:has(figure:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+#main .street-frame{border:0;margin:0;background:none;position:relative;transform:none;min-width:0;box-shadow:none}
+#main .street-art,#main .standalone{width:100%;height:auto;display:block;outline:2px solid #261f18;outline-offset:-2px;box-shadow:none}
+#main .street-frame figcaption{padding:10px 9px 0 2px;margin:0;background:none;min-height:0;border:none}
+#main .street-frame figcaption p,#main .text-dialogue .line,#main .street-callback p{font:var(--type)/1.24 Georgia,serif;letter-spacing:0;color:#1c1916;padding:0;margin:0;max-width:none}
+#main .street-speaker,#main .text-dialogue b,.background .line b{font:750 .94rem/1.2 system-ui;display:block;letter-spacing:.04em;margin:0 0 5px;color:#8a4429}
+#main .street-callback{margin:8px 0 0;padding:0;border:0;background:none}
+#main .street-callback:first-child{margin:0 0 8px}
+#main .street-callback p{font-size:1.15rem;font-style:italic}
+#main .street-callback .street-speaker{display:inline;margin-right:10px;font-size:.9rem}
+#main .text-dialogue{margin:0;padding:5px 0;background:none;display:grid;gap:12px;border:none}
+#main .text-dialogue .line{background:none;border:none;display:grid;grid-template-columns:215px 1fr;align-items:baseline}
+#main .play .decisions{min-width:0}
+#main .play .tally{flex-wrap:wrap;gap:2px 24px;font:1.06rem/1.3 system-ui;margin-bottom:8px}
+#main .tally span b{margin-left:3px;color:var(--jade)}
+#main .play .cash-now{margin:0;font:500 1.05rem/1.3 system-ui;color:#493626}
+#main .cash-now p{display:inline-block;margin:0 10px 7px 0;max-width:none}
+#main .paper .choices{padding:0;display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin:0;background:none;border:0;box-shadow:none}
+#main .paper .choices:before,#main .paper .choices:after{display:none}
+#main .paper button,dialog button:not(.dialog-close){background:var(--jade);color:#fff6e3;border:0;box-shadow:none;transform:none;text-align:center;font:bold 1.25rem/1.2 Georgia,serif;padding:14px 18px;border-radius:4px;margin:0;min-height:44px}
+#main .paper button:enabled:hover,dialog button:enabled:not(.dialog-close):hover{background:#246957;color:white}
+#main .paper .decisions .choices button[data-choice]{display:flex;flex-direction:column;height:100%;justify-content:center;align-items:flex-start;gap:6px;text-align:left;font:700 var(--type)/1.16 Georgia,serif;border-radius:4px;min-width:0;padding:15px 18px;transition:background-color .12s}
+#main .paper .decisions .choices button[data-choice]:disabled{color:#534638;opacity:1;background:#e6dbc6;border:1px solid #b3a186;filter:none;cursor:not-allowed}
+#main .paper button[data-choice] small{font:500 1.05rem/1.25 system-ui;color:inherit;display:flex;flex-wrap:wrap;gap:3px 12px;padding:0;margin:0!important;opacity:1}
+#main button[data-choice] .cash-change{color:#f9eacc;font:500 1.05rem/1.24 system-ui}
+#main .cash-change b{font:750 1.1rem/1.24 system-ui}
+#main .gain b{color:#b7f3ce}#main .cost b{color:#ffd3aa}
+#main .cash-after{font-weight:500;color:#ebf3e8}
+#main .cash-locked:before,#main button:disabled small:before{content:'Locked';font-weight:750}
+#main .play button[data-context],#main .paper button.back-link{color:var(--jade);padding:4px 6px;background:transparent;min-height:32px;font:650 1rem/1.25 system-ui}
+#main .turn,.end-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#main .turn button,.end-nav button{width:auto;padding:9px 15px;min-height:42px;font:650 1rem/1.2 system-ui}
+#main .turn button:disabled{visibility:hidden}
+#main .turn span{font:600 1rem/1.2 system-ui}
+body #main .play.short{--space:9px}
+#main .short .street-frame figcaption{padding-top:6px}
+#main .short .street-speaker{display:inline;margin-right:7px;font-size:.9rem}
+#main .short .culture-context{padding:7px 12px}
+#main .short .scene-heading h1{font-size:2rem}
+#main .short .decisions .choices button[data-choice]{padding:11px 15px}
+#main .compact .street-page{margin-inline:auto}
+#main .compact.paged .street-page{max-width:clamp(840px,208dvh,100%)}
+#main .replay-note{margin:0 0 6px;padding:5px 12px;gap:10px;font:1rem/1.2 system-ui}
+#main .replay-note p{display:inline;margin-left:10px}#main .replay-note button{min-height:36px;padding:6px 10px}
+#main .paper.result,#main .paper.finale,#main .paper:has(.intro-layout){width:min(100%,1320px);padding:clamp(20px,3vw,56px)}
+#main .paper.result:not(.illustrated){max-width:900px}
+.result.illustrated,.ending-lead,.last-page .coda{display:grid;grid-template-columns:1fr 1fr;gap:14px 4%;align-items:center}
+.last-page .coda{grid-template-rows:auto auto auto 1fr;margin:0;padding:0;border:none}
+.last-page .coda>*{grid-column:1}
+.last-page .coda .still{grid-column:2;grid-row:1/6}
+.result .still,.last-page .still,.ending-lead .ending-art{display:block;width:100%;max-height:64dvh;object-fit:contain;margin:0;border:0;background:transparent}
+.last-page .coda p,.last-page .coda h2{margin:0}
+#main .paper.result p,#main .finale p,.background p,.journal-entry p,#main .intro-layout p,#main .role-card p{font:1.25rem/1.36 Georgia,serif;max-width:none;min-height:0;margin:10px 0}
+#main .result h1,#main .finale h1{font:700 clamp(1.85rem,2.6vw,2.85rem)/1.11 Georgia,serif;margin:8px 0 12px}
+#main .result .cash-receipt,#main .result .culture-context{padding:14px 18px;margin:18px 0;border:0;border-left:4px solid #28554a;background:#e0e4d0;color:#1c4239}
+#main .result .cash-receipt p{font:1.1rem/1.35 system-ui;margin:5px 0}
+#main .result .cash-receipt p:has(b){display:flex;justify-content:space-between;gap:10px}
+#main .result .cash-receipt strong{font-size:1.32rem}
+#main .result .echo{display:block}
+#main .paper .eyebrow{font:750 .95rem/1.2 system-ui;letter-spacing:.055em}
+#main .finale .end-nav{margin-top:15px}
+#main .more-page details{margin:16px 0}#main .more-page summary{font-size:1.15rem}
+#main .finale .end-actions{box-shadow:none;margin:15px 0}
+#main .intro-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:4%;align-items:center}
+#main .intro-layout h1{font-size:clamp(2.3rem,4.1vw,4.25rem);max-width:none;margin:8px 0}
+#main .intro-art{max-height:32dvh;object-fit:contain;box-shadow:none;transform:none;justify-self:end;width:auto;max-width:100%}
+#main .role-grid{margin:18px 0;gap:24px}#main .role-card{display:flex;flex-direction:column;padding:18px 22px;border:none;background:#ebd8b8}
+#main .role-card h2{font-size:1.65rem;margin:6px 0 0}
+#main .role-card p{flex:1;margin:8px 0 12px}
+#main .role-card label{font:600 1rem/1.3 system-ui;margin:0}
+#main .role-card input{font:1.15rem/1.3 system-ui;padding:6px 10px;margin:4px 0 8px;width:100%;height:auto}
+#main .role-card button.secondary{margin-top:8px;background:#28413e}
+#main .role-card button.secondary small{display:inline;margin-left:8px}
+#main .paper:has(.intro-layout)>p{font:1rem/1.2 system-ui;margin:0}
+.background .line{font:1.22rem/1.3 Georgia,serif}
+@media(max-height:800px) and (min-width:940px){
+ #main .paper.result,#main .paper.finale,#main .paper:has(.intro-layout){padding:20px 26px}
+ #main .intro-art{max-height:25dvh}#main .intro-layout h1{font-size:2.6rem}
+ #main .role-card{padding:14px 18px}#main .role-grid{margin:12px 0}
+ #main .intro-layout p,#main .role-card p{font-size:1.18rem;margin:6px 0}
+ #main .role-card h2{display:none}
+ #main .result .cash-receipt{margin:10px 0;padding:9px 12px}
+}
+@media(max-width:939px){
+ body[data-phase]{--gutter:10px;--type:1.2rem}
+ .mast{flex-wrap:wrap;gap:0;padding:5px 0}.mast header{flex:1 1 100%}.mast header>strong{font-size:1.5rem}
+ .mast .budget-head span{display:none}.mast .budget-head strong,body[data-role=street] .mast .budget-head strong{font-size:1.12rem;text-align:right}
+ .mast .toolbar{gap:6px;justify-content:space-between;width:100%}
+ .mast .toolbar button{font-size:.98rem;padding:3px 6px}
+ .mast #save-status{font-size:.8rem}
+ #main .paper .choices{display:flex;flex-direction:column;gap:8px}
+ #main .paper .decisions .choices button[data-choice]{padding:11px 14px}
+ #main .play .scene-heading{gap:5px;flex-wrap:wrap}
+ #main .scene-meta span{display:none}.play .scene-title time{font-size:1.1rem}
+ #main .scene-title{gap:10px}.play .scene-heading h1{font-size:1.5rem}
+ #main .play .culture-context{display:block;padding:7px 10px}
+ #main .play .culture-context:before{font-size:.8rem}
+ #main .play .culture-context p{font-size:1.12rem}
+ #main .street-page,#main .street-page:has(figure:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .street-frame figcaption{padding:7px 0 0}
+ #main .sequence .street-callback:has(+.street-page .street-frame:first-child[hidden]),#main .street-page:has(.street-frame:last-child[hidden])+.street-callback{display:none}
+ #main .text-dialogue .line{display:block}#main .turn{gap:4px}
+ #main .result.illustrated,.ending-lead,.last-page .coda,#main .intro-layout,#main .role-grid{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ #main .result .still,#main .finale .still,#main .ending-lead .ending-art{max-height:32dvh;order:-1;width:auto;max-width:100%}
+ #main .intro-art{display:none}
+ #main .paper .role-card{padding:14px}
+ #main .role-card h2{display:none}
+ #main .paper .intro-layout h1{font-size:2rem}
+ #main .paper .intro-layout p,#main .role-card p{font-size:1.15rem;margin:4px 0 9px}
+ #main .paper:has(.intro-layout),#main .paper.result,#main .paper.finale{padding:15px}
+ #main .paper .end-nav button{font-size:.96rem}
+}
+@media(max-width:619px){
+ #main .street-page,#main .street-page:has(figure:nth-child(6)){grid-template-columns:1fr;max-width:min(100%,49dvh);margin-inline:auto}
+ #main .play{--space:8px}
+ #main .play .scene-meta button{font-size:.94rem}
+ #main .paper button[data-choice] small{font-size:1rem}
+ #main .play .turn{flex-wrap:wrap}
+}
+
+/* Balance the small screens without scaling text. */
+body[data-role=house] .mast .budget-head{max-width:none}
+body[data-role=house] .mast .budget-head span{max-width:none;font-size:1rem}
+body[data-role=house] .mast .budget-head strong{font-size:1.3rem}
+#main .paper .decisions .choices button[data-choice]:disabled{background:#e2d6bf!important;color:#504639!important;border:1px solid #b3a187}
+#main .paper button[data-choice]:disabled small{display:block;color:#504639!important}
+#main .paper button[data-choice]:disabled small:before{content:'Locked · ';color:#774029}
+#main button[data-choice] .cash-after{border-left:1px solid #fffb;padding-left:10px}
+#main .compact .culture-context{padding:5px 10px}
+#main .compact .street-callback{margin-block:4px}
+#main .compact .decisions .choices button[data-choice]{gap:4px;padding:9px 12px}
+#main .compact .decisions button[data-choice] small{font-size:1rem;line-height:1.15;gap:2px 8px}
+#main .compact .street-page{max-width:clamp(990px,180dvh,100%)}
+#main .compact .street-frame figcaption p{line-height:1.17}
+#main .play .turn[hidden]{display:none}
+#main .paper .decisions:focus{outline:none}
+@media(min-width:940px) and (max-height:680px){
+ #main .paper.play.compact{--space:6px}
+ #main .compact .street-frame figcaption p{font-size:1.25rem}
+ #main .compact .scene-heading h1{font-size:1.85rem}
+ #main .compact .decisions .choices button[data-choice]{font-size:1.25rem}
+ #main .compact .street-callback p{font-size:1.1rem}
+ .mast{min-height:48px}
+}
+@media(max-width:939px){
+ body[data-role=house] .mast .budget-head strong{font-size:1rem;line-height:1.1;max-width:45vw}
+ #main .paper.play{--space:9px;padding:10px}
+ #main .play .scene-meta{margin-left:auto}
+ #main .scene-title{display:flex}
+ #main .scene-title h1{font-size:1.4rem}
+ #main .play .culture-context:before{display:inline;margin-right:8px}
+ #main .play .culture-context p{display:inline}
+ #main .play .scene-meta{position:static}
+ #main .paper .decisions .choices button[data-choice]{gap:4px;padding:10px 12px}
+ #main .paper .decisions button[data-choice] small{gap:2px 8px;line-height:1.18;font-size:1rem}
+ #main .cash-now p{font-size:1rem}
+ #main .play .tally{font-size:1rem;gap:4px 10px}
+ #main .play .street-callback p{font-size:1.08rem}
+ #main .paper.result p,#main .finale p{font-size:1.15rem;margin:6px 0}
+ #main .result h1,#main .finale h1{font-size:1.65rem;margin:5px 0 8px}
+ #main .result .cash-receipt,#main .result .culture-context{margin:8px 0;padding:8px 12px}
+ #main .result .cash-receipt p{font-size:1rem;margin:2px 0}
+ #main .paper.result .still,#main .paper.finale .ending-art,#main .paper.finale .still{max-height:27dvh}
+ #main .result .echo{margin:8px 0;padding:7px 10px}
+ #main .paper.play:has(.sequence[hidden]) .scene-heading{display:none}
+ #main .paper.play:has(.sequence[hidden]) .turn{order:-1}
+ #main .paper.play:has(.sequence[hidden]) .turn span{margin-left:auto}
+ #main .paper .replay-note{padding:4px}
+ .mast .toolbar{justify-content:space-between}
+}
+@media(max-width:619px){
+ #main .play .scene-heading{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ #main .play .scene-meta button{font-size:.92rem;max-width:85px;white-space:normal}
+ #main .play .street-page{max-width:min(100%,49dvh)}
+ #main .paper.play{--space:7px}
+ #main .play .street-speaker{display:inline;margin-right:7px}
+ #main .paper.play .scene-heading h1{font-size:1.35rem}
+ #main .play .decisions .choices{gap:6px}
+ #main .play .decisions .choices button[data-choice]{font-size:1.16rem}
+ #main .paper .turn{gap:5px}
+ #main .paper .turn button{padding:8px 12px}
+ #main .paper .turn span{font-size:.96rem}
+}
+@media(max-height:730px) and (max-width:619px){
+ #main .play .street-page{max-width:min(100%,41dvh)}
+ #main .paper .turn button{min-height:37px}
+ #main .paper .decisions .choices button[data-choice]{padding:8px 10px}
+ #main .paper.play.short:has(.sequence[hidden]) .culture-context{display:none}
+ #main .paper.result .still,#main .paper.finale .ending-art,#main .paper.finale .still{max-height:22dvh}
+}
+
+
+#main .result .cash-receipt p.pending{display:block}
+#main .result .cash-receipt p.pending b{white-space:nowrap}
+#main .last-page .coda{grid-template-rows:auto auto auto auto;align-content:center;gap:14px 4%}
+#main .last-page .coda .still{grid-row:1/5}
+#main .last-page .coda .eyebrow{align-self:end}
+#main .last-page .coda h2{align-self:start}
+#main .last-page .coda p{align-self:start}
+#main .trim.result .cash-receipt .before{display:none}
+#main .paper.trim:has(.intro-layout) .intro-layout p.note{display:none}
+#main .paper.trim:has(.intro-layout) .intro-art{max-height:21dvh}
+#main .paper.trim:has(.intro-layout) .role-grid{margin:8px 0;gap:12px}
+#main .paper.trim:has(.intro-layout) .role-card{padding:12px}
+#main .paper.trim:has(.intro-layout) .role-card h2{display:none}
+#main .paper.trim:has(.intro-layout) .role-card button{padding:8px;min-height:41px}
+@media(max-width:939px){
+ #main .trim .intro-copy .eyebrow,#main .trim .role-card button small{display:none}
+ #main .paper.trim .intro-layout h1{font-size:1.65rem;margin-top:0}
+ #main .paper.trim .intro-layout p{margin:0}
+ #main .paper.mini .intro-layout p{display:none}
+ #main .paper.mini .role-card p{margin-bottom:3px}
+ #main .paper.mini:has(.intro-layout) .role-card{padding:9px}
+ #main .paper.mini:has(.intro-layout){padding:10px}
+ #main .paper.mini .role-card label{display:none}
+ #main .paper.mini .role-card input{margin-top:0}
+ #main .paper.trim.result .still{max-height:19dvh}
+ #main .paper.mini.result .still{max-height:15dvh}
+ #main .paper.trim.result .culture-context p,#main .paper.trim.result .result-copy p{font-size:1.09rem;line-height:1.22}
+ #main .paper.trim.result .culture-context strong{font-size:1.14rem}
+ #main .paper.trim.result .result-copy h1{font-size:1.48rem}
+ #main .paper.trim.result .result-copy button{padding:10px}
+ #main .paper.trim.result .result-copy p:has(b){font:1rem/1.24 system-ui}
+ #main .paper.play.short .street-page,#main .paper.play.short.compact .street-page{max-width:min(100%,37dvh)}
+ #main .paper.play.short.compact .street-page{max-width:min(100%,32dvh)}
+ #main .paper.play.short .street-callback p{font-size:1.02rem}
+ #main .paper.play.short .scene-heading h1{font-size:1.28rem}
+ #main .paper.play.short .culture-context p{font-size:1.08rem}
+ #main .paper.play.short .street-frame figcaption p{font-size:1.15rem}
+ #main .paper.play.short .turn{margin:0}
+ #main .paper.play.short .decisions button[data-choice] small{line-height:1.12}
+ #main .paper.play.short .decisions button[data-choice]{padding:8px 10px}
+ #main .paper.play.short .cash-change{line-height:1.12}
+ #main .paper.play.short .cash-now p{margin-bottom:4px}
+}
+
+
+@media(max-width:619px) and (max-height:730px){
+ #main .paper.play.short{padding-block:6px;--space:5px}
+ #main .paper.mini:has(.intro-layout) .intro-layout h1{display:none}
+ #main .paper.mini .role-card button{font-size:1.1rem}
+ #main .paper.mini .role-card p{font-size:1.08rem;line-height:1.2}
+}
+@media(max-width:619px){
+ #main .paper.trim .intro-layout h1{font-size:1.55rem}
+ #main .paper.trim .role-card button.secondary small{display:none}
+ #main .paper.trim .role-card button.secondary{margin-top:6px}
+ #main .paper.trim .role-card button{font-size:1.15rem}
+ #main .paper.trim .role-card p{font-size:1.1rem;line-height:1.22}
+ #main .paper.trim:has(.intro-layout) .role-card{padding:10px}
+ #main .paper.trim .role-card input{margin-block:2px 5px}
+ #main .paper.mini .role-card label{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+
+/* The original environment is painted by atelier.css. Only the controls need a backing. */
+.mast header>strong,.mast .budget-head,.mast .toolbar{padding:6px 12px;border-radius:2px;background:#102322eb;color:#fff2d6}
+.mast header>strong{padding:5px 12px 7px}
+.mast nav.toolbar{padding:0 3px;background:#102322eb}
+@media(max-width:939px){
+ .mast{background:#102322ed;padding:4px 8px}
+ .mast header>strong,.mast .budget-head,.mast nav.toolbar{padding:0;background:transparent}
+}
+@media(min-width:940px){
+ body #main .play.spread{--space:clamp(12px,1.8vh,24px);--rule:clamp(18px,1.85vw,34px);--wrap:clamp(10px,1vw,18px);padding:var(--wrap);grid-template-columns:var(--comic-width,64%) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:0 var(--rule);align-items:start}
+ #main .spread .sequence{display:contents}
+ #main .spread .street-page{grid-column:1;grid-row:1/5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px;max-width:none;align-self:start}
+ #main .spread .street-frame figcaption{padding:5px 3px 0 1px}
+ #main .spread .street-frame figcaption p{font-size:var(--type);line-height:1.18}
+ #main .spread .street-frame .street-speaker{display:inline;margin:0 .55em 0 0;vertical-align:.06em}
+ #main .spread .scene-heading,#main .spread .culture-context,#main .spread .street-callback,#main .spread .decisions{grid-column:2}
+ #main .spread .scene-heading{display:flex;flex-direction:column-reverse;gap:5px;align-items:stretch;margin:0 0 var(--space)}
+ #main .spread .scene-meta{justify-content:space-between;white-space:normal;gap:6px}
+ #main .spread .scene-meta button{padding:0;flex-shrink:0}
+ #main .spread .scene-title{flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+ #main .spread .scene-title h1{font-size:clamp(2rem,2.65vw,3.1rem);line-height:1.06}
+ #main .spread .culture-context{display:block;padding:12px 14px}
+ #main .spread .culture-context:before{display:block;margin-bottom:5px}
+ #main .spread .street-callback{padding:0 4px;margin:var(--space) 0 0}
+ #main .spread .decisions{margin-top:var(--space)}
+ #main .spread .decisions .choices{display:flex;flex-direction:column;gap:10px}
+ #main .spread .decisions .choices button[data-choice]{width:100%;height:auto;padding:clamp(13px,2vh,24px) 16px;gap:7px}
+ #main .spread .tally{column-gap:14px;line-height:1.2}
+ #main .spread .tally strong{display:none}
+ #main .spread .tally button{padding:0}
+ #main .spread .cash-now p{margin-right:0}
+ #main .spread.short{--space:9px;--rule:18px;--wrap:10px}
+ #main .spread.short .scene-heading{gap:2px}
+ #main .spread.short .scene-title h1{font-size:2rem}
+ #main .spread.short .street-page{row-gap:8px}
+ #main .spread.short .culture-context{padding:8px 12px}
+ #main .spread.short .culture-context:before{display:inline;margin-right:8px}
+ #main .spread.short .culture-context p{display:inline;line-height:1.16}
+ #main .spread.short .decisions .choices{gap:7px}
+ #main .spread.short .decisions .choices button[data-choice]{gap:4px;padding:11px 13px}
+ #main .spread.short .decisions .choices button[data-choice] small{line-height:1.14;gap:2px 9px}
+ #main .spread.compact{--type:clamp(1.25rem,min(1.48vw,2.65vh),1.55rem);--space:7px;--rule:14px;--wrap:9px}
+ #main .spread.compact .decisions .choices button[data-choice]{padding:8px 11px}
+ #main .spread.compact .street-frame figcaption{padding-top:3px}
+ #main .spread.compact .street-frame figcaption p{line-height:1.14}
+ #main .spread.compact .scene-meta button{min-height:26px}
+ #main .spread.compact .street-callback p{line-height:1.14}
+}
+
+
+@media(min-width:940px) and (max-height:700px){
+ body:has(.spread) .mast{min-height:44px}
+ body[data-phase] main#main:has(.spread){padding-bottom:4px}
+ #main .spread.compact .street-frame figcaption p{line-height:1.1}
+ body #main .play.spread.compact{padding-block:5px}
+ #main .spread.compact .street-page{row-gap:5px}
+}
+@media(min-width:940px) and (max-width:1100px){
+ #main .spread.compact .decisions .choices button[data-choice]{padding:6px 9px}
+ #main .spread.compact{--space:5px}
+}
+
+#main .play.passage .culture-context:before{content:'Earlier choices'}
+#main .play.passage .decisions p{font:var(--type)/1.3 Georgia,serif;margin:0 0 .65em}
+#main .play.passage .decisions button{font-size:1.08rem;padding:.75rem 1rem}
+.turn-effect{display:block;margin-top:.35em;font: .96em/1.27 system-ui,sans-serif}
+#main .result .turn-effect{font-size:1rem}
+.strategy-result [data-delta]{padding-bottom:.65em;margin-bottom:.5em;border-bottom:1px solid currentColor}
+.strategy-result [data-delta] details,.strategy-result [data-delta] summary{color:inherit;background:transparent}
+.strategy-result [data-delta] ul,.axis-record ul{padding-left:1.1em;margin:.35em 0;line-height:1.4}
+.strategy-result [data-delta] li,.axis-record li{margin:.35em 0}
+.strategy-result [data-delta] p{margin:.35em 0}
+
+.phone-tip{display:none}
+@media (orientation:portrait) and (max-width:619px) and (pointer:coarse){
+ body:not([data-text-view=true]) #main .phone-tip{display:flex;gap:11px;align-items:center;background:#dbe2cb;color:#183f35;border-left:4px solid var(--jade);font:1rem/1.25 system-ui;padding:9px 10px;margin:9px 0}
+ .phone-tip svg{flex:none}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1060px){
+ body[data-phase]{--gutter:8px;--type:1.13rem}
+ body[data-phase] .mast{flex-wrap:nowrap;min-height:44px;gap:12px;padding:2px 9px;background:#102322ed}
+ body[data-phase] .mast header{flex:1;gap:6px}
+ body[data-phase] .mast .toolbar{width:auto;gap:4px}
+ body[data-phase] .mast header>strong,body[data-phase] .mast .budget-head,body[data-phase] .mast nav.toolbar{background:none;padding:0}
+ body[data-phase] .mast header>strong{font-size:1.36rem}
+ body[data-phase] .mast .budget-head span{display:none}
+ body[data-phase] .mast .budget-head strong{font-size:1rem;max-width:26vw}
+ body[data-phase] .mast .toolbar button{padding:3px 7px;font-size:.94rem;min-height:38px}
+ body[data-phase] main#main{padding-bottom:4px}
+ #main .paper.play.paged{padding:9px;--space:6px;gap:6px 14px}
+ #main .paper.play.paged:has(.sequence:not([hidden]) .street-page){
+  grid-template-columns:min(51%,calc((100dvh - 71px)*1.45)) minmax(0,1fr);
+  grid-template-rows:auto auto auto minmax(0,1fr) auto auto;align-items:center;
+ }
+ #main .paper.play.paged .sequence:not([hidden]):has(.street-page),
+ #main .paper.play.paged .street-page,#main .paper.play.paged .street-frame:not([hidden]){display:contents}
+ #main .play.paged :is(.street-art,.standalone){grid-column:1;grid-row:1/7;align-self:center}
+ #main .play.paged:has(.sequence:not([hidden]) .street-page) :is(.scene-heading,.culture-context,.turn,figcaption,.street-callback){grid-column:2}
+ #main .paper.play.paged .scene-heading{display:flex;flex-wrap:nowrap;gap:4px}
+ #main .paper.play.paged .scene-title{gap:8px}
+ #main .paper.play.paged .scene-title time{font-size:.96rem}
+ #main .paper.play.paged .scene-title h1{font-size:1.23rem}
+ #main .play.paged .scene-meta span{display:none}
+ #main .play.paged .scene-meta button{padding:3px 1px;font-size:.92rem}
+ #main .paper.play.paged .culture-context{display:block;padding:6px 9px;line-height:1.12}
+ #main .paper.play.paged .culture-context:before{display:inline;font-size:.78rem;margin-right:6px}
+ #main .paper.play.paged .culture-context p{display:inline;font-size:1.04rem;line-height:1.17}
+ #main .paper.play.paged .street-frame figcaption{grid-row:4;padding:0}
+ #main .paper.play.paged .street-frame figcaption p{font-size:1.17rem;line-height:1.23}
+ #main .play.paged .street-speaker{display:inline;margin-right:7px}
+ #main .play.paged .street-callback{margin:0}
+ #main .play.paged .street-callback p{font-size:1rem;line-height:1.16}
+ #main .play.paged .street-callback:first-child{grid-row:3}
+ #main .play.paged .street-page+.street-callback{grid-row:5}
+ #main .play.paged:has(.sequence:not([hidden]) .street-page) .turn{grid-row:6}
+ #main .paper.play.paged .turn button{padding:6px 11px;min-height:41px}
+ #main .play.paged .sequence[hidden]~.turn{order:-1}
+ #main .paper.play.paged:has(.sequence[hidden]) .scene-heading{display:none}
+ #main .paper.play.paged:has(.sequence[hidden]) .culture-context{display:block}
+ #main .play.paged .decisions .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(154px,100%),1fr));grid-auto-flow:row;gap:7px;align-items:stretch}
+ #main .paper.play.paged .decisions button[data-choice]{padding:9px 10px;font-size:1.07rem;gap:5px}
+ #main .paper.play.paged .decisions button[data-choice] small{font-size:.97rem;line-height:1.16}
+ #main .paper.play.paged .cash-change,#main .paper.play.paged .cash-change b{font-size:.97rem}
+ #main .paper.play.paged .cash-now p{margin:0 0 5px}
+ #main .paper.play.paged .cash-after{padding-left:0;border:0}
+ #main .paper:has(.intro-layout){padding:10px 14px}
+ #main .paper .intro-layout{display:block}
+ #main .intro-layout .intro-art,#main .intro-layout .eyebrow,#main .intro-layout p.note,#main .paper .role-card h2{display:none}
+ #main .paper .intro-layout h1{font-size:1.6rem;margin:0 0 4px}
+ #main .paper .intro-layout p,#main .paper .role-card p{font-size:1.04rem;line-height:1.17;margin:3px 0 6px}
+ #main .paper .role-grid{display:grid;grid-template-columns:1fr 1fr;margin:8px 0;gap:10px}
+ #main .paper .role-card{padding:10px}
+ #main .paper .role-card input{padding:4px 8px;margin:2px 0 6px;font:1rem/1.2 system-ui}
+ #main .paper .role-card button{font-size:1.08rem;min-height:40px;padding:7px}
+ #main .paper.result,#main .paper.finale{padding:10px 15px}
+ #main .paper.result.illustrated,#main .ending-lead,#main .last-page .coda{display:grid;grid-template-columns:1fr minmax(0,35%);gap:6px 15px;align-items:center}
+ #main .paper.result.illustrated .still,#main .ending-lead .ending-art,#main .last-page .coda .still{grid-column:2;grid-row:1;max-height:66dvh;max-width:100%;order:initial;object-fit:contain}
+ #main .last-page .coda .still{grid-row:1/5}
+ #main .ending-lead:not(:has(img)),#main .last-page .coda:not(:has(.still)){display:block}
+ #main .paper.result p,#main .paper.finale p{font-size:1.09rem;line-height:1.2;margin:5px 0}
+ #main .paper.result h1,#main .paper.finale h1{font-size:1.42rem;margin:4px 0 6px}
+ #main .paper.result button[data-next],#main .paper.finale button[data-section]{min-height:41px;padding:7px 12px}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:690px){
+ body[data-phase] .mast header>strong{font-size:1.05rem}
+ #main .paper.play.paged:has(.sequence:not([hidden]) .street-page){grid-template-columns:42% minmax(0,1fr);gap:4px 9px}
+ #main .paper.play.paged .culture-context p{font-size:1rem}
+ #main .paper.play.paged .street-frame figcaption p{font-size:1.1rem}
+}
+
+
+@media (orientation:portrait) and (max-width:360px){
+ body[data-role=house] .mast header>strong{font-size:1.15rem}
+ body[data-role=house] .mast header{flex-wrap:nowrap}
+ body[data-role=house] .mast .budget-head strong{font-size:.94rem;max-width:40vw}
+}
+@media (orientation:landscape) and (max-height:540px) and (max-width:1060px){
+ #main .play.paged .sequence .street-callback:has(+.street-page .street-frame:first-child[hidden]),
+ #main .play.paged .street-page:has(.street-frame:last-child[hidden])+.street-callback{display:none}
+}
+

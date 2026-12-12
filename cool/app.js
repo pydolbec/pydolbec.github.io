@@ -1,0 +1,178 @@
+import {page,background,fitScene,readingPosition,restorePosition} from './reader.js';
+import {houseChallenge,houseReceipt,interlude,streetAfter,bothSides,echo,coda,relationships,rewind,compare,closingStory} from './voices.js';
+import {money,signedMoney,streetChoices,receipt,retrospective,obligations,lines,recordedAction,outcome,turnText} from './street-finance.js';
+import {streetChallenge} from './street-opening.js';
+import {historyWithScores} from './conclusion-model.js';
+import {explanationHTML,mountEndingMap} from './conclusions.js';
+import {houseStanding} from './house.js';
+import {OTS} from './engine.js';
+import {story,OPENING_ART,ACT_ONE_ART,STREET_ART,HOUSE_ART,HOUSE_END_ART} from './content.js';
+import {environmentFor} from './environments.js';
+import {saveKey,readSave,inspectSave,saveGame,createSessionStorage} from './saves.js';
+import {panels} from './panels.js';
+import {imageSize} from './images.js';
+
+const main=document.getElementById('main'),stamp=document.getElementById('stamp'),dialog=document.getElementById('dialog');
+let state=null,phase='intro',textMode=false,returnFocus=null;
+const storage=createSessionStorage(()=>window.localStorage);
+textMode=storage.getItem('ots-text-view')==='true';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+
+let branch=null,expectedSave,pendingStart;
+function resumeRole(role){
+ const snapshot=storage.getItem(saveKey(role)),old=saved(role);
+ if(!old)return false;
+ expectedSave=snapshot;state=old.state;phase=old.phase;render();return true;
+}
+const opposite=role=>role==='street'?'house':'street';
+function banner(){
+ if(!branch)return '';
+ const {original,index}=branch,h=original.history[index];
+ return '<section class="replay-note"><div><strong>Original · '+h.year+'</strong><p>'+esc(recordedAction(original,h))+'</p></div><button data-return="1">Return to original</button></section>';
+}
+function fork(index){
+ const original=branch?.original||state, next=rewind(original,index);
+ branch={original,index};state=next;scene();
+}
+function actions(){
+ if(branch)return '<div class="choices"><button data-return="1">Return to original</button><button data-fork="'+branch.index+'">Try that decision again</button></div>';
+ const other=opposite(state.role),old=saved(other);
+ return '<div class="end-actions"><button data-replay="1">Replay from a decision</button><p>Your saved ending stays here. Play another route and compare the two.</p><h2>Now sit on the other side of the table</h2><p>Play the decade as '+(other==='street'?'the street designer':'the chair of Maison Vauclair')+'. Look for decisions from this story as you go.</p><button data-switch="'+other+'">'+(old?(old.state.finished?'View the other ending':'Resume the other story'):other==='street'?'Build a streetwear label':'Take the chair at Vauclair')+'</button></div>';
+}
+function switchSide(role){
+ if(resumeRole(role))return;
+ pendingStart=storage.getItem(saveKey(role));
+ if(role==='street'){openDialog('Name your streetwear label','<label for="other-name">Label name</label><input id="other-name" maxlength="24" value="Night Shift"><div class="dialog-actions"><button data-new-label="1">Begin in 2010</button></div>');return}
+ start(role,undefined,pendingStart);
+}
+
+function saved(role){return storage?readSave(storage,role):null}
+function persist(){
+ if(!branch&&state){
+  const next=saveGame(storage,state,phase,expectedSave);
+  if(next===false){
+   intro();
+   openDialog('Your story changed in another tab','<p>The newer save is safe. Close this message and choose Continue to pick up where the other tab left off.</p>');
+   return false;
+  }
+  expectedSave=next;
+ }
+ document.getElementById('save-status').textContent=branch?'Replay · original kept':storage.sessionOnly?'Session only — keep this tab open':state?'Saved in this browser':'Two perspectives. Your own path.'}
+function sync(){
+ document.body.dataset.phase=phase;document.body.dataset.textView=String(textMode);document.body.dataset.role=state?.role||'';
+ const scene=phase==='after'?story.scenes[state.history.at(-1).scene]:state?.current?story.scenes[state.current]:null;
+ document.body.dataset.environment=environmentFor(state,scene);
+ document.getElementById('budget-head').hidden=!state;
+ document.getElementById('home').hidden=!state;document.getElementById('home').textContent=branch?'Leave replay':'Menu';document.getElementById('journal').hidden=!state;
+ document.getElementById('reading').setAttribute('aria-pressed',String(textMode));document.getElementById('reading').textContent=textMode?'Comic view':'Text view';document.getElementById('save-status').hidden=!storage.sessionOnly;document.getElementById('journal').textContent='Journal';
+ if(state){document.getElementById('budget-label').textContent=state.role==='house'?'Cultural relevance':'Budget';document.getElementById('budget-value').textContent=state.role==='house'?(phase==='ending'?(state.resources.co<6?'No longer cool':'Culturally relevant'):houseStanding(state.resources).label):money(state.resources.$)}
+ stamp.textContent=scene?.year||'2010–2020';
+}
+function finishRender(){if(persist()===false)return false;sync();fitSheet();const h=main.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo({top:0,behavior:'instant'})}
+function intro(){
+ branch=null; state=null;phase='intro';
+ const street=saved('street'),house=saved('house');
+ const issues=['street','house'].map(role=>inspectSave(storage,role).issue).filter(Boolean);
+ const resume=(s,role)=>s?`<button class="secondary" data-resume="${role}">Continue ${role==='street'?esc(s.state.name):'Maison Vauclair'}<small>${s.state.finished?'2020 · Your ending':s.state.year+' · '+s.state.history.length+' scene'+(s.state.history.length===1?'':'s')+' completed'}</small></button>`:'';
+ main.innerHTML=`<section class="paper"><div class="intro-layout"><div class="intro-copy"><div class="eyebrow">Who Owns Cool? · 2010–2020</div><h1>Whose story will you play?</h1><p>A print from a basement studio turns up on a Paris runway. Play the next decade from either side.</p><p class="note">20–30 minutes per story · Each saves separately.</p></div><img class="intro-art" src="${OPENING_ART[0]}" ${imageSize(OPENING_ART[0])} alt="Two designers printing shirts in their basement studio"></div>${issues.map(message=>`<p class="save-warning" role="status">${esc(message)}</p>`).join('')}<aside class="phone-tip"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="3"/><path d="M24 12v16M5 9Q13 -2 24 8M24 2v6h-6"/></svg><span><strong>Turn your phone sideways</strong> to see the artwork and dialogue side by side.</span></aside><div class="role-grid"><section class="role-card"><div class="eyebrow">The street designer</div><h2>Build your label</h2><p>Can you build a name in Paris and still make clothes your friends want to wear?</p><label for="name">Name your streetwear label</label><input id="name" value="${esc(street?.state.name||'Night Shift')}" maxlength="24" autocomplete="off"><button data-start="street">Start your label</button>${resume(street,'street')}</section><section class="role-card"><div class="eyebrow">Maison Vauclair</div><h2>Lead the house</h2><p>You chair a 160-year-old fashion house. Can you win over younger buyers and keep the clients who built Vauclair?</p><button data-start="house">Lead Vauclair</button>${resume(house,'house')}</section></div><p><a href="./endings.html">Explore endings · spoilers</a></p></section>`;
+ finishRender();
+}
+
+
+
+function scene(){
+ if(state.finished)return ending();
+ phase='scene';
+ main.innerHTML=banner()+page(state,saved(opposite(state.role))?.state,textMode);
+ finishRender();fitScene(main);
+}
+
+function after(){
+ phase='after';
+ const h=state.history.at(-1),image=interlude(state,h,textMode);
+ main.innerHTML=banner()+'<section class="paper result'+(image?' illustrated':'')+'"><div class="result-copy"><div class="eyebrow">'+h.year+' · '+esc(story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(state,h))+'</h1><p class="outcome">'+turnText(state,h)+'</p>'+streetAfter(state,h)+(state.role==='house'?houseReceipt(state,h):receipt(state,h))+'<button data-next>'+ (state.finished?'See your ending':'Next scene →')+'</button></div>'+image+'</section>';finishRender();
+}
+function render(){if(!state)return intro();if(phase==='after')return after();if(state.finished)return ending();scene()}
+function openDialog(title,body){returnFocus=document.activeElement;dialog.scrollTop=0;dialog.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="dialog-close" data-close>Close</button></div>${body}`;dialog.showModal();dialog.querySelector('[data-close]').focus()}
+function closeDialog(){dialog.close();returnFocus?.focus()}
+function recap(show){
+ main.querySelector('.recap-book').hidden=!show;
+ main.querySelector('.ending-explorer').hidden=show;
+ document.getElementById('map-recap').textContent=show?'Explore endings':'Story recap';
+ window.scrollTo({top:0,behavior:'instant'});
+}
+document.getElementById('map-recap').addEventListener('click',()=>recap(main.querySelector('.recap-book').hidden));
+document.getElementById('map-back').addEventListener('click',()=>main.querySelector('.ending-lead [data-section=last]').click());
+function journal(){const canFork=state.finished&&!branch;openDialog('Decision journal',`<p>${esc(state.name)} · ${state.history.length} scene${state.history.length===1?'':'s'} · ${state.role==='house'?'Cultural relevance: '+esc(houseStanding(state.resources).label):money(state.resources.$)+' available'}</p>${canFork?'<p>Choose a starting point. The original stays saved. Your replay lasts until you leave it or reload.</p>':''}${obligations(state)}${state.history.length?state.history.map(h=>`<article class="journal-entry"><div class="eyebrow">${h.year} · ${esc(story.scenes[h.scene].title)}</div><h3>${h.transition?"Story event":"Decision"} · ${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.finance?`<p class="journal-balance">${signedMoney(h.finance.after-h.finance.before)} · ${money(h.finance.after)} remaining</p>${lines(h)}`:''}${canFork&&!h.transition?'<button data-fork="'+state.history.indexOf(h)+'">Replay from here</button>':''}</article>`).join(''):'<p>Your first decision is still ahead of you.</p>'}`)}
+function start(role,name,snapshot){expectedSave=snapshot;branch=null;state=OTS.init(story,role,name||'Night Shift');phase='scene';scene()}
+function requestStart(role){pendingStart=storage.getItem(saveKey(role));const name=document.getElementById('name').value.trim().slice(0,24)||'Night Shift';if(inspectSave(storage,role).exists){openDialog('Start a new story?',`<p>This replaces the saved ${role==='street'?'streetwear':'house'} story in this browser. The other role’s story stays saved.</p><div class="dialog-actions"><button data-confirm-start="${role}" data-name="${esc(name)}">Start a new story</button><button data-close>Keep my saved story</button></div>`)}else start(role,name,pendingStart)}
+main.addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b||b.disabled||(event.detail>1&&!b.dataset.step))return;
+ try{
+  if(b.dataset.showMap){recap(false);return}
+  if(b.dataset.section){
+   const dest=b.dataset.section;if(dest==='more')recap(!!branch);
+   for(const [k,cls] of Object.entries({lead:'ending-lead',last:'last-page',more:'more-page'}))main.querySelector('.'+cls).hidden=k!==dest;
+   fitSheet();main.querySelector('.'+({lead:'ending-lead',last:'last-page',more:'more-page'})[dest]+' button')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
+  }else if(b.dataset.context)openDialog(story.scenes[state.current].title,background(state,saved(opposite(state.role))?.state,textMode));
+  else if(b.dataset.step)fitScene(main,Number(b.dataset.step));
+  else if(b.dataset.replay)journal();
+  else if(b.dataset.return&&branch){state=branch.original;branch=null;ending()}
+  else if(b.dataset.fork!==undefined)fork(Number(b.dataset.fork));
+  else if(b.dataset.switch)switchSide(b.dataset.switch);
+  else if(b.dataset.start)requestStart(b.dataset.start);
+  else if(b.dataset.resume){resumeRole(b.dataset.resume)}
+  else if(b.dataset.transition&&phase==='scene'){
+   const available=OTS.choices(story,state).filter(c=>c.available);
+   if(available.length!==1||available[0].id!==b.dataset.transition)return;
+   const candidate=structuredClone(state);OTS.choose(story,candidate,b.dataset.transition);state=candidate;scene()
+  }
+  else if(b.dataset.choice&&phase==='scene'){const candidate=structuredClone(state);OTS.choose(story,candidate,b.dataset.choice);state=candidate;after()}
+  else if(b.hasAttribute('data-next')&&phase==='after')scene();
+  else if(b.hasAttribute('data-reset'))intro();
+ }catch(error){openDialog('The next step could not be completed',`<p>Your current story remains in this tab. Close this message to try again, or return to the menu.</p><p class="note">${esc(error.message)}</p>`)}
+});
+dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fork!==undefined){closeDialog();fork(Number(b.dataset.fork))}else if(b.dataset.newLabel){const name=document.getElementById('other-name').value.trim().slice(0,24);closeDialog();start('street',name,pendingStart)}else if(b.dataset.confirmStart){const role=b.dataset.confirmStart,name=b.dataset.name;closeDialog();start(role,name,pendingStart)}else if(b.hasAttribute('data-close'))closeDialog()});
+document.getElementById('home').addEventListener('click',intro);
+document.getElementById('journal').addEventListener('click',journal);
+document.getElementById('reading').addEventListener('click',()=>{
+ const mark=readingPosition(main);
+ textMode=!textMode;
+ try{storage?.setItem('ots-text-view',String(textMode))}catch{}
+ if(phase==='ending'){
+  // Leave the current page, open details, replay and interactive strategy map mounted.
+  const lead=main.querySelector('.ending-lead');
+  if(textMode)lead.querySelector('.ending-art')?.remove();
+  else lead.insertAdjacentHTML('beforeend',streetEndingArt(OTS.ending(story,state)));
+  main.querySelector('.last-page .coda').outerHTML=coda(state,textMode);
+  sync();
+  if(main.querySelector('.more-page').hidden)fitSheet();
+  return;
+ }
+ render();restorePosition(main,mark);
+});
+main.addEventListener('error',event=>{
+ const img=event.target;if(!(img instanceof HTMLImageElement)||img.dataset.failed)return;
+ img.dataset.failed='true';img.hidden=true;const label=document.createElement('p');label.className='art-status';label.textContent='Illustration unavailable. The story continues below.';
+ const frame=img.closest('.street-art');if(frame){frame.classList.add('art-unavailable');frame.append(label)}else img.after(label);
+},true);
+// Every transition is already saved. A departing stale tab must not rewrite a newer save.
+
+
+
+
+
+function streetEndingArt(e){if(textMode)return '';const art=state.role==='street'?STREET_ART.endings[e.title]:HOUSE_END_ART[e.artKey||e.title];return art?`<img class="ending-art" src="${art.src}" ${imageSize(art.src)} alt="${esc(art.alt)}">`:''}
+function ending(){phase='ending';const e=OTS.ending(story,state);stamp.textContent='2020';main.innerHTML=`<section class="paper finale"><div class="ending-lead"><div><div class="eyebrow">2020 · Your ending</div><h1>${esc(e.title)}</h1><p><strong>${esc(e.position)}</strong></p><p>${esc(closingStory(state,e))}</p><button data-section="last">After your last decision →</button></div>${streetEndingArt(e)}</div><div class="last-page" hidden>${coda(state,textMode)}<div class="end-nav"><button data-section="lead">← Ending</button><button data-section="more">Compare &amp; replay →</button></div></div><div class="more-page" hidden><details class="ending-explorer" open><summary>Explore other strategy mixes and endings</summary><div id="ending-map"></div></details><section class="recap-book" hidden><button class="back-link" data-show-map="1">← Explore endings</button>${branch?compare(branch.original,state,branch.index):''}${bothSides(state,saved(opposite(state.role))?.state)}${actions()}${explanationHTML(state)}${relationships(state)}<details><summary>Agreements and consequences</summary>${e.changes.map(x=>`<p>${esc(x)}</p>`).join('')}</details>${state.role==='street'?retrospective(state):''}<p class="event">${esc(e.market)}</p><details><summary>All your decisions and their effects</summary><p>Each line shows what changed that turn. A change can also come from an earlier decision, such as a payment arriving or a past partnership bringing buyers back.</p><p>${esc(Object.entries(e.resources).map(([k,v])=>({cr:'Street recognition',cm:'Fashion recognition',st:'Status',au:'Creative freedom',ex:'Exclusivity',co:'Cultural relevance',ct:'Control','$':'Budget'}[k]||k)+': '+(k==='$'?money(v):v)).join(' · '))}</p><ol class="log">${historyWithScores(state).map(h=>`<li><b>${h.year} · ${h.transition?"Story event · ":""}${esc(recordedAction(state,h))}</b><br>${turnText(state,h)}${h.changes.length?`<br><strong>${esc(h.changes.join(" · "))}</strong>`:""}</li>`).join('')}</ol>${state.role==='house'?'<p>When new designers joined the house, who kept the final say?</p>':''}</details><div class="choices"><button data-reset="1">Back to menu</button></div></section></div></section>`;if(finishRender()===false)return;stamp.textContent='2020';mountEndingMap(document.getElementById('ending-map'),branch?.original||state,{played:branch?state:null});if(branch&&typeof window.innerWidth==='number')main.querySelector('[data-section=more]').click()}
+
+function fitSheet(){
+ if(typeof window.innerWidth!=='number'||phase==='scene')return;
+ const sheet=main.querySelector('.paper');if(!sheet)return;
+ sheet.classList.remove('trim','mini');
+ if(sheet.getBoundingClientRect().bottom>window.innerHeight-9)sheet.classList.add('trim');
+ if(sheet.getBoundingClientRect().bottom>window.innerHeight-9)sheet.classList.add('mini');
+}
+let refresh;
+window.addEventListener('resize',()=>{clearTimeout(refresh);refresh=setTimeout(()=>phase==='scene'?fitScene(main):fitSheet(),90)});
+intro();
