@@ -1,7 +1,7 @@
 import {OTS} from './engine.js';
 import {HOUSE_ART} from './content.js';
 
-const team=[
+export const team=[
  ['Nora','Marketing','Can I show the stores that new customers will buy the clothes?'],
  ['André','Strategy','What will our private clients still come to us for?'],
  ['Colette','Workshop','Who will cut the samples while we finish the orders we already have?']
@@ -9,7 +9,7 @@ const team=[
 const speakerNames=Object.fromEntries(team.map(([name,job])=>[job.toUpperCase()+' DIRECTOR',name+' · '+job]));
 export const speaker=label=>speakerNames[label]||label;
 export const isMeeting=id=>id==='h-coalition'||id==='h-board-review';
-const head=i=>'<span class="portrait portrait-'+i+'" aria-hidden="true"><img alt="" src="'+HOUSE_ART['h-coalition'].src+'"></span>';
+export const head=i=>'<span class="portrait portrait-'+i+'" aria-hidden="true"><img alt="" src="'+HOUSE_ART['h-coalition'].src+'"></span>';
 const picked=(s,k)=>s.history.some(h=>h.choice===k);
 export function directors(s,textMode,first=false){
  const lines=first ? [

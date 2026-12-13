@@ -1,5 +1,6 @@
 import {consequence} from './consequences.js';
 import {period} from './reviews.js';
+import {boardCard} from './presence.js';
 import {votePanel,isMeeting} from './directors.js';
 import {story} from './content.js';
 import {OTS} from './engine.js';
@@ -23,7 +24,7 @@ export function page(s,other,text){
  const tally=isMeeting(sc.id)?votePanel(s,text):'';
  const options=s.role==='street'?streetChoices(s,choices):'<div class="choices">'+choices.map(c=>'<button data-choice="'+c.id+'" '+(c.available?'':'disabled')+'><span>'+esc(c.l)+'</span>'+(c.available?'':'<small>'+esc(c.unavailableReason)+'</small>')+'</button>').join('')+'</div>';
  return '<section class="paper play'+(tally?' meeting':'')+'"><div class="scene-heading"><div class="scene-title"><time>'+sc.year+'</time><h1>'+esc(tally?(sc.id==='h-coalition'?'Sharing control':'Opening the search'):sc.title)+'</h1></div><div class="scene-meta"><span>'+(tally?'Board meeting':esc(s.name))+' · Decision '+(s.history.filter(h=>!h.transition).length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div>'+
- houseChallenge(s)+streetChallenge(s)+'<div class="sequence">'+stage+'</div><section class="decisions" aria-label="Your decision">'+tally+options+'</section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next</button></nav></section>';
+ houseChallenge(s)+streetChallenge(s)+'<div class="sequence">'+stage+'</div><section class="decisions" aria-label="Your decision">'+(tally||boardCard(s,text,'decision'))+options+'</section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next</button></nav></section>';
 }
 // Match dialogue in reading order, including extra lines before or after the art.
 // A panel without dialogue can share a text page, so keep its exact return page.
