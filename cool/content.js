@@ -1317,7 +1317,7 @@ export const story = {
             "cm": 1,
             "cr": 0
           },
-          "o": "Your portrait runs next to the collection. The editor calls you a designer by name. Maya leaves a copy of the magazine on your desk without comment.",
+          "o": "Your portrait runs next to the collection. Maya leaves the magazine open on your desk. The editor named you alone.",
           "id": "name.1",
           "finance": {
             "reason": "No incremental cash movement is modeled for this decision.",
@@ -3957,7 +3957,7 @@ export const story = {
             "cr": 1,
             "$": 1
           },
-          "o": "Customers order directly from the four labels online during fashion week.",
+          "o": "The four labels promote their collections together online. Orders come in for all four during fashion week.",
           "f": "joint_drop",
           "finance": {
             "reason": "Net online sales",
@@ -5114,7 +5114,7 @@ export const story = {
       "id": "h-coalition",
       "role": "house",
       "year": 2017,
-      "title": "Before the negotiation",
+      "title": "Sharing control",
       "location": "Vauclair boardroom",
       "setup": "A street label has proposed a collaboration. Before you can negotiate terms, Vauclair needs an agreement on what you can offer.",
       "dialogue": [
@@ -5331,7 +5331,7 @@ export const story = {
         ],
         [
           "YOU",
-          "Last time I saw two pictures like that, it was a shirt from a basement studio. Get me the artist’s number."
+          "This reminds me of that shirt from the basement studio. Get me the artist’s number."
         ]
       ],
       "choices": [
@@ -5615,7 +5615,7 @@ export const story = {
                 "partner_refused",
                 "partner_terms_reviewed"
               ],
-              "outcome": "Maya folds the contract. “You got the cover. I stayed because we agreed to decide together. I’m not selling that.” No money changes hands."
+              "outcome": "Maya folds the contract. “You got the headline and the cover. I finally have a vote. I’m keeping it.” No money changes hands."
             }
           ],
           "finance": {
@@ -5737,7 +5737,7 @@ export const story = {
       "role": "house",
       "year": 2018,
       "act": 3,
-      "title": "The hiring vote",
+      "title": "The menswear shortlist",
       "location": "Boardroom",
       "setup": "The menswear director is leaving. The board must approve an interview with the streetwear designer. You make the appointment.",
       "dialogue": [

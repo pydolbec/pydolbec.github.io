@@ -100,7 +100,7 @@ const OTS = (() => {
     earlier('co',1,'Public credit',s.flags.archive_dialogue?'The skateboard makers you credited share the corrected poster.':'The skate designer you paid speaks up for you.');
    if(id==='h-final-rope.3'){
     if(did('h-monogram.1'))earlier('co',-1,'Double standard','Skaters repost your demand that they stop using Vauclair’s initials. They ask why the artist deserves less protection.');
-    else if(did('h-street-look.1'))earlier('co',-1,'Hoodie dispute','Skaters post the old hoodie comparison alongside the poppy. A second dispute costs you their trust.');
+    else if(did('h-street-look.1'))earlier('co',-1,'Hoodie dispute','Skaters post the old hoodie comparison alongside the poppy. Another dispute costs you their trust.');
    }
    if(id==='h-sweatshirt.1'&&(did('h-street-look.2')||s.flags.archive_dialogue))earlier('co',1,'Guest designers','Designers you worked with bring their own customers to the launch.');
    if(id==='h-bomber.1'&&s.flags.shared_outlet_identity)earlier('ex',-1,'Outlet logo','Two retailers cut orders over your discount logo.');
@@ -197,7 +197,7 @@ const OTS = (() => {
    if(chosen('h-collab.2'))changes.push('Streetwear became part of the main collection, with both creative teams sharing decisions.');
    if(chosen('h-collab.3'))changes.push('You declined the deal. A rival signed the label and attracted younger buyers.');
    if(f.hired){
-    changes.push(f.joint_council?'The workshop team and the new designer now decide together which clothes to produce.':f.director_mandate?'The new director approves the designs. Vauclair paid to train the workshop team.':f.atelier_veto?'The workshop team has the final say on the clothes.':'The new designer joined, but the house’s existing leaders still set the rules.');
+    changes.push(f.joint_council?'The workshop and the new designer sign together for Vauclair.':f.director_mandate?'The new director signs for Vauclair. The house paid to train the workshop team.':f.atelier_veto?'The workshop signs off on designs for Vauclair.':'The new designer joined, but the house’s existing leaders still set the rules.');
     if(chosen('h-story.2'))changes.push('You funded scholarships and invited students from more schools to apply.');
    }else if(chosen('h-stake.1'))changes.push('The house purchased majority control of an independent label. Its founders now answer to the house.');
    else if(chosen('h-stake.2'))changes.push('The house bought a smaller stake in the label; its founders kept creative control.');

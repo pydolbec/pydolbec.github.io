@@ -174,6 +174,7 @@ export function action(s,id,base){
   const prior=index<0?s.history:s.history.slice(0,index);
   return prior.some(h=>h.scene==='no-offer'||h.choice==='funding-crisis.3')?'Keep joint ownership and rule out a takeover':'Keep joint ownership. Rule out a takeover or the Vauclair job';
  }
+ if(id==='off-calendar.2'&&s.flags.exclusive_distribution)return 'Join the online sale through your distributor';
  if(id==='offer.2'&&s.flags.rights_preserved)return 'Honour the agreement and stay independent';
  if(id==='outside-deal.1'&&picked('off-calendar.1'))return 'Expand your shared showroom to include more labels';
  if(id==='no-offer.2'&&picked('funding-crisis.3'))return 'Take another paid job while the label is on hold';
@@ -187,6 +188,7 @@ export function recordedAction(s,h){
  return action(s,h.choice,h.label);
 }
 export function outcome(s,h){
+ if(h.choice==='off-calendar.2'&&s.flags.exclusive_distribution)return 'All four labels promote the sale online. Your distributor handles orders for your collection.';
  if(h.choice==='paris.1'&&s.flags.credible_runway)return 'A fashion daily praises the show. Two buyers place orders after the fittings.';
  if(h.choice==='collab.1')return h.outcome+((s.flags.rafi_partner||s.flags.shared_credit||s.flags.collective_credit)?' Another season would need your partners’ approval.':' You and Vauclair would both have to agree to another season.');
  if(h.choice==='showroom-selection.3'&&s.flags.cd)return h.outcome+' Vauclair asks to review your next design after a buyer complains about the draw.';

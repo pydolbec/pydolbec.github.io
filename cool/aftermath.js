@@ -1,3 +1,4 @@
+import {jointAuthority} from './mandate.js';
 import {customerQuotes,shopTalk} from './customers.js';
 import {OTS} from './engine.js';
 import {story} from './content.js';
@@ -117,6 +118,9 @@ export function feedback(s,text){
   if(h.scene==='h-workshop'&&s.flags.board_veto)impact=(impact?impact+' ':'')+'This replaces the board’s 2017 veto over designs.';
   if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
   if(h.scene==='h-hire'&&!s.flags.hired)impact=s.flags.board_veto?'Under your 2017 rule, the board must approve the new director’s designs.':'You left final design approval with the new director.';
+  if((h.scene==='h-hire'||h.scene==='h-workshop')&&jointAuthority(s)){
+   impact=h.scene==='h-hire'&&s.flags.hired?'Your partner still has a vote on the joint line.':jointAuthority(s);
+  }
   if(h.carry && ['h-story','h-drops'].includes(h.scene)){
    const notes={
     '2016 trial':'Buyers from the 2016 trial came back.',

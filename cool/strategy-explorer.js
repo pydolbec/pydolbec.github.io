@@ -12,7 +12,14 @@ import {story} from './content.js';
 import {strategyChoices,pathForState} from './strategy-profile.js';
 
 const scene=id=>id.split('.')[0];
-export function differences(a,b){
+export function differences(a,b,original,alternative){
+ // A forced event and a voluntary answer can share an ID. Preserve the
+ // strategy search metric when matching examples without played histories.
+ const switched=new Set();
+ if(original&&alternative){
+  const automatic=new Set(original.history.filter(h=>h.transition).map(h=>h.choice));
+  for(const h of alternative.history)if(automatic.has(h.choice)!==!!h.transition)switched.add(h.scene);
+ }
  const old=new Map(a.choices.map(id=>[scene(id),id])),now=new Map(b.choices.map(id=>[scene(id),id]));
  // A scene may be scheduled in different slots on different paths.
  // Keep the recorded order and insert alternative-only scenes immediately
@@ -22,7 +29,7 @@ export function differences(a,b){
   if(!old.has(k))extra.push(k);
   else if(extra.length)order.splice(order.indexOf(k),0,...extra.splice(0));
  }
- return order.concat(extra).filter(k=>old.get(k)!==now.get(k)).map(k=>({scene:k,from:old.get(k),to:now.get(k)}));
+ return order.concat(extra).filter(k=>old.get(k)!==now.get(k)||switched.has(k)).map(k=>({scene:k,from:old.get(k),to:now.get(k)}));
 }
 // Try changing one action while keeping the player's remaining choices intact.
 // A cheaper option may remove a later crisis, or change who can be hired.

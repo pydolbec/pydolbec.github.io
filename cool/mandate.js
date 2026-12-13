@@ -25,7 +25,15 @@ const investment={
 export function terms(s,id){
  return rivalWeek(s)?investment[id]:meetingOptions[id];
 }
+export function jointLine(s){return picked(s,'h-collab.2')}
+export function jointAuthority(s){
+ if(!jointLine(s))return '';
+ const f=s.flags;
+ const signer=f.joint_council?'The workshop and director sign together for Vauclair.':f.atelier_veto?'The workshop signs for Vauclair.':'The director signs for Vauclair.';
+ return signer+' Your partner must also approve the joint line.';
+}
 export function houseLines(s,lines){
+ if(s.current==='h-workshop'&&jointLine(s))return lines.map(([who,say])=>[who,who==='YOU'?'Our partner still signs off on the joint line. Who signs for Vauclair? One of you, or both?':say]);
  if(s.current==='h-workshop'&&s.flags.board_veto)return lines.map(([who,say])=>[who,who==='YOU'?'The board can give up its veto. If we pay for training, could you sign together? Or should one of you decide?':say]);
  const veteran=picked(s,'h-hire.2');
  if(s.current==='h-drops')return [
@@ -46,7 +54,7 @@ export function houseLines(s,lines){
  if(s.current==='h-hire'&&s.flags.restricted_mandate){
   return [['HR DIRECTOR',chosen?'You asked for two candidates. Here are the portfolios of our workshop veteran and the couture designer.':'The board turned down your request. We have two candidates left.'],...lines.slice(1,4),['HR DIRECTOR',chosen?'I’ll let the independent designer know you decided against an interview.':'I’ll tell the independent designer why the board declined the interview.']];
  }
- if(s.current==='h-hire')return lines.map(([who,words])=>[who,words.replace('The board has agreed that we can hire this designer.','Last year’s agreement let us interview him. The appointment is yours.').replace('The board has approved an outsider and funded workshop support.','The board approved his interview and agreed to train the workshop team.')]);
+ if(s.current==='h-hire')return lines.map(([who,words])=>[who,words.replace('The board has agreed that we can hire this designer.','Last year’s vote let us interview the streetwear designer. The appointment is yours.').replace('The board has approved an outsider and funded workshop support.','The board approved his interview and agreed to train the workshop team.')]);
  if(s.current==='h-collab'&&s.flags.board_veto)return lines.map(([who,words])=>[who,words.startsWith('The board must approve')?'You gave our board the final say. Will the founder accept that for one season?':words]);
  return lines;
 }

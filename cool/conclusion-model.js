@@ -1,3 +1,4 @@
+import {jointAuthority} from './mandate.js';
 import {OTS} from './engine.js';
 import {story} from './content.js';
 
@@ -39,10 +40,10 @@ export const explanations={
     "text": "You gave a younger audience a reason to visit. Some private clients stopped seeing a Vauclair piece as something few other people could own."
   },
   "New fans, old rules": {
-    "text": "The collection drew younger buyers and kept its prestige. Vauclair’s established leadership kept the final say."
+    "text": "The collection drew younger buyers and kept its prestige. Vauclair’s established leadership still decides which designs the house will approve."
   },
   "A new creative order": {
-      "text": "You kept both audiences and gave the streetwear designer final approval over menswear. The workshop advises him."
+      "text": "You kept both audiences and chose the streetwear designer to sign off on menswear for Vauclair. The workshop advises him."
     },
   "New fans, shared power": {
     "text": "Existing clients and new buyers both found something to wear. The new director and the workshop must both approve every design."
@@ -149,7 +150,7 @@ export function directorDecisions(s){
  }
  return rows;
 }
-export function endingReason(s){
+export function endingReason(s,includeAuthority=true){
  const r=s.resources,f=s.flags;
  if(s.role==='street'){
   if(f.cd)return 'You took the menswear job. Your creative freedom ended at '+r.au+'. With 2 or more points you can change how Vauclair works. Below 2, the house sets tighter limits.';
@@ -160,6 +161,7 @@ export function endingReason(s){
  }
  const scores='Cultural relevance finished at '+r.co+' and exclusivity at '+r.ex+'. Each needs 6 for Vauclair to keep both audiences. ';
  if(r.co<6||r.ex<6)return scores+(r.co<6&&r.ex<6?'Both fell short.':r.co<6?'Only exclusivity reached 6.':'Only cultural relevance reached 6.');
+ if(jointAuthority(s))return includeAuthority?scores+jointAuthority(s):scores.trim();
  if(f.joint_council)return scores+'You gave the workshop and the new director a joint vote on designs.';
  if(f.director_mandate)return scores+'You gave the new menswear director final approval over designs.';
  if(f.atelier_veto)return scores+'You gave the workshop the right to block the director’s designs.';

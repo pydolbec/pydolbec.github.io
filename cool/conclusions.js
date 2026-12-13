@@ -2,7 +2,7 @@ import {recordedAction,money,turnText} from './street-finance.js';
 import {OTS} from './engine.js';
 import {story,HOUSE_END_ART,STREET_ART} from './content.js';
 import {explanations,evidenceFor,endingReason,directorDecisions} from './conclusion-model.js';
-import {strategies,pathForState,replayPath,strategyChoices} from './strategy-profile.js';
+import {arrangementFor,strategies,pathForState,replayPath,strategyChoices} from './strategy-profile.js';
 import {library,maxima,representatives,selectEnding,moveStrategy,differences} from './strategy-explorer.js';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mounted=new WeakMap();
@@ -84,7 +84,7 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
  function choice(s,id){
   if(!id)return '<em>Scene skipped</em>';
   const h=at(s,id),impact=effect(s,h);
-  return `<strong>${esc(recordedAction(s,h))}</strong>${impact?`<div class="hy-money">${esc(impact)}</div>`:''}`;
+  return `<strong>${h.transition?'Automatic event · ':''}${esc(recordedAction(s,h))}</strong>${impact?`<div class="hy-money">${esc(impact)}</div>`:''}`;
  }
  function pair(e){
   return `<div class="hy-pair"><div><span>${e.from&&at(original,e.from)?.transition?'Story event':hasActual?'You chose':'Starting choice'}</span>${choice(original,e.from)}</div>${icon('next')}<div><span>${e.to&&at(alternative,e.to)?.transition?'Story event':'Alternative'}</span>${choice(alternative,e.to)}</div></div>`;
@@ -123,8 +123,8 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
   const counted=alternative.history.filter(h=>!h.transition&&ids.has(h.choice));
   q('[data-guide]').innerHTML=`<strong>${esc(defs[active][1])}</strong><p>${esc(defs[active][3])}</p><div role="status">${esc(warning||title)} · ${edits.length} changed scenes</div>`;
   q('[data-counted]').innerHTML=`<h3>What counts toward this strategy</h3>${counted.length?'<ul>'+counted.map(h=>'<li>'+esc(recordedAction(alternative,h))+'</li>').join('')+'</ul>':'No decisions in this path use this strategy.'}`;
-  q('[data-panel="ending"]').innerHTML=`<h3>${base} · ${esc(initial.title)}</h3><p>${esc(endingReason(original))}</p><p>${esc(initial.arrangement)}</p><h3>Alternative · ${esc(title)}</h3><p>${esc(explanations[title].text)}</p><p>${esc(endingReason(alternative))}</p><p>${esc(current.arrangement)}</p><button data-another>Another example of this ending</button>`;
-  const list=s=>s.history.map(h=>`<li><strong>${h.year} · ${esc(recordedAction(s,h))}</strong><p>${turnText(s,h)}</p></li>`).join('');
+  q('[data-panel="ending"]').innerHTML=`<h3>${base} · ${esc(initial.title)}</h3><p>${esc(endingReason(original,false))}</p><p>${esc(arrangementFor(original,true))}</p><h3>Alternative · ${esc(title)}</h3><p>${esc(explanations[title].text)}</p><p>${esc(endingReason(alternative,false))}</p><p>${esc(arrangementFor(alternative,true))}</p><button data-another>Another example of this ending</button>`;
+  const list=s=>s.history.map(h=>`<li><strong>${h.year} · ${h.transition?'Automatic event · ':''}${esc(recordedAction(s,h))}</strong><p>${turnText(s,h)}</p></li>`).join('');
   q('[data-panel="history"]').innerHTML=`<h3>${edits.length===1?'One decision changed':edits.length+' scenes changed'}</h3><p>${hasActual?'Exploring leaves your saved story untouched. ':''}${edits.length>1?'An earlier decision can change which scenes follow. These differences belong to the same path.':''}</p>${edits.map(e=>`<article><h4>${story.scenes[e.scene].year} · ${esc(story.scenes[e.scene].title)}</h4>${pair(e)}</article>`).join('')}<details ${!edits.length?'open':''}><summary>${hasActual?'Your story':'Starting example'} · All scenes</summary><ol>${list(original)}</ol></details>${edits.length?'<details><summary>Alternative · All scenes</summary><ol>'+list(alternative)+'</ol></details>':''}`;
  }
  function open(tab){
@@ -138,7 +138,7 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
  function paint(){
   current.counts.forEach((v,i)=>max[i]=Math.max(max[i],v));
   alternative=replayPath(role,current.choices);
-  edits=differences(initial,current);
+  edits=differences(initial,current,original,alternative);
   const first=edits[0],multi=edits.length>1;
   const label=!first?base:played&&current.choices.join()===played.history.map(h=>h.choice).join()?'Your replay':initial.title===current.title?'Same ending':'Alternative ending';
   q('[data-right]').innerHTML=hero(alternative,label,true);

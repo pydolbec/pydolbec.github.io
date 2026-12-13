@@ -1,3 +1,4 @@
+import {jointAuthority} from './mandate.js';
 import {story} from './content.js';
 import {head,team} from './directors.js';
 import {meetingsFor} from './board.js';
@@ -20,7 +21,8 @@ export function movement(h){
 export function mandate(s){
  if(s.role!=='house')return '';
  const r=s.resources,f=s.flags;
- const power=f.joint_council?'The director and workshop decide together.':f.director_mandate?'The director has the final say.':f.atelier_veto?'The workshop can veto design changes.':f.board_veto?'You kept final approval with the board.':'The menswear director approves the designs.';
+ const power=jointAuthority(s)||(
+  f.joint_council?'The director and workshop decide together.':f.director_mandate?'The director has the final say.':f.atelier_veto?'The workshop can veto design changes.':f.board_veto?'You kept final approval with the board.':'The menswear director approves the designs.');
  return '<section class="mandate"><h2>Your ten-year mandate</h2><dl><dt>Attract younger buyers</dt><dd>'+(r.co>=6?'Achieved':'Fell short')+'</dd><dt>Keep Vauclair exclusive</dt><dd>'+(r.ex>=6?'Achieved':'Fell short')+'</dd></dl><div><b>Creative control</b> · '+power+'</div></section>';
 }
 export function boardResult(s,text){

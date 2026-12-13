@@ -222,7 +222,7 @@ export function consequence(s,h){
  if(h.choice==='post.1'&&h.effects.cr===3)why='People recognized your label from Rafi’s tour. They passed the photograph along.';
  if(h.choice==='collab.2'&&!f.collab)[why,impact]=['The house isn’t confident enough of your following to commit every season.','There is no deal and no payment from Vauclair.'];
  if(h.choice==='heritage.2'&&!(h.effects.au>0))[why,impact]=['The workshop doubts enough customers will follow you to the house.','The workshop can still overrule you on the shape of a jacket.'];
- if(h.choice==='partner-terms.1'&&f.partner_refused)[why,impact]=[f.rafi_partner?'You and Rafi agreed to share the tour designs. He still wants a vote.':'Maya stayed because you promised to decide together after the magazine cover.','You can exclude the shared work or walk away from the deal.'];
+ if(h.choice==='partner-terms.1'&&f.partner_refused)[why,impact]=[f.rafi_partner?'You and Rafi agreed to share the tour designs. He still wants a vote.':'You asked the first magazine to feature you alone. After the solo cover, Maya stayed because you promised to share decisions.','You can exclude the shared work or walk away from the deal.'];
  if(h.choice==='offer.2'&&f.rights_preserved)why='You agreed to let your partners keep their vote on the shared designs.';
  if(h.choice==='bomber.1'&&has('make.3'))why='You already raised the price of the local tees. Regulars now face another increase.';
  if(h.scene==='name'&&h.finance?.entries.some(e=>e.amount>0))why+=' The money coming in is from your earlier Paris '+(has('paris.2')?'showroom':'runway')+' orders.';

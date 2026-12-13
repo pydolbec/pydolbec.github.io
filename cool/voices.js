@@ -155,7 +155,7 @@ const last={
  'access-rope.2':['doors','A place to show her collection','Designers pin sketches to the wall above a shared cutting table.','You help Lina rent a space for a group show. By Friday, more designers have applied than the room can fit. She asks you, “How do we decide who gets to show their work?”'],
  'access-rope.3':['doors','A show across town','Lina leaves with her portfolio as you return to a commission.','You finish the drawings for your paying client. A month later, you spot Lina’s jacket in a photo from a local show. She found another way to get her work seen.'],
  'reverse-rope.1':['portrait','The illustrator’s name on every shirt','You and the artist check a new tag beside the screen press.','The illustrator checks the spelling of their name on the first tag. A shop owner sees the credit and calls the illustrator to commission a new drawing.'],
- 'reverse-rope.2':['portrait','A fee without a credit','An agreement changes hands across a desk beside the disputed portrait.','You pay the illustrator on Friday. On Saturday a customer asks who drew the face on the shirt. The shop assistant turns the tag over twice. Only your label’s name is there.'],
+ 'reverse-rope.2':['portrait','A fee without a credit','An agreement changes hands across a desk beside the disputed portrait.','You pay the illustrator on Friday. On Saturday a customer asks who drew the face on the shirt. The shop assistant turns the tag over twice. The illustrator’s name is nowhere on it.'],
  'reverse-rope.3':['portrait','The illustrator goes public','The illustrator watches people photograph the display of printed shirts.','The illustrator posts a photo of the original sketch beside your shirt. A shop that stocks the shirt calls you. “Who did you hire to draw this?”'],
  'h-final-rope.1':['poppy','A credit on the campaign','The illustrator checks the poppy artwork beside the stopped press.','You delay the launch by a weekend to add the illustrator’s name to the posters. A week later, a Vauclair client calls to ask if the illustrator takes commissions.'],
  'h-final-rope.2':['poppy','Who gets credit in the archive?','The executive passes a settlement envelope across the desk.','The fee comes through. When a student asks who drew the poppy, the archivist finds only Vauclair’s name. The illustrator has no public credit to show the next client.'],
@@ -179,7 +179,7 @@ export function coda(s,mode){
  const opening=mode?'':'<img class="then-print" src="'+OPENING_ART[first]+'" alt="'+caption+'">';
  const closing=picture(group,Number(id.split('.')[1])-1,alt,mode);
  const frame=(year,img,copy)=>'<figure>'+img+'<figcaption><b>'+year+'</b> '+copy+'</figcaption></figure>';
- return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,(s.flags.cd?line.replace('your label’s name','Vauclair’s name').replace('You pay the illustrator','Vauclair pays the illustrator'):line)+(after?' '+after:''))+'</section>';
+ return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,(s.flags.cd?line.replace('You pay the illustrator','Vauclair pays the illustrator'):line)+(after?' '+after:''))+'</section>';
 }
 export function people(s){
  const f=s.flags,r=s.resources,did=k=>has(s,k);
@@ -226,7 +226,7 @@ export function closingStory(s,ending){
  return lines.join(' ');
 }
 export function compare(before,after,index){
- const details=s=>({'Ending':OTS.ending(story,s).title,'First decision replayed':recordedAction(s,s.history[index]),...(s.role==='street'?{'Label ownership':labelOwnership(s),'Creative control':creativeRole(s),'Design rights':designRights(s),'Label budget':money(s.resources.$),'Unpaid supplier bills':money(s.finance.supplierDue),'Distributor advance outstanding':money(s.finance.advanceDue),'Street recognition':s.resources.cr,'Fashion recognition':s.resources.cm,'Creative freedom':s.resources.au}:{'Who decides':arrangementFor(s),'Cultural relevance':s.resources.co,'Exclusivity':s.resources.ex}),...people(s),'Last decision':recordedAction(s,s.history.at(-1))});
+ const details=s=>({'Ending':OTS.ending(story,s).title,'First decision replayed':recordedAction(s,s.history[index]),...(s.role==='street'?{'Label ownership':labelOwnership(s),'Creative control':creativeRole(s),'Design rights':designRights(s),'Label budget':money(s.resources.$),'Unpaid supplier bills':money(s.finance.supplierDue),'Distributor advance outstanding':money(s.finance.advanceDue),'Street recognition':s.resources.cr,'Fashion recognition':s.resources.cm,'Creative freedom':s.resources.au}:{'Who decides':arrangementFor(s,true),'Cultural relevance':s.resources.co,'Exclusivity':s.resources.ex}),...people(s),'Last decision':recordedAction(s,s.history.at(-1))});
  const a=details(before),b=details(after);
  const showFinance=before.role==='street'&&[before,after].some(s=>s.finance.supplierDue||s.finance.advanceDue);
  const diff=[...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>{
@@ -235,9 +235,12 @@ export function compare(before,after,index){
   if(showFinance&&(k==='Label budget'||(['Unpaid supplier bills','Distributor advance outstanding'].includes(k)&&(a[k]!==money(0)||b[k]!==money(0)))))return true;
   return a[k]!==b[k]||k==='Ending'||k==='First decision replayed';
  });
- const changed=after.history.filter(h=>!has(before,h.choice)),omitted=before.history.filter(h=>!after.history.some(x=>x.scene===h.scene));
+ const changed=after.history.filter(h=>!before.history.some(old=>old.choice===h.choice&&!!old.transition===!!h.transition)),omitted=before.history.filter(h=>!after.history.some(x=>x.scene===h.scene));
+ const events=changed.filter(h=>h.transition).length,decisions=changed.length-events;
+ const counts=[decisions+' different or new decision'+(decisions===1?'':'s'),events?events+' automatic event'+(events===1?'':'s'):'',omitted.length+' scene'+(omitted.length===1?'':'s')+' left out of this run'].filter(Boolean).join(' · ');
+ const entry=(s,h)=>h?(h.transition?'Automatic event · ':'')+recordedAction(s,h):'Skipped';
  const row=(k,v)=>'<div><strong>'+esc(k)+'</strong><p>'+esc(v??'No agreement')+'</p></div>';
- return '<section class="comparison"><div class="eyebrow">Your two runs · '+story.scenes[before.history[index].scene].year+'</div><h2>What changed?</h2><p>'+changed.length+' different or new decisions · '+omitted.length+' scenes left out of this run</p>'+diff.map(k=>'<section><h3>'+k+'</h3><div class="compare-row">'+row('Original',a[k])+row('Replay',b[k])+'</div></section>').join('')+'<details><summary>Compare the routes</summary>'+[...changed,...omitted].map(h=>{const old=before.history.find(x=>x.scene===h.scene),now=after.history.find(x=>x.scene===h.scene);return '<h3>'+esc(story.scenes[h.scene].title)+'</h3><div class="compare-row">'+row('Original',old?recordedAction(before,old):'Skipped')+row('Replay',now?recordedAction(after,now):'Skipped')+'</div>'}).join('')+'</details></section>';
+ return '<section class="comparison"><div class="eyebrow">Your two runs · '+story.scenes[before.history[index].scene].year+'</div><h2>What changed?</h2><p>'+counts+'</p>'+diff.map(k=>'<section><h3>'+k+'</h3><div class="compare-row">'+row('Original',a[k])+row('Replay',b[k])+'</div></section>').join('')+'<details><summary>Compare the routes</summary>'+[...changed,...omitted].map(h=>{const old=before.history.find(x=>x.scene===h.scene),now=after.history.find(x=>x.scene===h.scene);return '<h3>'+esc(story.scenes[h.scene].title)+'</h3><div class="compare-row">'+row('Original',entry(before,old))+row('Replay',entry(after,now))+'</div>'}).join('')+'</details></section>';
 }
 
 

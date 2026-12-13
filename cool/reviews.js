@@ -61,7 +61,7 @@ export function finalDecision(s){
  const first=did('copy.1')?'In 2010 you posted two photos to defend your print.':did('copy.2')?'In 2010 you paid a lawyer to defend your print.':'In 2010 you answered Vauclair with a new print.';
  const action={
   'reverse-rope.1':first+(f.cd?' You delayed Vauclair’s launch to credit the illustrator and gave up your bonus.':' You paid the illustrator. The delay to print their name cost you an order.'),
-  'reverse-rope.2':first+(f.cd?' Vauclair settled privately. You kept the bonus. Only Vauclair’s name went on the shirts.':' The order covered the private settlement. Only your label’s name went on the shirts.'),
+  'reverse-rope.2':first+(f.cd?' Vauclair settled privately. You kept the bonus. The illustrator’s name stayed off the shirts.':' The order covered the private settlement. The illustrator’s name stayed off the shirts.'),
   'reverse-rope.3':first+' You launched '+where+' shirt without settling. This time the illustrator’s supporters shared the pictures.',
   'access-rope.1':f.showroom_gatekeeping?'You reserved the racks for established labels, then introduced Lina to Camille.':'You once needed a buyer to take your call. This time you introduced Lina to Camille.',
   'access-rope.2':f.showroom_gatekeeping?'Your sales rule kept newcomers off the racks. You helped Lina rent a room for a show.':'Once you needed a place to show your clothes. You split the rent so Lina could show hers.',

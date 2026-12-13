@@ -1,3 +1,4 @@
+import {jointAuthority} from './mandate.js';
 import {pathForState} from './strategy-profile.js';
 import {library,moveStrategy,differences,maxima} from './strategy-explorer.js';
 import {story} from './content.js';
@@ -144,6 +145,7 @@ export function reason(a,b,edits){
   }
   if(r.co<6||r.ex<6)return prefix+'Vauclair needs 6 points each in cultural relevance and exclusivity. '+(r.co<6&&r.ex<6?'Both fall short.':r.co<6?'The house keeps its prestige but loses younger buyers.':'Younger buyers come back, but the house loses some of its exclusivity.');
   const rule='Both scores reach at least 6. ';
+  if(jointAuthority(b))return prefix+rule+jointAuthority(b);
   if(f.joint_council)return prefix+rule+'The director and workshop now share the final vote on designs.';
   if(f.director_mandate)return prefix+rule+'You give the new director final approval over the clothes.';
   if(f.atelier_veto)return prefix+rule+'The workshop can still block the new director’s designs.';
