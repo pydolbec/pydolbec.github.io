@@ -1,3 +1,4 @@
+import {customerQuotes,shopTalk} from './customers.js';
 import {OTS} from './engine.js';
 import {story} from './content.js';
 import {consequence} from './consequences.js';
@@ -40,7 +41,7 @@ export function receiptDetail(s,text=false){
  const h=s.history.at(-1);
  const art=s.role==='house'?illustration(s,h,text):'';
  const guest=s.role==='house'&&existing[h.choice]?quote(existing[h.choice]):'';
- return '<div class="account">'+art+guest+'<p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
+ return '<div class="account">'+art+guest+(shopTalk(s).length?'<h3>Why it happened</h3><p>'+esc(consequence(s,h).why)+'</p>':'')+'<p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
 }
 export function feedback(s,text){
  const h=s.history.at(-1),home=s.role==='house';
@@ -113,16 +114,34 @@ export function feedback(s,text){
    art+'<div class="effect-item"><p>'+esc(happened)+'</p></div>'+ (impact?'<p class="echo-line">'+esc(impact)+'</p>':'')+movement(h)+
    '<div class="effect-controls"><button data-receipt="1">'+(h.carry?'See the earlier decisions':'Decision details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
  }
- const side=art;
+ const voices=shopTalk(s);
+ const heard=voices.length>0;
+ const picture=heard&&!text?(reactions[h.choice]?plate(reactions[h.choice][0],reactions[h.choice][1],true):interlude(s,h,false)):'';
+ const side=heard?'<div class="from-shops">'+(picture?'<figure class="reaction">'+picture+'</figure>':'')+customerQuotes(voices,text)+'</div>':art;
+ const short={
+  'make.1':'Your deposit secures a place at the Italian factory. The first samples arrive.',
+  'make.2':'Luc delivers the shirts on Friday. The fashion desk doesn’t reply.',
+  'make.3':'The higher price catches a buyer’s attention. You earn more per shirt.',
+  'shelf.1':'Each small batch sells out online within minutes.',
+  'post.2':'Two critics reply to your samples.',
+  'paris.1':s.flags.credible_runway?'A fashion daily praises the show. Two buyers ask to see the collection.':'A critic calls the collection a copy of the big houses. Regulars share the review.',
+  'bomber.1':'The higher price helps pay for another run, but costs you regular customers.',
+  'bomber.2':'The jackets sell out. Resellers keep the extra money.',
+  'bomber.3':'Your regulars can still afford the jacket. Vauclair sells the mink version.',
+  'couture.2':'Two critics disagree about the hoodie. Both stay to see the rest.',
+  'reverse-rope.1':'You delay the launch, pay the illustrator and print their name on the shirts.'
+ };
+ if(heard&&!h.carry&&short[h.choice])happened=short[h.choice];
+ const explain=!heard||h.carry||['paris.1','collab.2','offer.2'].includes(h.choice);
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
  const scope=h.carry?'How earlier choices mattered':'Why it happened';
  const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
- return '<section class="paper effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
+ return '<section class="paper effect'+(side?' paired':'')+(heard?' with-shops':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
  '<div class="effect-item"><h2>What happened</h2><p>'+esc(happened)+'</p></div>'+
- '<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>'+
+ (explain?'<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>':'')+
  '<aside class="effect-impact"><h2>What this means for '+(home?'Vauclair':'your label')+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+
- '<div class="effect-controls"><button data-receipt="1">'+(home?(h.carry?'See the earlier decisions':'More on this decision'):'Budget details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
+ '<div class="effect-controls"><button data-receipt="1">'+(home?(h.carry?'See the earlier decisions':'More on this decision'):heard?'Decision details':'Budget details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
 }
 

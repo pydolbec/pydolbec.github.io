@@ -433,3 +433,173 @@ body:has(.more-page:not([hidden])) #board{order:initial!important}
  #dialog .director-notes .voice-key{gap:5px;grid-template-columns:auto auto}
  #dialog .director-notes .voice-key [data-voice]{font-size:.85rem}
 }
+
+/* The familiar faces come from the shop window and casualwear scenes. */
+.customer-face{display:block;position:relative;overflow:hidden;flex:0 0 auto;width:62px;aspect-ratio:1;align-self:flex-start;border-radius:50%;background:#c49663;box-shadow:0 0 0 1.5px #916936}
+body .customer-face img{display:block;position:absolute;max-width:none;max-height:none;height:auto;margin:0;border:0;padding:0;box-shadow:none;transform:none;object-fit:fill}
+body .customer-face.face-cr img{width:707%;left:-510%;top:-51%}
+body .customer-face.face-cm img{width:579%;left:-92%;top:-3%}
+.fan-person{display:flex;align-items:center;gap:10px}
+.mast .fan-person .customer-face,#dialog .fan-person .customer-face{width:30px;box-shadow:0 0 0 1px #edc085;align-self:center}
+#dialog .fan-person{flex:1 1 248px}
+#dialog .fan-person .fan-gauge{width:auto}
+#dialog:has(.shop-pair){width:min(1030px,94vw);max-width:94vw}
+#dialog .shop-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#dialog .shop-profile{display:flex;gap:14px;align-items:flex-start;margin:15px 0}
+#dialog .shop-profile b,#dialog .shop-pair h3{font:700 1.04rem/1.2 system-ui;color:#195245}
+#dialog .shop-pair h3{border-top:1px solid #b9a078;padding-top:10px;margin:16px 0 6px}
+#dialog .shop-pair p{font-size:1.08rem;margin:4px 0}
+#dialog .shop-pair details{margin-top:12px}
+#dialog .shop-pair details p{margin:9px 0}
+.from-shops{min-width:0}
+#main .from-shops .reaction{width:min(100%,53dvh);margin:0 auto 14px}
+#main .from-shops .reaction .still{max-height:34dvh}
+#main .shop-notes{border:1px solid #b39260;border-radius:5px;padding:4px 20px;background:#f1dfbf}
+#main .shop-quote{display:flex;align-items:flex-start;gap:16px;padding:18px 0}
+#main .shop-quote>div{flex:1;min-width:0}
+#main .shop-quote+.shop-quote{border-top:1px solid #c8aa7c}
+#main .shop-quote b,#main .shop-quote em{font:750 1.09rem/1.25 system-ui;color:#17493d}
+#main .shop-quote b span{font-weight:600}
+#main .shop-quote em{display:inline-block;color:#84451a;margin-left:12px;font-size:1rem;font-weight:650}
+#main .shop-quote p{margin:5px 0 0;font:1.26rem/1.28 Georgia,serif}
+#main .last-words{margin:12px 0 16px;padding:0 14px}
+#main .last-words .customer-face{width:46px}
+#main .last-words .shop-quote{gap:12px;padding:11px 0}
+#main .last-words .shop-quote p{font-size:1.14rem;line-height:1.22;margin:2px 0 0}
+#main .last-words .shop-quote b{font-size:1rem}
+@media(min-width:1231px) and (max-width:1390px){
+ body[data-role=street] .mast header>strong{font-size:1.35rem;padding-inline:6px}
+ body[data-role=street] .mast .budget-head span{display:none}
+ body[data-role=street] .mast .fan-gauge{width:199px}
+}
+@media(max-width:1050px){
+ #main .shop-notes{padding:2px 12px}
+ #main .shop-quote{gap:10px;padding:12px 0}
+ #main .shop-quote .customer-face{width:47px}
+ #main .shop-quote b,#main .shop-quote em{font-size:1rem}
+ #main .shop-quote p{font-size:1.13rem}
+}
+@media(max-width:950px){
+ .mast .fan-person{gap:6px}
+ .mast .fan-person .customer-face{width:26px}
+ .mast .fan-gauge{width:170px}
+ .mast .fan-gauge em{font-size:13px}
+}
+@media(max-width:801px){
+ .mast .fan-gauge{width:106px}
+ .mast .fan-person{flex:1;min-width:0}
+ #dialog .shop-pair{display:block}
+ #dialog .customer-face{width:43px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .mast .fan-person .fan-gauge{width:auto;flex:1}
+ .mast .fan-person{gap:4px}
+ .mast .fan-person .customer-face{width:22px}
+ .mast .fan-person b{font-size:13px}
+ .mast .fan-open{display:none}
+}
+@media(max-width:370px){
+ .mast .fan-person .customer-face{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body #main .paper.effect.with-shops{grid-template-columns:1.3fr 1fr;gap:12px;padding:10px 14px}
+ #main .with-shops .effect-item{margin:7px 0}
+ #main .with-shops .effect-impact{padding:5px 9px}
+ #main .with-shops .delta{margin-top:4px;font-size:1rem}
+ #main .from-shops .reaction{max-width:48dvh;margin:0 auto 7px}
+ #main .from-shops .reaction .still{max-height:32dvh}
+ #main .from-shops:has(.shop-quote+.shop-quote) .reaction{max-width:35dvh}
+ #main .shop-notes,#main .last-words{padding:0 9px}
+ #main .shop-quote,#main .last-words .shop-quote{gap:8px;padding:7px 0}
+ #main .shop-quote .customer-face,#main .last-words .customer-face{width:36px}
+ #main .shop-quote b,#main .shop-quote em,#main .last-words .shop-quote b{font-size:.95rem}
+ #main .shop-quote b span{display:none}
+ #main .shop-quote p,#main .last-words .shop-quote p{margin:1px 0 0;font:1rem/1.14 Georgia,serif}
+ #main .last-words{margin:6px 0}
+ #main .with-shops.mini .effect-item h2,#main .with-shops.mini .effect-impact h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body #main .with-shops.mini .effect-item p{margin:0}
+ body #main .with-shops.mini h1{font-size:1.21rem}
+ body #main .with-shops.mini .reaction{max-width:28dvh}
+ body #main .with-shops.mini .reaction .still{max-height:18dvh}
+ body #main .with-shops.mini .shop-quote{padding:4px 0}
+ body #main .finale.trim .ending-lead:has(.last-words) h1{font-size:1.32rem;margin:1px 0 4px}
+ body #main .finale.trim .ending-lead:has(.last-words) p{font-size:1rem;line-height:1.12;margin:3px 0}
+ body #main .finale.trim .last-words .shop-quote{padding:3px 0}
+ body #main .finale.mini .ending-lead:has(.last-words) .eyebrow{display:none}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:645px){
+ .mast .fan-person .customer-face{display:none}
+ #main .shop-quote .customer-face{width:29px}
+}
+@media(max-width:900px) and (orientation:portrait){
+ body #main .paper.effect.with-shops{gap:10px;padding:14px}
+ #main .with-shops .effect-body{display:contents}
+ #main .with-shops .effect-controls{order:3;margin:0}
+ #main .with-shops .effect-item,#main .with-shops h1{margin:0}
+ #main .with-shops .effect-impact{margin:0;padding:9px}
+ #main .from-shops .reaction{width:min(100%,31dvh);margin-bottom:6px}
+ #main .from-shops .reaction .still{max-height:20dvh}
+ body #main .with-shops.trim .shop-quote,body #main .finale.trim .last-words .shop-quote{padding:6px 0}
+ body #main .with-shops.trim .shop-quote p,body #main .finale.trim .last-words .shop-quote p{font:1rem/1.16 Georgia,serif;margin:2px 0}
+ body #main .with-shops.trim .shop-quote b span,body #main .finale.trim .shop-quote b span{display:none}
+ body #main .with-shops.trim .customer-face,body #main .finale.trim .customer-face{width:36px}
+ body #main .paper.effect.with-shops.mini{gap:5px;padding:9px 12px;font-size:1rem;line-height:1.15}
+ body #main .with-shops.mini h1{font-size:1.3rem}
+ body #main .with-shops.mini .reaction{width:22dvh}
+ body #main .with-shops.mini .reaction .still{max-height:14dvh}
+ body #main .with-shops.mini .delta{margin:1px 0 0;font-size:.98rem}
+ body #main .finale.trim .ending-lead:has(.last-words) .ending-art{max-height:20dvh}
+ body #main .finale.trim .ending-lead:has(.last-words) p{font-size:1rem;line-height:1.16;margin:4px 0}
+ body #main .finale.trim .last-words{margin:6px 0}
+}
+
+.fan-person:first-child .fan-gauge>i>i{background:#95d7c3}
+.fan-person:nth-child(2) .fan-gauge>i>i,.shop-pair section:nth-child(2) .fan-gauge>i>i{background:#edb286}
+body[data-role=street] #main .ending-lead:has(.last-words) .ending-art{width:100%;justify-self:center}
+@media(min-width:951px) and (max-width:1120px){
+ body[data-role=street] .mast .budget-head span{display:none}
+ body[data-role=street] .mast .fan-gauge{width:186px}
+}
+@media(min-width:802px) and (max-width:950px){
+ .mast #house-pulse .fan-button{gap:10px}
+ .mast .fan-gauge{width:175px}
+}
+@media(max-width:801px){
+ .mast .fan-person .fan-gauge{min-width:0}
+}
+#dialog .shop-pair details:not([open]){min-height:0;margin-block:9px}
+@media(min-width:930px){
+ #dialog .shop-profile{min-height:82px;margin:12px 0}
+ #dialog .shop-pair h3{margin-top:10px}
+}
+
+@media(max-width:801px){.mast .fan-gauge em{display:none}}
+@media(orientation:landscape){
+ body #main .finale.mini .ending-lead:has(.last-words){display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:3px 12px;align-items:center}
+ body #main .finale.mini .ending-lead:has(.last-words)>div:first-child{display:contents}
+ body #main .finale.mini .ending-lead:has(.last-words) .eyebrow{display:none}
+ body #main .finale.mini .ending-lead:has(.last-words) .ending-art{grid-row:1/4;grid-column:2;max-height:34dvh}
+ body #main .finale.mini .ending-lead:has(.last-words) :is(h1,p){margin:0}
+ body #main .finale.mini .ending-lead:has(.last-words) :is(h1,p,button){grid-column:1}
+ body #main .finale.mini .ending-lead:has(.last-words):not(:has(.ending-art)){grid-template-columns:1fr}
+ body #main .finale.mini .last-words{display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-column:1/-1;margin:3px 0}
+ body #main .finale.mini .last-words .shop-quote+.shop-quote{border-top:0;border-left:1px solid #c4a377;padding-left:10px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body #main .finale.mini .last-words .shop-quote :is(b,p){display:inline}
+ body #main .finale.mini .last-words .shop-quote{line-height:1.13;font-size:1rem}
+ body #main .finale.mini .last-words .shop-quote b{margin-right:5px}
+ body #main .finale.mini .ending-lead:has(.last-words) button{margin:0}
+}
+@media(orientation:portrait){
+ body #main .finale.mini .ending-lead:has(.last-words){gap:6px}
+ body #main .finale.mini .ending-lead:has(.last-words) .ending-art{max-height:15dvh}
+ body #main .finale.mini .ending-lead:has(.last-words) h1{font-size:1.32rem;margin:4px 0}
+ body #main .finale.mini .last-words .shop-quote :is(b,p){display:inline}
+ body #main .finale.mini .last-words .shop-quote b{margin-right:4px}
+ body #main .finale.mini .last-words .shop-quote{padding:4px 0;line-height:1.13}
+ body #main .with-shops.mini .effect-item h2,body #main .with-shops.mini .effect-impact h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ body #main .with-shops.mini .effect-item p{margin:0}
+ body #main .with-shops.mini .shop-quote{padding:4px 0}
+ body #main .with-shops.mini .effect-impact{padding:6px 8px}
+}

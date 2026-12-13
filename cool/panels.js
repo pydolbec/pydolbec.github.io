@@ -6,6 +6,9 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function words(lines){return lines.map(([who,say])=>`<p>${who==='CAPTION'?'':`<span class="street-speaker">${esc(who)}</span>`}<span>${esc(say)}</span></p>`).join('')}
 export function panels(sc,state,textMode=false,compact=false){
  let lines=OTS.dialogue(story,state);
+ if(state.role==='street'&&['shelf','showroom-selection','no-offer'].includes(sc.id)){
+  lines=lines.map(([w,t])=>[w==='BUYER'?'Camille · Buyer':w,t]);
+ }
  if(state.role==='house'){
   if(isMeeting(sc.id)&&!compact){
    const [n,a,c]=positions(state);
