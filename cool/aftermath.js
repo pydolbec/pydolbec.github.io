@@ -80,7 +80,7 @@ export function feedback(s,text){
  if(home){
   const vote=h.choice==='h-coalition.2'||h.choice==='h-board-review.1';
   if(vote)side=boardResult(s,text);
-  else if(!side)side=reply(h,text);
+  else if(!side)side=reply(s,h,text);
   const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
   const key=h.scene==='h-hire'||h.scene==='h-codes';
   const impact=h.carry?why:key?what:'';
