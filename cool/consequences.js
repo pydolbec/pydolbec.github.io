@@ -40,7 +40,7 @@ const notes={
 'Your team has no new sales figures between collections.|Rival houses get a season’s head start testing demand.'],
 'h-coalition':[
 'You can approve a trial on your own. You also asked Nora to study demand.|The label’s founder still has to agree. You’ll have fresh evidence for the hiring vote.',
-'Marketing and a second director agreed to share authority.|You can offer a permanent partnership and interview the streetwear designer without another vote.',
+'Nora and at least one other director agreed to share design approval.|You can offer a permanent partnership and interview the streetwear designer without another vote.',
 'You kept the final decision with the board.|André will resist giving up that authority at the hiring vote.'],
 'h-collab':[
 'The agreement ends after a single collection.|You get one season to turn the label’s customers into returning clients.',
@@ -58,14 +58,14 @@ const notes={
 'The appointment draws attention from the fashion press.|You can still work with independent designers through an investment.'],
 'h-codes':[
 'The old pattern limits what the director can change.|Colette can defend the familiar silhouette in the next fitting.',
-'The cutters are free to test the director’s proportions.|The next question is who can reject a design at the final fitting.'],
+'The director and cutters can try a new shape for the jacket.|The next question is who can reject a design at the final fitting.'],
 'h-workshop':[
 'Both teams have to approve a revised pattern.|Neither side can make the other accept a cut.',
 'The workshop has the last word at fittings.|The director needs Colette’s agreement to change a signature detail.',
 'You gave the director the last word and paid to teach the new techniques.|Colette can advise on the cut. The director can overrule her.'],
 'h-story':[
 'The campaign gives journalists a single career to follow.|Designers looking for a first job still have to find their own way in.',
-'Applicants can now reach the house through a funded place.|Recruiters have a reason to visit schools outside their usual circuit.'],
+'Scholarships help students afford a trial at Vauclair.|Recruiters have a reason to visit schools outside their usual circuit.'],
 'h-stake':[
 'The size of your stake gives you the deciding vote.|The founders now have to bring major business decisions to you.',
 'The founders can accept your money without giving up their vote.|You can introduce their clothes to your clients. The founders decide what comes next.',
@@ -83,7 +83,7 @@ copy:[
 'Your regulars were ready to buy another design.|You have money for production. The question of who drew the first print stays open.'],
 'public-echo':[
 'You gave the journalist every name behind the print.|The crew can point to a public record of its work.',
-'You gave the reporter one person to follow.|The next interview is likelier to come to you than to Maya.',
+'You gave the reporter one person to follow.|The magazine’s readers may assume you designed the shirt alone.',
 'Anyone can now reproduce the drawing.|You reach new people without selling them a shirt.'],
 'legal-reply':[
 'Both sides had something to lose by pressing their claims.|You can use your logo again. The original complaint ends here.',
@@ -96,7 +96,7 @@ make:[
 mood:[
 'The artist connects the clothes to a scene the editor already follows.|The collection can reach readers who follow art as well as fashion.',
 'People recognize the original equipment in your design.|Customers can explain the idea to each other without a fashion review.',
-'Putting an ordinary tool on a pedestal made the critic question what belongs there.|Your label has a place in that argument.'],
+'Putting an ordinary tool on a pedestal made the critic question what belongs there.|Fashion editors are now debating whether your wrench belongs in a jewellery case.'],
 night:[
 'People see the same shirts every week on the dance floor.|You now have a regular night where a sponsor could reach them.',
 'Rafi’s audience can take a piece of the show home.|Before another run you need to settle who owns the designs.',
@@ -112,15 +112,15 @@ night:[
 'Starting again leaves the first drawing with the artists.|Your collection can go ahead without licensing that drawing.'],
 shelf:[
 'Small runs let you sell directly whenever a batch is ready.|You set your own release dates and see who comes back.',
-'The DJ and tattoo artist brought their own crowds to the same room.|A retailer has seen what the label can do with its own space.',
+'The DJ and tattoo artist brought their own crowds to the same room.|The department store is considering a pop-up of its own next spring.',
 'The store gets to choose where the clothes hang.|Store customers can find you, but luxury buyers may walk right past.'],
 post:[
 'You sent the remaining stock to paying customers.|There is no sample left for the fashion desk.',
 'You set aside stock that could have sold this week.|A critic now wants to see the next collection.',
 'Paying for a second run let you serve buyers and the press.|You have less money available for Paris.'],
 paris:[
-'The audience you built at home gave buyers confidence in the show.|The orders will pay after the next decision.',
-'The showroom gave buyers time to look closely and write orders.|The shops pay after delivery, so you can’t spend that money yet.',
+'The audience you built at home gave buyers confidence in the show.|You’ll receive $3,000 from the orders after your next decision.',
+'The showroom gave buyers time to look closely and write orders.|The boutiques will pay you $2,000 after your next decision.',
 'You avoided the cost of travelling and sold directly to customers.|You can use the money now. Buyers in Paris missed the collection.'],
 name:[
 'An editor can now attach one face to the label.|Maya’s contribution is harder for readers to see.',
@@ -135,9 +135,9 @@ name:[
 'The distributor paid for the run in exchange for exclusive sales rights.|A deal with Vauclair will need the distributor’s permission.',
 'Removing handwork makes a short run cheaper to produce.|Buyers will see a simpler version of the sample.'],
 'crew-credit':[
-'You gave Maya a vote on which designs go into production.|A buyer will need her agreement to take the shared work.',
-'Your payment settles the question of who owns the designs.|Maya leaves the team. You keep the work she helped make.',
-'The crew now owns the work together.|You can’t promise shared designs to another company on your own.'],
+'You gave Maya a vote on which designs go into production.|You’ll need Maya’s agreement before you can sell the shared designs.',
+'Your payment settles the question of who owns the designs.|You can sell the designs she helped make. She won’t be there to design the next collection.',
+'The crew now owns the work together.|You’ll need the crew’s permission to include those designs in a deal.'],
 couture:[
 'Showing workwear inside the store lets people compare the two floors.|The collection gets critics talking about who decides what counts as fashion.',
 'The contrast between the hoodie and the presentation drew critics in.|Even the sceptics saw the rest of the collection.',
@@ -145,12 +145,12 @@ couture:[
 'off-calendar':[
 'Sharing rent made a room during fashion week affordable.|Other labels now want you to help decide who gets a rack.',
 'The labels pooled their audiences online.|Customers can buy without waiting for the official show.',
-'You left the decision with the people who issue invitations.|The next official slot is still out of your hands.'],
+'You left the decision with the people who issue invitations.|The Paris committee still decides when you can show.'],
 collab:[
 'The deal covers six pieces for a single season.|Vauclair decides whether to invite you back.',
-'The house trusts that your audience will buy a permanent line.|Both labels will have a continuing place on the collection.',
-'You kept the collection out of the house.|You keep your freedom and another label gets the exposure.',
-'Your distributor controls outside sales under the production agreement.|You have permission for this collection alone.'],
+'The house trusts that your audience will buy a permanent line.|Both names will stay on the clothes after the first season.',
+'You kept the collection out of the house.|Vauclair’s customers will see the other label’s work in its shops.',
+'Your distributor controls outside sales under the production agreement.|You’ll need fresh permission to sell through Vauclair next season.'],
 'outside-deal':[
 'The labels share the cost of bringing buyers into one room.|You can decide how the space is divided next season.',
 'Another brand is paying for hours you could spend on your own pieces.|Your bills are covered, but your own buyers hear from you less often.',
@@ -158,7 +158,7 @@ collab:[
 bomber:[
 'A higher margin leaves more money from each sale.|Some of the people who wore the first jackets can’t afford this one.',
 'Limited stock gives resellers a chance to charge more.|You control the first price. Resellers set the next one.',
-'You kept the jacket within reach of your usual customers.|Vauclair serves the customers looking for a rarer version.'],
+'You kept the jacket within reach of your usual customers.|You keep your regular customers. Buyers looking for mink go to Vauclair.'],
 'funding-crisis':[
 'Your suppliers agreed to wait for their money.|You owe them $2,000 at the final decision in 2020.',
 'The distributor paid your bills in return for control over timing.|Future sales go toward the advance before you can use them.',
@@ -169,44 +169,44 @@ bomber:[
 'Your partners still have a vote over the shared work.|You can’t hand over control or take the Vauclair job.'],
 'partner-counter':[
 'You narrowed the deal to designs that belong to you.|Your partners keep their say over the pieces you made together.',
-'You kept the agreement that gave your partners a vote.|Selling control and taking the Vauclair job are off the table.'],
+'Your partners want to keep approving the work you made together.|Selling control and taking the Vauclair job are off the table.'],
 offer:[
 'The house wants the audience you built and the fashion credibility you earned.|You now have to decide how much of the house style to keep.',
 'You chose to keep your time for the label.|Your existing agreements still determine which designs you control.'],
 'quiet-season':[
 'The commission pays for work that carries a client’s name.|You have another month in the studio and no new orders of your own.',
-'You paid for samples before buyers committed to the collection.|You are carrying the risk until a shop orders.',
+'You paid for samples before buyers committed to the collection.|Until a buyer orders, you have to cover the cost of the samples yourself.',
 'Local makers came to work with you as well as to shop.|You can keep making pieces on a small scale.'],
 'no-offer':[
 'The independent shops can take small quantities.|You can keep producing without landing a big account.',
 'Commissions take time away from your own releases.|The studio stays open and your label appears less often.',
 'You paid for a new collection before knowing what would sell.|More people see your work and you have less cash to cover a slow season.'],
 stake:[
-'A majority stake gives the buyer control over the business.|Your vote alone can no longer settle the label’s future.',
+'A majority stake gives the buyer control over the business.|The new board can reject designs you want to produce.',
 'The investor bought less than half of the company.|You keep design approval under your existing agreements.',
-'Your new partners have a financial stake in the collection.|You have funds for production and retain design approval.',
+'Your new partners have a financial stake in the collection.|You can pay for the next collection without giving investors the final say on designs.',
 'You kept ownership by declining outside money.|Your next run depends on cash and sales.'],
 heritage:[
 'The workshop kept the shape that buyers recognize.|Your influence is harder to see in the finished jacket.',
-'The workshop trusts that your customers will follow you to Vauclair.|You have room to change a signature detail.'],
+'The workshop trusts that your customers will follow you to Vauclair.|You can adapt a cut that Vauclair’s clients have recognized for twenty years.'],
 story:[
 'The reporter has a personal story that is easy to tell.|Readers learn where you came from and little about who chooses designers.',
 'You identified the people who control the guest list.|Readers can now ask them who gets invited.',
-'You used the interview to put two other designers in the room.|They can pay for training and still need a first job.'],
+'You used the interview to put two other designers in the room.|The reporter can now feature two new designers alongside you.'],
 forward:[
-'You paid for training and offered your time.|Two designers can afford to start. The first job is still uncertain.',
+'You paid for training and offered your time.|You’ve covered training costs. They still need a first employer.',
 'The client’s deadline takes the hours you would have spent teaching.|You can pay for studio time but can’t mentor this season.',
-'You hired other people to develop the prints.|Your signature now decides whose drawings reach production.'],
+'You hired other people to develop the prints.|With a team you can develop more prints. You also decide which newcomers get their first work into shops.'],
 'showroom-selection':[
-'Reserved spaces protect newcomers from being crowded out.|A different jury will decide who gets those places each season.',
+'Reserved spaces protect newcomers from being crowded out.|Newcomers can show their work before they have a sales record.',
 'Choosing by sales makes the rent easier to cover.|New designers need a sales record before they can get a rack.',
-'A draw takes the choice out of the founders’ hands.|Buyers won’t know in advance which labels they can visit.'],
+'A draw takes the choice out of the founders’ hands.|Lesser-known labels have the same chance of getting a rack as the best sellers.'],
 'reverse-rope':[
 'Changing the print takes time and gives the artist a public credit.|Customers can identify the illustrator who drew the image.',
 'The private payment settles the fee alone.|The launch stays on schedule and the illustrator remains unnamed.',
 'The legal review allowed the launch without an agreement.|Customers can now compare the artist’s drawing with your print.'],
 'access-rope':[
-'You shared a contact you had to earn yourself.|The designer now has a contact. The buyer still decides whether to order.',
+'You shared a contact you had to earn yourself.|She can show her clothes directly to a buyer. An order still depends on the samples.',
 'Splitting the rent lowers the cost of a first show.|She can show buyers her work without an invitation.',
 'You kept the appointment that pays for your time.|The designer will have to find another way to reach the buyers.']
 };
@@ -221,11 +221,16 @@ export function consequence(s,h){
  if(h.choice==='paris.1'&&!f.credible_runway)[why,impact]=['The label hadn’t built enough street recognition to persuade the critics.','The runway brings no orders to pay for the next collection.'];
  if(h.choice==='post.1'&&h.effects.cr===3)why='People recognized your label from Rafi’s tour. They passed the photograph along.';
  if(h.choice==='collab.2'&&!f.collab)[why,impact]=['The house isn’t confident enough of your following to commit every season.','There is no deal and no payment from Vauclair.'];
- if(h.choice==='heritage.2'&&!(h.effects.au>0))[why,impact]=['The workshop doubts enough customers will follow you to the house.','The original shoulder stays in the collection.'];
+ if(h.choice==='heritage.2'&&!(h.effects.au>0))[why,impact]=['The workshop doubts enough customers will follow you to the house.','The workshop can still overrule you on the shape of a jacket.'];
  if(h.choice==='partner-terms.1'&&f.partner_refused)[why,impact]=[f.rafi_partner?'You and Rafi agreed to share the tour designs. He still wants a vote.':'Maya stayed because you promised to decide together after the magazine cover.','You can exclude the shared work or walk away from the deal.'];
  if(h.choice==='offer.2'&&f.rights_preserved)why='You agreed to let your partners keep their vote on the shared designs.';
  if(h.choice==='bomber.1'&&has('make.3'))why='You already raised the price of the local tees. Regulars now face another increase.';
  if(h.scene==='name'&&h.finance?.entries.some(e=>e.amount>0))why+=' The money coming in is from your earlier Paris '+(has('paris.2')?'showroom':'runway')+' orders.';
+ if(['partner-terms.3','partner-counter.2'].includes(h.choice)){
+  const closed=s.flags.paused_label||s.history.slice(0,s.history.indexOf(h)).some(x=>x.scene==='no-offer');
+  impact=closed?'You can sell a minority share. You can’t sell control of the label.':'You can sell a minority share. A takeover or a move to Vauclair would break the agreement.';
+ }
+ if(h.choice==='funding-crisis.3'&&s.history.some(x=>x.scene==='no-offer'))impact='You’ll be paid for client work while your own collection is on hold.';
  if(h.carry){
   const reasons={
    'Guest designers':has('h-street-look.2')?'The skate designer you hired in 2011 brought customers to the launch.':'The makers you invited to curate the archive brought their own customers.',

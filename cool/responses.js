@@ -30,7 +30,7 @@ const responses={
  'h-street-look.1':[
   wary('Skaters are calling us copycats.'),
   against('Why pay us more for someone else’s design?'),
-  wary('Did anyone ask why they cut that sleeve?')],
+  wary('I’d like to ask the designer how that sleeve lets skaters move.')],
  'h-street-look.2':[
   supports('Artists who ignored my calls are calling back.'),
   wary('Whose name will make the headlines?'),
@@ -156,7 +156,7 @@ const responses={
   wary('Will his fans recognize anything of ours?'),
   wary('I want him at a fitting first.')],
  'h-hire.2':[
-  wary('How will young shoppers discover him?'),
+  wary('Our clients know his work. How will we introduce him to younger buyers?'),
   supports('Our regulars are in good hands.'),
   supports('He knows exactly who can fix that sleeve.')],
  'h-hire.3':[
@@ -170,14 +170,14 @@ const responses={
  'h-codes.2':[
   supports('A reason to try us again.'),
   wary('One client thought she’d entered the wrong showroom.'),
-  supports('Our youngest cutter taught us a new technique.')],
+  supports('Our youngest cutter found a way to use the old stitch on the new shoulder.')],
  'h-workshop.1':[
-  wary('Who approves the campaign photographs?'),
+  wary('Will both teams agree on a design in time for the campaign shoot?'),
   supports('Neither side can sign off alone.'),
   supports('We can challenge each other at fittings.')],
  'h-workshop.2':[
   against('What if we reject his boldest work?'),
-  supports('Our signature cuts are safe.'),
+  supports('Colette can stop a jacket that looks nothing like Vauclair.'),
   supports('I can send a badly cut jacket back.')],
  'h-workshop.3':[
   supports('His fans will see his ideas in stores.'),
@@ -205,7 +205,7 @@ const responses={
   neutral('Our production schedule stands.')],
  'h-drops.1':[
   supports('Shoppers will check back between shows.'),
-  wary('When does a surprise become routine?'),
+  wary('If we release something every month, will anyone wait for the show?'),
   supports('We’ve kept the fitting dates for coats.')],
  'h-drops.2':[
   wary('Where will impatient buyers go?'),
@@ -214,7 +214,7 @@ const responses={
  'h-final-rope.1':[
   supports('The illustrator is sharing the new poster.'),
   wary('Our rival got the preview we spent months arranging.'),
-  supports('That signature matters to everyone in my workshop.')],
+  supports('My apprentices noticed you put the artist’s name on the poster.')],
  'h-final-rope.2':[
   wary('Who do we say drew it?'),
   supports('We kept launch day, even if we lost the preview.'),

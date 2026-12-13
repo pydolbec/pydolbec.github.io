@@ -3,7 +3,7 @@
 export function houseStanding(r) {
   if(r.co>=9)return {label:'Part of the conversation',detail:'The house connects with the tastes and communities shaping fashion now. The terms of that connection still matter: whose work is visible, and who has the final say?'};
   if(r.co>=6)return {label:'Finding renewed relevance',detail:'A new audience sees something of its world in Vauclair. Keeping that connection alive takes more than a famous name or a successful launch.'};
-  if(r.co>=4)return {label:'Relevance still fragile',detail:'There are signs of a connection with a changing audience, but the house has not yet secured a place in its cultural world.'};
+  if(r.co>=4)return {label:'Relevance still fragile',detail:'Younger shoppers have noticed a few pieces. They still look to other labels for the next trend.'};
   return {label:'Losing cultural relevance',detail:'Vauclair’s name is familiar, but the people shaping taste are looking elsewhere. Prestige and resources alone do not make the house matter to them.'};
 }
 
@@ -12,27 +12,27 @@ export function houseEnding(original,state) {
   const endings={
     'A beautiful museum':{
       title:'No longer cool',
-      epilogue:'The exhibition of Vauclair’s past collections sells out. Clients still order your classic coats. Their children line up for a label that held its first show last year.'
+      epilogue:'Your regular clients still order coats made to measure. Their children queue for a newer label. Vauclair remains exclusive, but younger buyers look elsewhere for ideas.'
     },
     'Faded house':{
       title:'No longer cool or exclusive',
-      epilogue:'Your campaign fills the city. A client spots her bag on a discount rack and cancels her fitting. The students at the bus stop walk past the posters without looking up.'
+      epilogue:'A longtime client cancels her fitting. She says Vauclair no longer feels special. Younger shoppers walk past your new campaign without stopping.'
     },
     'Lost luster':{
       title:'Popular, but less exclusive',
-      epilogue:'Two friends come into the flagship wearing pieces from your last collection. They each buy a jacket. Upstairs, a longtime client asks her adviser for something she won’t see on the street.'
+      epilogue:'Younger shoppers come back for a second jacket. Upstairs, a longtime client asks for something she won’t see on the street. You’ve widened your audience at the cost of exclusivity.'
     },
     'Subsumed, and stronger':{
       title:'New fans, old rules',
-      epilogue:'Young buyers crowd the preview. Private fittings are booked through June. '+(state.flags.atelier_veto?'The workshop can send a design back, even when the director wants it in the shops.':'Vauclair’s established leadership still decides which designs reach the stores.')
+      epilogue:'Young buyers fill the store. Longtime clients book private fittings months ahead. '+(state.flags.atelier_veto?'Colette’s workshop still decides which of the new director’s designs get made.':'Vauclair’s established leadership still decides which designs reach the stores.')
     },
     'Transformed from within':{
       title:state.flags.director_mandate?'A new creative order':'New fans, shared power',
-      epilogue:'Your regular clients return for fittings and younger buyers stay for the show. '+(state.flags.director_mandate?'The cutters bring the jacket to the new director for final approval.':'The director and the workshop both have to approve the new jacket.')
+      epilogue:'You’ve brought younger buyers to the show and kept regulars coming back for fittings. '+(state.flags.director_mandate?'The workshop advises the streetwear designer. He makes the final call on each design.':'The director and the workshop must now agree before a jacket goes into production.')
     },
     'Renewed':{
       title:'Back in fashion',
-      epilogue:'A mother books a fitting. Her daughter asks for a seat at the show. At the studio, the new head of menswear opens the review with a full order book.'
+      epilogue:'A mother books a fitting. Her daughter asks for a seat at the show. Under the '+(state.history.some(h=>h.choice==='h-hire.2')?'workshop veteran':'couture designer')+', Vauclair has won younger buyers and kept its prestige.'
     }
   };
   const result=endings[artKey];

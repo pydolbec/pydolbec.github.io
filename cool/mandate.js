@@ -3,7 +3,7 @@ export const meetingOptions={
  'h-coalition.2':{l:'Call a vote to share creative control',o:'The board approved shared control. You can offer a permanent partnership and interview the streetwear designer for menswear without another vote.'},
  'h-coalition.3':{l:'Keep final approval with Vauclair’s board',o:'You chose to give the board final approval over designs. You can offer one season only. No vote was needed.'},
  'h-board-review.1':{l:'Call a vote to interview the streetwear designer'},
- 'h-board-review.2':{l:'Keep the shortlist to established designers',o:'You ruled out an outside candidate without calling a vote. The workshop veteran and the couture designer are still in the running.'}
+ 'h-board-review.2':{l:'Keep the shortlist to established designers',o:'You ruled out the streetwear designer without calling a vote. You can still hire the workshop veteran or the couture designer.'}
 };
 const picked=(s,id)=>s.history.some(h=>h.choice===id);
 export function hireOutcome(s){
@@ -29,7 +29,7 @@ export function houseLines(s,lines){
  const veteran=picked(s,'h-hire.2');
  if(s.current==='h-drops')return [
   lines[0],
-  ['YOU',veteran?'Our new director trained half the cutters here. What does she think?':'The couture designer wants us to make people dream again. What did he say?'],
+  ['YOU',veteran?'Our new director trained half the cutters here. Can he spare them between shows?':'Our new director wanted to show all the pieces together in Paris. Has he changed his mind?'],
   [veteran?'WORKSHOP VETERAN':'COUTURE DIRECTOR',veteran?'Every Friday I teach apprentices to embroider these coats. Which lesson do I cancel?':'You hired me to create a collection people dream about. Now you want it gone in twelve minutes?'],
   ['YOU',veteran?'Could we release small pieces early and protect the training days?':'What if we release small pieces early and save the coats for Paris?'],...lines.slice(4)
  ];
@@ -37,15 +37,15 @@ export function houseLines(s,lines){
   [veteran?'WORKSHOP VETERAN':'COUTURE DIRECTOR',veteran?'If we take over, will our cutters have to fill their orders too?':'Their customers know the founders by name. How many will stay if we take over?']
  ];
  if(rivalWeek(s))return [
-  ['INVESTMENT DIRECTOR','Three buyers cancelled. The showcase we funded now runs a fashion week on the same dates as ours.'],
-  ['YOU','The founders want our investment. Could they bring those buyers to see us too?'],
+  ['INVESTMENT DIRECTOR','Three buyers cancelled to attend the rival fashion week. The label we want to invest in is showing there.'],
+  ['YOU','Could the founders bring those buyers to see our collection too?'],
   ['INVESTMENT DIRECTOR','They’ll host a joint preview between shows if we let them keep creative control.']
  ];
  const chosen=picked(s,'h-board-review.2');
  if(s.current==='h-hire'&&s.flags.restricted_mandate){
-  return [['HR DIRECTOR',chosen?'You asked for two candidates from established fashion houses. Here are their portfolios.':'The board turned down your request. We have two candidates left.'],...lines.slice(1,4),['HR DIRECTOR',chosen?'I’ll let the independent designer know you decided against an interview.':'I’ll tell the independent designer why the board declined the interview.']];
+  return [['HR DIRECTOR',chosen?'You asked for two candidates. Here are the portfolios of our workshop veteran and the couture designer.':'The board turned down your request. We have two candidates left.'],...lines.slice(1,4),['HR DIRECTOR',chosen?'I’ll let the independent designer know you decided against an interview.':'I’ll tell the independent designer why the board declined the interview.']];
  }
- if(s.current==='h-hire')return lines.map(([who,words])=>[who,words.replace('The board has agreed that we can hire this designer.','Last year’s agreement let us interview him. The appointment is yours.').replace('The board has approved an outsider and funded workshop support.','The board let us interview him and agreed to train the workshop team.')]);
+ if(s.current==='h-hire')return lines.map(([who,words])=>[who,words.replace('The board has agreed that we can hire this designer.','Last year’s agreement let us interview him. The appointment is yours.').replace('The board has approved an outsider and funded workshop support.','The board approved his interview and agreed to train the workshop team.')]);
  if(s.current==='h-collab'&&s.flags.board_veto)return lines.map(([who,words])=>[who,words.startsWith('The board must approve')?'You gave our board the final say. Will the founder accept that for one season?':words]);
  return lines;
 }

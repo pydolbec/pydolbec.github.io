@@ -163,7 +163,7 @@ const OTS = (() => {
   }
   const changes=[];
   if(f.shared_showroom||f.collective_access)changes.push('You helped pay for a space where independent designers can show buyers their work.');
-  if(f.shared_credit||f.collective_credit)changes.push('You agreed to share credit for the designs.');
+  if(f.shared_credit||f.collective_credit)changes.push(f.collective_credit?'You shared ownership of the designs with the crew.':'You and Maya agreed to approve designs together.');
   if(f.maya_departed)changes.push('Maya stepped away after the dispute over design credit.');
   if(f.local_invest)changes.push('Luc trained an apprentice and can now fill larger orders.');
   if(f.rights_preserved)changes.push('Your earlier agreements still protected your partners’ work, so you could not accept some outside deals.');
@@ -195,15 +195,15 @@ const OTS = (() => {
   }
   if(!changes.length)changes.push('You changed your own position. The rules for other designers largely stayed the same.');
   const epilogues={
-  "You changed the house": "An apprentice suggests changing the cut of a jacket. The workshop director hands over the chalk. “Show us.” Since you took the job, even the newest cutters have a say at fittings.",
-  "Inside the house": "You bring three sketches to your first fitting as director. The workshop rejects the first because it looks too little like Vauclair. The second needs the board’s approval. You pull out the third.",
-  "Cashed out": "A customer spots your first design in a new store and asks what you’re making next. You have sketches ready. Since you sold 51% of the label, the new board decides which ones get made.",
-  "A different kind of career": "A client pays you to design a jacket for their collection. It looks like one you used to sell under your own name. Your label is still on hold, but design work pays your rent.",
-  "A house of your own": "A buyer who once ignored your calls now asks for an appointment. Your original customers still line up on release day. You decide what goes into the next collection.",
-  "Luxury streetwear, on your terms": "A magazine features your latest shirt. On the way home, you see someone wearing it in your old neighbourhood. You still decide what carries your name.",
-  "Still streetwear": "You release a new shirt. Regulars place orders before lunch. The fashion editors you sent photos to still haven’t replied.",
-  "Fashion without a home": "A magazine praises your shirts. Your regulars stop ordering. The boxes sit unsold.",
-  "Lost in between": "No reviews appear. Customers who used to wait for your next release now follow other labels. You open your sketchbook and wonder who you’re designing for.",
+  "You changed the house": "At a fitting, an apprentice suggests a new cut. The workshop director hands over the chalk. “Show us.” You’ve given junior cutters a say in how Vauclair makes its jackets.",
+  "Inside the house": "Two years into the job, you still need approval for a new cut. You lead Vauclair menswear, but the house decides which of your ideas reach the shops.",
+  "Cashed out": "Your shirts reach new stores. You still draw the designs, but selling 51% of the label gave the new owners the final vote on what gets made.",
+  "A different kind of career": "You recognize your jacket in a shop window. Another company’s name is on the tag. Commissions pay your rent while your own label stays on hold.",
+  "A house of your own": "Buyers who used to ignore your calls now book appointments months ahead. Your regulars still line up for new releases. You decide what to make next.",
+  "Luxury streetwear, on your terms": "Your shirt makes the fashion pages. On the way home you see someone wearing it in your old neighbourhood. You’ve kept both audiences and control of the designs.",
+  "Still streetwear": "Your regulars order the new shirt before lunch. They keep your label in business, even as department stores hesitate to place an order.",
+  "Fashion without a home": "A magazine praises the collection. Your old customers have stopped ordering, and the attention from the press hasn’t sold the boxes of shirts in your studio.",
+  "Lost in between": "The shops that used to reorder your shirts have stopped calling. Fashion buyers have yet to take their place. Who will you design the next collection for?",
   "Subsumed, and stronger": "The board meets after a good season. Orders are strong, the private-client book is healthy, and the press wants to see what the house does next. Finance puts a new partnership proposal on the table. The question of who signs the agreement still belongs largely to Vauclair.",
   "Transformed from within": "A collection review runs late. Someone proposes changing an archive pattern; the workshop explains how it might be done. A newer member of the team argues for a different approach and is still in the room when the decision is made. Buyers are waiting downstairs. The house has a future, and more people have a stake in shaping it.",
   "Renewed": "The flagship fills with two generations of customers. In the private showroom, a client orders a coat; downstairs, a younger buyer tries on a jacket. Marketing brings the figures upstairs. The chair opens the next collection meeting with the usual people at the table.",

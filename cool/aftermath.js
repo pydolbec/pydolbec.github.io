@@ -41,7 +41,7 @@ export function receiptDetail(s,text=false){
  const h=s.history.at(-1);
  const art=s.role==='house'?illustration(s,h,text):'';
  const guest=s.role==='house'&&existing[h.choice]?quote(existing[h.choice]):'';
- return '<div class="account">'+art+guest+(shopTalk(s).length?'<h3>Why it happened</h3><p>'+esc(consequence(s,h).why)+'</p>':'')+'<p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
+ return '<div class="account">'+art+guest+(s.role==='street'?'<h3>Why it happened</h3><p>'+esc(consequence(s,h).why)+'</p>':'')+'<p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
 }
 export function feedback(s,text){
  const h=s.history.at(-1),home=s.role==='house';
@@ -56,9 +56,9 @@ export function feedback(s,text){
  const why=parts.why,what=parts.impact;
  const concise={
  'h-outlets.2':'Private clients book fittings again. Younger shoppers still walk past.',
- 'h-outlet-pressure.1':'Boutique clients can now tell the two lines apart.',
+ 'h-outlet-pressure.1':'The outlets get a new name. Colette’s workshop gains a vote on plans for the main collection.',
  'h-outlet-pressure.2':'The same initials now appear on full-price bags and discounted ones. Outlet sales hold up.',
- 'h-board-review.2':'HR sets aside the independent designer’s portfolio.',
+ 'h-board-review.2':'You skip the vote. HR puts the streetwear designer’s portfolio aside.',
  'h-coalition.1':'Vauclair agrees to a one-season trial and a study of demand.',
  'h-coalition.3':'The board retains final approval over the designs.',
  'h-hire.1':'Reporters call before the new director has even seen his desk.',
@@ -72,9 +72,10 @@ export function feedback(s,text){
  'copy.3':'The new shirts sell out by Sunday. An old customer writes, “Glad you’re still doing your thing.”',
  'tour-merch.1':'Rafi hands you the mic. “Meet my partner. We’re making the next collection together.”',
  'tour-merch.2':'Rafi checks the deal. “A fee now and a cut of sales? Fine. The drawings are yours.”',
+ ...((s.resources.cr>4&&h.choice.startsWith('local-capacity.'))?{
  'local-capacity.1':'Luc unpacks the new press. “Give me a week to teach the apprentice.”',
  'local-capacity.2':'Luc sets the first jacket aside. “I’ll make these. Send the extra orders across town.”',
- 'local-capacity.3':'Luc calls the last shop on the list. “I can give you six shirts this week. You ordered twelve.”',
+ 'local-capacity.3':'Luc calls the last shop on the list. “I can give you six shirts this week. You ordered twelve.”'}:{}),
  'name.1':'Maya opens the magazine to your portrait. “Where’s the rest of the crew?”',
  'post.2':'Two critics reply after the samples arrive.',
  'post.3':'Orders keep coming in. The press samples are on their way.',
@@ -84,8 +85,8 @@ export function feedback(s,text){
  'stake.4':'You turn down the offer to open three stores.',
  'crew-credit.1':'Maya pulls her chair back to the table. “Then let’s pick the next print together.”',
  'crew-credit.2':'Maya takes the payment and packs her things. “You can keep the designs.”',
- 'crew-credit.3':'Maya passes the proof around. “Check your names before we print the tags.”',
- 'offer.1':'You sign on as menswear director. Only the agreed designs go to the house.',
+ 'crew-credit.3':'Everyone signs the ownership agreement. Maya passes the tags around. “Check the spelling before we print.”',
+ 'offer.1':s.flags.rights_ringfenced?'You sign on as menswear director. The designs you share with your partners stay out of the contract.':'You sign on as Vauclair’s menswear director. Your first show is in January.',
  'funding-crisis.1':'You cut the collection and keep $2,000 in the business for now.'
  };
  if(concise[h.choice]&&!h.carry&&!['h-board-review','h-coalition'].includes(h.scene))happened=concise[h.choice];
@@ -97,7 +98,7 @@ export function feedback(s,text){
   let impact=h.carry?why:key?what:'';
   if(h.scene==='h-hire'&&s.flags.separate_showcase&&(s.flags.hired||s.history.some(x=>x.choice==='h-collab.2')))impact='';
   const veteran=s.history.some(x=>x.choice==='h-hire.2');
-  if(h.choice==='h-drops.1')happened=veteran?'Small pieces sell. Friday training continues.':'Small pieces sell. The coats debut in Paris.';
+  if(h.choice==='h-drops.1')happened=veteran?'The smaller items sell between shows. The apprentices still train on Fridays.':'Shops sell the smaller items early. The director saves the coats for Paris.';
   if(h.choice==='h-drops.2')happened=veteran?'The apprentices finish their first coats. Shops wait until next season for new pieces.':'The couture director unveils the full collection in Paris. Shops waited all season for it.';
   if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
   if(h.scene==='h-hire'&&!s.flags.hired)impact=s.flags.board_veto?'Under your 2017 rule, the board must approve the new director’s designs.':'You left final design approval with the new director.';
@@ -132,7 +133,10 @@ export function feedback(s,text){
   'reverse-rope.1':'You delay the launch, pay the illustrator and print their name on the shirts.'
  };
  if(heard&&!h.carry&&short[h.choice])happened=short[h.choice];
- const explain=!heard||h.carry||['paris.1','collab.2','offer.2'].includes(h.choice);
+ // Explain a condition when earlier choices changed the result. Keep other background in details.
+ const explain=h.carry||['paris.1','collab.2','heritage.2'].includes(h.choice)||
+  (h.choice==='partner-terms.1'&&s.flags.partner_refused)||(h.choice==='post.1'&&h.effects.cr===3);
+ const subject=s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
@@ -141,7 +145,7 @@ export function feedback(s,text){
  return '<section class="paper effect'+(side?' paired':'')+(heard?' with-shops':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
  '<div class="effect-item"><h2>What happened</h2><p>'+esc(happened)+'</p></div>'+
  (explain?'<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>':'')+
- '<aside class="effect-impact"><h2>What this means for '+(home?'Vauclair':'your label')+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+
- '<div class="effect-controls"><button data-receipt="1">'+(home?(h.carry?'See the earlier decisions':'More on this decision'):heard?'Decision details':'Budget details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
+ '<aside class="effect-impact"><h2>What this means for '+subject+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+
+ '<div class="effect-controls"><button data-receipt="1">'+'Decision details'+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
 }
 

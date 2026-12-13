@@ -3,39 +3,39 @@ import {story} from './content.js';
 
 // One short, in-world prompt per decision. No additional scores or rules.
 const challenges = {
-  copy: ['Make a name of your own', 'Paris has seen the drawing. How do you get people to remember the name on the label?'],
+  copy: ['Make a name of your own', 'Vauclair put your print on its runway. How will you get people to recognize your work?'],
   'public-echo': ['A name in print', 'Whose names should the magazine print alongside the story of your shirt?'],
   'legal-reply': ['The cost of a claim', 'How much money can you spend fighting Vauclair and still make your next collection?'],
   make: ['A price your crowd can pay', 'Can you impress buyers and keep your shirts affordable?'],
   mood: ['A look of your own', 'What would make someone recognize one of your pieces from across the street?'],
   night: ['Beyond the shop', 'Which collaboration will bring new people to the label?'],
-  'club-night': ['A bigger room', 'Whose music gets played when a sponsor pays for the night?'],
+  'club-night': ['A bigger room', 'Is a bigger room worth putting a sponsor’s name on your club night?'],
   'tour-merch': ['After the tour', 'Rafi helped sell the shirts. What share of the next collection should be his?'],
-  'flash-rights': ['Permission to print', 'Several artists had a hand in the drawing. What would make the next shirt yours to sell?'],
+  'flash-rights': ['Permission to print', 'Several artists had a hand in the drawing. Whose permission do you need to print it on shirts?'],
   shelf: ['Beyond the basement', 'Does a place in casualwear help your label reach the people you want?'],
   post: ['Twelve hoodies left', 'How many orders can you fill and still get a hoodie to the critics?'],
-  paris: ['Six minutes in Paris', 'What would a runway show buy you that a private meeting couldn’t?'],
-  name: ['One face on the cover', 'If the magazine puts your name on the cover, who gets credit for the rest of the work?'],
+  paris: ['Six minutes in Paris', 'Is the publicity of a runway show worth $3,000 more than meeting buyers in a showroom?'],
+  name: ['One face on the cover', 'A solo cover could get buyers interested. How will the people who designed the collection with you feel?'],
   'italian-terms': ['The price of a smaller run', 'Would you let a distributor decide where you sell if it paid for production?'],
   'local-capacity': ['A thousand orders', 'Luc can make three hundred pieces. What part of the work should stay in his shop?'],
-  'crew-credit': ['Maya’s place in the label', 'When the next collection takes shape, which decisions will Maya get to make?'],
-  couture: ['Sweatshirts at couture week', 'What do you want a couture audience to see in the clothes your crowd wears every day?'],
-  'off-calendar': ['A show of your own', 'How much could four labels do together while they wait for an invitation?'],
-  collab: ['One season at Vauclair', 'When the last piece sells, what will people remember about your label?'],
+  'crew-credit': ['Maya’s place in the label', 'Maya helped design the collection. Who should own it and decide where it goes next?'],
+  couture: ['Sweatshirts at couture week', 'Do you show the handwork couture buyers expect or put everyday clothes on the runway?'],
+  'off-calendar': ['A show of your own', 'Can four independent labels reach buyers without a place on the official schedule?'],
+  collab: ['One season at Vauclair', 'Would you risk the one-season offer by asking Vauclair to put both names on every collection?'],
   'outside-deal': ['A season without Vauclair', 'With the house looking elsewhere, where will the next season’s work come from?'],
   bomber: ['The price of a familiar jacket', 'Vauclair can charge thirty thousand for a bomber. Who could still buy yours if you raised the price?'],
-  'funding-crisis': ['Friday’s payroll', 'The money arrives next month. What can you promise today to keep the crew paid?'],
-  'partner-terms': ['A second signature', 'Which designs are yours to offer, and which need someone else’s agreement?'],
-  'partner-counter': ['The limits of the deal', 'Is the offer still worth taking if the work you share stays out of it?'],
+  'funding-crisis': ['Friday’s payroll', 'Your team needs paying on Friday. How will you cover wages until customers pay next month?'],
+  'partner-terms': ['A second signature', 'Could you sell control of the label or take a job at Vauclair without giving away your partners’ designs?'],
+  'partner-counter': ['The limits of the deal', 'Will you negotiate for your own designs or keep the collection together and limit what you can sell?'],
   offer: ['Your name or theirs', 'Vauclair can give you a team and a budget. How much room will that leave for your own label?'],
   'quiet-season': ['Two orders today', 'What can keep the studio open while you find out who still wants the clothes?'],
   'no-offer': ['A future beyond Vauclair', 'How much of the next season can you afford to spend building your own label?'],
   heritage: ['Inside Vauclair', 'How far can you change the cut of a jacket before clients stop recognizing the house?'],
-  stake: ['Three stores and a vote', 'Three stores would put your clothes in front of new buyers. How much of the label would you give up, if any?'],
+  stake: ['Who controls the label?', 'Three stores would put your clothes in front of new buyers. How much of the label would you give up, if any?'],
   story: ['The people behind the headline', 'The reporter wants a story about your success. Who else should get a chance to tell theirs?'],
-  forward: ['On the other side of the rope', 'How much time or money can you spare for a new designer?'],
+  forward: ['A first job in fashion', 'Will you teach new designers, hire them or take a paying job yourself?'],
   'showroom-selection': ['Twelve places for twenty-seven labels', 'Established labels bring buyers to the showroom. How many places should you save for newcomers?'],
-  'reverse-rope': ['The other side of a claim', 'You once saw your print on another runway. What do you owe this artist?'],
+  'reverse-rope': ['An illustrator’s claim', 'You once saw your work on Vauclair’s runway. Now an artist says you copied their drawing. How will you respond?'],
   'access-rope': ['An introduction', 'You know how long the wait for a buyer can be. How much of your time can you give the next designer?']
 };
 
@@ -61,6 +61,8 @@ function promptFor({current, resources, flags}) {
 
 export function streetChallenge(s) {
   if (s?.role !== 'street' || s.finished || !s.current) return '';
-  const [title, detail] = s.current==='offer'&&s.flags.rights_preserved?['An earlier promise','You promised to keep the shared work independent. What does that promise cost you?']:streetMemory(s)||promptFor(s);
+  const closed=s.flags.paused_label||s.history.some(h=>h.scene==='no-offer');
+  const rights=s.current==='collab'&&s.flags.collective_credit&&!s.flags.exclusive_distribution?['Shared ownership','The crew agreed to one season only. Is it worth putting both names on six pieces?']:closed&&s.current==='partner-terms'?['Selling the label','A buyer may want control of the label. Which designs can you sell without your partners’ permission?']:null;
+  const [title, detail] =rights||( s.current==='offer'&&s.flags.rights_preserved?['An earlier promise','You promised to keep the shared work independent. What does that promise cost you?']:streetMemory(s)||promptFor(s));
   return `<aside class="culture-context street-challenge" aria-label="The label’s central challenge"><div class="eyebrow">The label’s central challenge</div><h2>${title}</h2><p>${detail}</p></aside>`;
 }

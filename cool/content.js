@@ -816,7 +816,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Pay for Italian samples and a production deposit",
+          "l": "Pay for Italian samples and reserve factory time",
           "tg": "weave",
           "e": {
             "cm": 2,
@@ -844,7 +844,7 @@ export const story = {
           }
         },
         {
-          "l": "Print with Luc and charge luxury prices",
+          "l": "Charge luxury prices for Luc’s locally printed tees",
           "tg": "weave",
           "e": {
             "cm": 1,
@@ -989,7 +989,7 @@ export const story = {
           }
         },
         {
-          "l": "Learn tattoo design with Ines",
+          "l": "Learn to draw tattoo designs with Ines",
           "tg": "fields",
           "e": {
             "cr": 2
@@ -1061,7 +1061,7 @@ export const story = {
           }
         },
         {
-          "l": "Take the department store’s casualwear rack",
+          "l": "Sell on the department store’s casualwear floor",
           "tg": "weave",
           "e": {
             "cm": 1,
@@ -1121,7 +1121,7 @@ export const story = {
           }
         },
         {
-          "l": "Send samples to the critics",
+          "l": "Send hoodies to critics instead of selling them",
           "tg": "weave",
           "e": {
             "cm": 1,
@@ -1290,28 +1290,28 @@ export const story = {
       "year": 2015,
       "title": "One name on the cover",
       "location": "Photo studio",
-      "setup": "High fashion likes to put one designer’s name and story behind a collection. Until now, you have worked as a crew.",
+      "setup": "A magazine offers you a solo cover. A gallery has also invited you to show your paintings to editors.",
       "dialogue": [
         [
           "EDITOR",
-          "I need a name for the cover."
+          "We want your face on the cover. Readers want to meet the designer."
         ],
         [
           "YOU",
-          "There are a few of us."
+          "Maya and I designed the collection with our crew. Can you feature us together?"
         ],
         [
           "EDITOR",
-          "The magazine wants a face. A collective is a harder sell."
+          "I can give you the cover if we feature one designer."
         ],
         [
           "YOU",
-          "So do I put my name on the door, or let the work speak?"
+          "The gallery offered to show my paintings. I could meet the fashion press there instead."
         ]
       ],
       "choices": [
         {
-          "l": "Put your own name on the label",
+          "l": "Take the cover and put your name on the label",
           "tg": "logic",
           "e": {
             "cm": 1,
@@ -1325,13 +1325,13 @@ export const story = {
           }
         },
         {
-          "l": "Show your paintings in a gallery",
+          "l": "Skip the cover and exhibit your paintings",
           "tg": "logic",
           "e": {
             "cm": 2,
             "$": -2
           },
-          "o": "A curator stays until closing. A fashion editor who ignored your emails asks to see photos of the next collection.",
+          "o": "At your exhibition, an editor who ignored your emails asks to see the collection.",
           "id": "name.2",
           "finance": {
             "reason": "Gallery and exhibition costs",
@@ -1339,12 +1339,12 @@ export const story = {
           }
         },
         {
-          "l": "Keep signing the work as a collective",
+          "l": "Ask the magazine to credit the whole team",
           "tg": "roots",
           "e": {
             "cr": 1
           },
-          "o": "The crew agrees to put everyone’s name on the work. Magazine editors still want one person to interview.",
+          "o": "Everyone signs the work. The editor still wants one person for the cover.",
           "id": "name.3",
           "f": "collective_credit",
           "finance": {
@@ -1375,7 +1375,7 @@ export const story = {
           },
           "prepend": [
             "MAYA",
-            "Another interview with just your name? This is becoming a habit."
+            "The local magazine put you in the headline. Will this one name the rest of us?"
           ]
         }
       ]
@@ -1422,7 +1422,7 @@ export const story = {
           }
         },
         {
-          "l": "Poke fun at luxury with everyday clothes",
+          "l": "Use everyday clothes to poke fun at luxury fashion",
           "tg": "reconf",
           "e": {
             "cm": 1,
@@ -1503,7 +1503,7 @@ export const story = {
           }
         },
         {
-          "l": "Ask for both names on every main collection",
+          "l": "Ask for both names on every collection, risking the deal",
           "tg": "amb",
           "e": {
             "au": 0
@@ -1549,7 +1549,7 @@ export const story = {
         },
         {
           "id": "collab.4",
-          "l": "Pay for the distributor’s approval and accept",
+          "l": "Pay the distributor’s fee and accept one season",
           "tg": "comp",
           "e": {
             "st": 1,
@@ -1661,7 +1661,7 @@ export const story = {
           }
         },
         {
-          "l": "Release a small batch and allow resale",
+          "l": "Limit supply and let buyers resell the jackets",
           "tg": "access",
           "e": {
             "cr": 2,
@@ -1724,7 +1724,7 @@ export const story = {
             "$": 5
           },
           "f": "cd",
-          "o": "You take the menswear job. The house gets only the designs you have agreed it may use. You now approve new menswear designs.",
+          "o": "You take charge of menswear at Vauclair. Your first collection is due in January.",
           "id": "offer.1",
           "requires": {
             "any": [
@@ -1836,7 +1836,7 @@ export const story = {
           }
         },
         {
-          "l": "Work streetwear shapes into the house style",
+          "l": "Ask the cutters to try a looser shoulder",
           "tg": "subvert",
           "e": {},
           "ok": {
@@ -1872,11 +1872,11 @@ export const story = {
         ],
         [
           "YOU",
-          "My crew got me here. Who gets the same chance next year?"
+          "My crew helped me get here. So did the people who choose who gets to show in Paris."
         ],
         [
           "REPORTER",
-          "I have eight hundred words. Who else should I be writing about?"
+          "I have eight hundred words. Whose story should I tell?"
         ]
       ],
       "choices": [
@@ -1894,7 +1894,7 @@ export const story = {
           }
         },
         {
-          "l": "Name the people who still control fashion",
+          "l": "Name the people who decide who shows in Paris",
           "tg": "critique",
           "e": {
             "au": 1,
@@ -1936,19 +1936,19 @@ export const story = {
       "dialogue": [
         [
           "INVESTOR",
-          "Three stores next year. We’d need fifty-one percent."
+          "We’ll open three stores for you. We want 51% of the label."
         ],
         [
           "YOU",
-          "I’d have a lot more people making my clothes."
+          "What if I sell you a smaller share?"
         ],
         [
           "INVESTOR",
-          "And a board to approve the big decisions."
+          "Less money, but you’d keep control. At 51%, our board gets the deciding vote."
         ],
         [
           "YOU",
-          "Right. Who gets to say no?"
+          "I could also take less from the music and tech investors. They’d let me approve the designs."
         ]
       ],
       "choices": [
@@ -2003,7 +2003,7 @@ export const story = {
           }
         },
         {
-          "l": "Share ownership with music and tech investors",
+          "l": "Share ownership with music and tech investors. Keep design approval",
           "tg": "indep",
           "e": {
             "$": 3,
@@ -2095,7 +2095,7 @@ export const story = {
       "year": 2019,
       "title": "Who gets a start?",
       "location": "Back at the studio",
-      "setup": "Kids from your old scene ask how you did it.",
+      "setup": "A young designer asks for your help starting a career.",
       "dialogue": [
         [
           "YOUNG DESIGNER",
@@ -2103,11 +2103,11 @@ export const story = {
         ],
         [
           "YOU",
-          "So was the rent money. That shirt saved us."
+          "That shirt paid our rent. Are you looking for work?"
         ],
         [
           "YOUNG DESIGNER",
-          "I’m making my first collection. Any chance you could help?"
+          "I’m putting together my first collection. Could you teach me, or hire me to draw prints?"
         ]
       ],
       "choices": [
@@ -2119,7 +2119,7 @@ export const story = {
             "au": 1,
             "cr": 1
           },
-          "o": "Two young designers can now afford training. They will still have to find their own way into the industry.",
+          "o": "Two designers start training with your financial support. You meet them each week to review their work.",
           "id": "forward.1",
           "finance": {
             "reason": "Scholarships and mentoring budget",
@@ -2140,12 +2140,12 @@ export const story = {
           }
         },
         {
-          "l": "Hire a design team and approve its work",
+          "l": "Hire new designers and choose which prints to produce",
           "tg": "control",
           "e": {
             "$": -2
           },
-          "o": "The team brings you its first prints. You now decide which drawings go on the shirts.",
+          "o": "Three designers bring you their first sketches. You select two prints for the next collection.",
           "f": "commissioning_authority",
           "requires": {
             "min": {
@@ -2288,7 +2288,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Design a streetwear look in-house",
+          "l": "Adapt the skate label’s hoodie without hiring its designer",
           "tg": "coopt",
           "e": {
             "co": 1,
@@ -2339,7 +2339,7 @@ export const story = {
         ],
         [
           "LEGAL COUNSEL",
-          "Every board. Resale prices have doubled. Shall I send the letter?"
+          "They sold every board. Resale prices have doubled. Shall I tell them to stop using our initials?"
         ],
         [
           "YOU",
@@ -2348,7 +2348,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Demand that the skate label stop",
+          "l": "Demand that the skate label stop using your initials",
           "tg": "bound",
           "e": {
             "ex": 1,
@@ -2424,7 +2424,7 @@ export const story = {
           "id": "h-generation-gap.2"
         },
         {
-          "l": "Run pop-ups and a social campaign",
+          "l": "Open pop-up shops and promote them on social media",
           "tg": "newint",
           "e": {
             "co": 1
@@ -2497,7 +2497,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Lobby to keep the schedule closed",
+          "l": "Lobby to keep streetwear off the official schedule",
           "tg": "bound",
           "e": {
             "ex": 1,
@@ -2683,7 +2683,7 @@ export const story = {
           "id": "h-official.1"
         },
         {
-          "l": "Test small releases and track returning buyers",
+          "l": "Try small releases and track repeat purchases",
           "tg": "watch",
           "e": {
             "ct": 1
@@ -2765,7 +2765,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Give both labels equal billing for one season",
+          "l": "Put both names on the collection for one season",
           "tg": "comp",
           "e": {
             "co": 3
@@ -2774,7 +2774,7 @@ export const story = {
           "id": "h-collab.1"
         },
         {
-          "l": "Share the main line with the label every season",
+          "l": "Share design approval and billing every season",
           "tg": "dilute",
           "e": {
             "co": 3,
@@ -3006,7 +3006,7 @@ export const story = {
           "replace": [
             [
               "HR DIRECTOR",
-              "Three portfolios. The board will only consider two."
+              "Two candidates remain. Our workshop veteran and a couture designer from another house."
             ],
             [
               "YOU",
@@ -3075,7 +3075,7 @@ export const story = {
             },
             "line": [
               "HR DIRECTOR",
-              "The board has approved an outsider and funded workshop support."
+              "The board agreed to interview the streetwear designer. Colette’s team gets training and a seat at reviews."
             ]
           },
           {
@@ -3102,15 +3102,15 @@ export const story = {
       "dialogue": [
         [
           "ARTISTIC DIRECTOR",
-          "This jacket was drawn before I was born. Let me change the shoulder."
+          "The shoulder on this jacket has barely changed in twenty years. Let me try a different cut."
         ],
         [
           "WORKSHOP DIRECTOR",
-          "Our cutters spent twenty years on that shoulder. Come downstairs and work with them."
+          "Our clients recognize that shape. Try your idea with the cutters before you change it."
         ],
         [
           "YOU",
-          "Which parts of a Vauclair jacket have to stay?"
+          "How much can we change before our clients stop recognizing a Vauclair jacket?"
         ]
       ],
       "choices": [
@@ -3125,7 +3125,7 @@ export const story = {
           "f": "codes_lock"
         },
         {
-          "l": "Let the director and cutters reinterpret them",
+          "l": "Let the director and cutters change the signature cut",
           "tg": "cede",
           "e": {
             "co": 2,
@@ -3133,7 +3133,7 @@ export const story = {
             "ct": -2
           },
           "f": "cede",
-          "o": "The cutters use an old technique to make a new shoulder. Some clients barely recognize the jacket. The director asks to try another design from the archive.",
+          "o": "The cutters adapt an old technique to change the shoulder. Some clients barely recognize the jacket.",
           "id": "h-codes.2"
         }
       ],
@@ -3181,7 +3181,7 @@ export const story = {
         ],
         [
           "ARTISTIC DIRECTOR",
-          "I had a label before I had this office. Who’s getting the next interview?"
+          "I was already running a label. How does the next designer even get an interview?"
         ],
         [
           "HR DIRECTOR",
@@ -3189,7 +3189,7 @@ export const story = {
         ],
         [
           "YOU",
-          "What if we spent the campaign budget on their training?"
+          "Could the campaign budget pay for scholarships and help us recruit at other schools?"
         ]
       ],
       "choices": [
@@ -3376,7 +3376,7 @@ export const story = {
       ],
       "choices": [
         {
-          "l": "Try surprise releases and protect time for workshop pieces",
+          "l": "Release small items early and save the coats for Paris",
           "tg": "capture",
           "e": {
             "co": 1
@@ -3407,7 +3407,7 @@ export const story = {
             },
             "line": [
               "MERCHANDISER",
-              "Our limited-batch trial saved money on markdowns. This is the chance to make that practice permanent."
+              "We sold more at full price during the trial. Should we release small batches every season?"
             ]
           },
           {
@@ -3429,7 +3429,7 @@ export const story = {
             },
             "line": [
               "MERCHANDISER",
-              "We waited while competitors tested this. We now have their results, but no pilot of our own."
+              "Our rivals tested small releases last year. We’ve seen their sales figures, but we haven’t tried it ourselves."
             ]
           }
         ]
@@ -3473,7 +3473,7 @@ export const story = {
         },
         {
           "id": "public-echo.2",
-          "l": "Put your name in the headline",
+          "l": "Ask the magazine to feature you alone",
           "tg": "logic",
           "e": {
             "cm": 1,
@@ -3529,7 +3529,7 @@ export const story = {
       "choices": [
         {
           "id": "legal-reply.1",
-          "l": "Agree to drop both claims",
+          "l": "Settle with Vauclair so both sides drop their claims",
           "tg": "indep",
           "e": {
             "$": -1
@@ -3589,7 +3589,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "And a contract. Who gets to play when someone else pays for the night?"
+          "The sponsor will pay the DJs. They want their logo on every poster."
         ]
       ],
       "choices": [
@@ -3609,7 +3609,7 @@ export const story = {
         },
         {
           "id": "club-night.2",
-          "l": "Take the sponsorship and move the night upstairs",
+          "l": "Take the sponsorship and move upstairs",
           "tg": "alt",
           "e": {
             "$": 2
@@ -3643,7 +3643,7 @@ export const story = {
         ],
         [
           "RAFI",
-          "I want more than shirts with my name on them. Let’s make something we both own."
+          "A fee and a cut of sales would be nice. I’d rather co-own the designs for the next collection."
         ]
       ],
       "choices": [
@@ -3664,7 +3664,7 @@ export const story = {
         },
         {
           "id": "tour-merch.2",
-          "l": "Pay Rafi a fee and a share of sales",
+          "l": "Pay Rafi a fee and royalties. Keep the designs",
           "tg": "indep",
           "e": {
             "au": 1,
@@ -3705,7 +3705,7 @@ export const story = {
       "choices": [
         {
           "id": "flash-rights.1",
-          "l": "License the drawing and share sales",
+          "l": "Pay the artists for permission and share sales",
           "tg": "roots",
           "e": {
             "cr": 1,
@@ -3869,7 +3869,7 @@ export const story = {
         },
         {
           "id": "italian-terms.2",
-          "l": "Trade exclusive sales rights for production funding",
+          "l": "Give a distributor exclusive sales rights for funding",
           "tg": "weave",
           "e": {
             "$": 2,
@@ -4101,21 +4101,21 @@ export const story = {
       "dialogue": [
         [
           "MAYA",
-          "Nice magazine. Apparently I don’t exist."
+          "I helped design that collection. Your interview makes it sound like you did everything."
         ],
         [
           "YOU",
-          "They wanted one name."
+          "They wanted one name on the cover."
         ],
         [
           "MAYA",
-          "I’m not asking you to disappear. I’m asking what I’m building here."
+          "And if a company wants to buy our designs, who gets to decide? We need that in writing."
         ]
       ],
       "choices": [
         {
           "id": "crew-credit.1",
-          "l": "Share credit and design decisions with Maya",
+          "l": "Share credit and design approval with Maya",
           "tg": "auto",
           "e": {
             "au": -1,
@@ -4130,13 +4130,13 @@ export const story = {
         },
         {
           "id": "crew-credit.2",
-          "l": "Pay Maya and keep your name on the label",
+          "l": "Buy Maya’s rights and continue without her",
           "tg": "logic",
           "e": {
             "cm": 1,
             "$": -1
           },
-          "o": "Maya accepts the payment and leaves the label. You keep the rights to the designs.",
+          "o": "Maya accepts your payment for her design rights and leaves the label. You keep the designs.",
           "f": "maya_departed",
           "finance": {
             "reason": "Payment to Maya",
@@ -4145,12 +4145,12 @@ export const story = {
         },
         {
           "id": "crew-credit.3",
-          "l": "Credit the whole crew",
+          "l": "Share credit and ownership with the whole crew",
           "tg": "roots",
           "e": {
             "cr": 1
           },
-          "o": "Everyone who made the collection gets credit. The crew shares the rights to the work.",
+          "o": "The crew signs a joint ownership agreement. Everyone’s name goes on the tags.",
           "f": "collective_credit",
           "finance": {
             "reason": "No incremental cash movement is modeled for this decision.",
@@ -4209,7 +4209,7 @@ export const story = {
       "choices": [
         {
           "id": "funding-crisis.1",
-          "l": "Cut the collection and defer supplier bills",
+          "l": "Make fewer pieces and pay suppliers in 2020",
           "tg": "roots",
           "e": {
             "$": 2
@@ -4416,7 +4416,7 @@ export const story = {
       "dialogue": [
         [
           "ASSISTANT",
-          "An illustrator says our new graphic is copied."
+          "An illustrator says your label copied their drawing for its new shirt."
         ],
         [
           "YOU",
@@ -4424,11 +4424,11 @@ export const story = {
         ],
         [
           "ASSISTANT",
-          "The lawyers think we can defend it. The artist wants credit and a meeting."
+          "Our lawyers think we can defend the print. The artist wants a meeting and a credit."
         ],
         [
           "YOU",
-          "I know what it feels like to be on the other side of that phone."
+          "Ten years ago, it was our print on Vauclair’s runway."
         ]
       ],
       "choices": [
@@ -4510,7 +4510,7 @@ export const story = {
           },
           "prepend": [
             "YOU",
-            "The first comparison was posted about Vauclair. Now people are posting ours."
+            "I posted two photos when Vauclair used our print. Now someone has posted two photos of our work."
           ]
         }
       ]
@@ -4539,12 +4539,12 @@ export const story = {
       "choices": [
         {
           "id": "access-rope.1",
-          "l": "Make an introduction and explain how buyers choose",
+          "l": "Introduce her to Camille and explain how buyers choose",
           "tg": "auto",
           "e": {
             "cr": 1
           },
-          "o": "You introduce the young designer to a contact and explain how buyers choose which clothes to stock.",
+          "o": "You explain how buyers choose their collections and introduce the designer to Camille.",
           "f": "individual_access",
           "finance": {
             "reason": "No incremental cash movement is modeled for this decision.",
@@ -4652,7 +4652,7 @@ export const story = {
       "choices": [
         {
           "id": "h-outlet-pressure.1",
-          "l": "Give outlets a separate brand and protect the workshop",
+          "l": "Give the outlets a new name and the workshop a vote",
           "tg": "comp",
           "e": {
             "ex": 1
@@ -4758,11 +4758,11 @@ export const story = {
         ],
         [
           "WORKSHOP DIRECTOR",
-          "A queue tells us very little about the quality of a seam."
+          "Buyers like the clothes. I still want to see how well they’re made."
         ],
         [
           "YOU",
-          "Then who should set the standards for next year’s shows?"
+          "Who should decide which designers get a place on next year’s schedule?"
         ]
       ],
       "choices": [
@@ -4961,21 +4961,21 @@ export const story = {
       "dialogue": [
         [
           "WORKSHOP DIRECTOR",
-          "Those pieces sold. My team worked nights to finish them. We need a say."
+          "We spent three weeks on that jacket. The director changed it the night before production."
         ],
         [
           "ARTISTIC DIRECTOR",
-          "If I need permission to test every sketch, who’s designing the collection?"
+          "Your team rejected two of my sketches before we even tried them."
         ],
         [
           "YOU",
-          "The next fitting is on Monday. Whose signature sends it into production?"
+          "When you disagree, who gets the final say over which clothes we make?"
         ]
       ],
       "choices": [
         {
           "id": "h-workshop.1",
-          "l": "Fund training and give both teams a vote",
+          "l": "Fund training and require both teams to approve designs",
           "tg": "cede",
           "e": {
             "co": 1,
@@ -4997,7 +4997,7 @@ export const story = {
         },
         {
           "id": "h-workshop.3",
-          "l": "Fund training and give the director final approval",
+          "l": "Fund training and let the director decide",
           "tg": "cede",
           "e": {
             "co": 2,
@@ -5038,7 +5038,7 @@ export const story = {
             },
             "line": [
               "ARTISTIC DIRECTOR",
-              "You let us reinterpret the shoulder. The collection worked. I want the authority to keep doing that."
+              "You let us change the shoulder. I want the same freedom on the next jacket."
             ]
           }
         ]
@@ -5080,7 +5080,7 @@ export const story = {
         },
         {
           "id": "h-final-rope.2",
-          "l": "Settle privately and keep the campaign unchanged",
+          "l": "Pay privately and cancel tonight’s preview",
           "tg": "reciprocity",
           "e": {
             "ct": 1
@@ -5090,7 +5090,7 @@ export const story = {
         },
         {
           "id": "h-final-rope.3",
-          "l": "Proceed after legal review without settling",
+          "l": "Keep tonight’s preview and launch without settling",
           "tg": "reciprocity",
           "e": {
             "co": -1,
@@ -5113,7 +5113,7 @@ export const story = {
             },
             "line": [
               "YOU",
-              "When the skateboard makers came to the archive, we let them tell their own story. I remember how that changed the conversation."
+              "We invited the skateboard makers to tell their story. Shouldn’t the illustrator get to tell theirs too?"
             ]
           },
           {
@@ -5124,7 +5124,7 @@ export const story = {
             },
             "line": [
               "YOU",
-              "Ten years ago we sent a letter to the people who put our pattern on a skateboard. Today someone is writing to us."
+              "In 2012 we told a skate label to stop using our initials. Now an artist is asking us to respect their work."
             ]
           },
           {
@@ -5146,7 +5146,7 @@ export const story = {
             },
             "line": [
               "YOU",
-              "The unauthorized skateboards are still in the archive. We know how much meaning can travel with an image."
+              "We bought those skateboards for our archive. That didn’t give us the right to copy the artwork."
             ]
           }
         ],
@@ -5287,29 +5287,29 @@ export const story = {
       "act": 3,
       "title": "Whose signature counts?",
       "location": "Studio, contracts on the table",
-      "setup": "You need permission to sell designs you own together. Vauclair will also accept a written agreement excluding shared work.",
+      "setup": "Before you negotiate with another company, your lawyer wants to settle which designs you can offer.",
       "dialogue": [
         [
           "YOU",
-          "If a buyer wants the collection, what can I sign on my own?"
+          "If another company wants our designs, what can I sign on my own?"
         ],
         [
           "COUNSEL",
-          "Some of these designs have more than one owner."
+          "Only the pieces you own outright. Your partners have a vote on the rest."
         ],
         [
           "YOU",
-          "Right. My signature isn’t the only one that matters."
+          "Could I leave our shared designs out of the deal?"
         ],
         [
           "COUNSEL",
-          "You could buy your partners’ rights to the designs. They can refuse."
+          "Yes. Or offer to buy your partners’ rights. They can refuse."
         ]
       ],
       "choices": [
         {
           "id": "partner-terms.1",
-          "l": "Offer to buy the rights and keep your partners’ credits",
+          "l": "Offer to buy your partners’ rights and keep their names on the work",
           "tg": "agreement",
           "e": {
             "$": -3,
@@ -5356,7 +5356,7 @@ export const story = {
         },
         {
           "id": "partner-terms.2",
-          "l": "Exclude shared designs so you can sign for your own",
+          "l": "Exclude shared designs and sign only for your own",
           "tg": "agreement",
           "e": {
             "au": -1
@@ -5373,10 +5373,10 @@ export const story = {
         },
         {
           "id": "partner-terms.3",
-          "l": "Keep the agreements and rule out a takeover or appointment",
+          "l": "Keep rights shared. Rule out a takeover",
           "tg": "agreement",
           "e": {},
-          "o": "Your partners keep their vote. You can still sell a minority share, but you can’t sell control or take the Vauclair job.",
+          "o": "You and your partners agree to keep deciding together which companies can use the designs.",
           "f": "rights_preserved",
           "grant": [
             "partner_terms_reviewed"
@@ -5418,7 +5418,7 @@ export const story = {
       "choices": [
         {
           "id": "showroom-selection.1",
-          "l": "Pay a jury to choose labels and reserve spots for newcomers",
+          "l": "Pay a jury to choose labels and reserve places for newcomers",
           "tg": "showroom",
           "e": {
             "$": -1,
@@ -5470,19 +5470,19 @@ export const story = {
       "act": 3,
       "title": "The hiring vote",
       "location": "Boardroom",
-      "setup": "Menswear needs a director. Unless the board has already agreed, you need its permission to hire someone from outside established high fashion.",
+      "setup": "The menswear director is leaving. The board must approve an interview with the streetwear designer. You make the appointment.",
       "dialogue": [
         [
           "STRATEGY DIRECTOR",
-          "His streetwear label has a following. Can he win over our regulars?"
+          "The streetwear designer has a following. Can he win over our regulars?"
         ],
         [
           "WORKSHOP DIRECTOR",
-          "One sketch can take three weeks to make. I want training and a seat at reviews."
+          "A sketch can take three weeks to make. I want training for my team and a seat at design reviews."
         ],
         [
           "YOU",
-          "Would those terms let us interview a streetwear designer?"
+          "If we promise both, will you let me interview him for menswear?"
         ]
       ],
       "choices": [
@@ -5586,7 +5586,7 @@ export const story = {
       "act": 3,
       "title": "Your partners refuse to sell",
       "location": "Studio, later that evening",
-      "setup": "A partner has refused to sell their work.",
+      "setup": "Your partners want to keep their rights. You can still negotiate over the work you own alone.",
       "dialogue": [
         [
           "YOU",
@@ -5620,7 +5620,7 @@ export const story = {
             ],
             [
               "YOU",
-              "Then Vauclair can deal with me, but neither of you loses your work."
+              "I can negotiate for my own designs and leave both collections out of the deal."
             ]
           ]
         },
@@ -5641,7 +5641,7 @@ export const story = {
             ],
             [
               "RAFI",
-              "Sure. But the house gets none of our designs. And my name stays on the label we made together."
+              "Yes. The new company gets none of our designs. Both names stay on our collection."
             ]
           ]
         },
@@ -5654,7 +5654,7 @@ export const story = {
           "replace": [
             [
               "MAYA",
-              "I don’t mind you getting a chance in Paris. I mind being erased again."
+              "We agreed to choose designs together. I want to keep that vote."
             ],
             [
               "YOU",
@@ -5670,7 +5670,7 @@ export const story = {
       "choices": [
         {
           "id": "partner-counter.1",
-          "l": "Keep shared designs out of any deal",
+          "l": "Exclude shared designs and negotiate for your own",
           "tg": "agreement",
           "e": {
             "au": -1
@@ -5687,14 +5687,14 @@ export const story = {
         },
         {
           "id": "partner-counter.2",
-          "l": "Keep the agreement and walk away",
+          "l": "Keep rights shared and rule out a takeover",
           "tg": "agreement",
           "e": {},
           "f": "rights_preserved",
           "grant": [
             "partner_counter_done"
           ],
-          "o": "Your partners keep their rights. You can still take a minority investment, but you can’t sell control or accept Vauclair’s job.",
+          "o": "You withdraw the offer. Your partners keep their rights to the designs.",
           "finance": {
             "reason": "No incremental cash movement is modeled for this decision.",
             "kind": "operations"

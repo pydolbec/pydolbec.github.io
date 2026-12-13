@@ -19,7 +19,7 @@ export function shopTalk(s){
  case 'make.2':return [marcus('Pleased','I sold some of your first forty shirts. The same kids can still afford these.')];
  case 'make.3':return [
   marcus('Concerned','I sold your first shirts to kids who saved up for them. How do I explain the new price?'),
-  camille('Interested','At that price you’re competing with established designers. Send me one. I want to see the stitching.')];
+  camille('Interested','At that price my customers expect better fabric and stitching. Can you send me a sample?')];
  case 'shelf.1':return [marcus('Impressed','A kid tried to show me your new shirt on his phone. It sold out while we were talking.')];
  case 'shelf.2':return [
   marcus('Excited','Half that queue has never set foot in my shop. Where did you find all these people?'),
@@ -37,27 +37,27 @@ export function shopTalk(s){
  case 'paris.3':return [marcus('Pleased',did('shelf.1')?'This time my regulars knew when to log on. They were ready before your shop opened.':'Paris is showing next season’s clothes. My customers are wearing yours this weekend.')];
  case 'couture.1':return [
   marcus('Proud','My mechanic just sent me a picture from the show. He wears a jacket like that to work.'),
-  camille('Impressed',did('shelf.3')?'I put you in casualwear. You turned the whole floor into a runway.':'I used to decide which floor you belonged on. Today the editors came downstairs to you.')];
+  camille('Impressed',did('shelf.3')?'I gave you one rack in casualwear. Today you had editors lining up to watch a show there.':'I couldn’t get you onto our luxury floor. Now the editors are coming to casualwear to see your show.')];
  case 'couture.2':return [camille('Amused','I heard a critic call the hoodie a joke. Five minutes later he asked me where to get one.')];
  case 'couture.3':return [
-  marcus('Torn',did('make.1')?'I see what you wanted from those Italian samples now. What can I put on my shelves?':'The stitching is beautiful. Is there anything in this collection I can sell at the shop?'),
+  marcus('Torn',did('make.1')?'Those Italian seams look great on a runway. Will you make a version my customers can afford?':'The stitching is beautiful. Is there anything in this collection I can sell at the shop?'),
   camille('Impressed','That handwork is why I came. Bring the jacket next time. Photographs don’t do it justice.')];
  case 'off-calendar.1':return [camille('Interested','I came for your collection and found three other labels in the same room. Who’s coming back next season?')];
  case 'off-calendar.2':return [marcus('Excited','A regular came in wearing pieces from three of the four labels. He found them all through you.')];
  case 'off-calendar.3':return [camille('Encouraging','Keep bringing me samples. I can see you here while you wait for a place on the calendar.')];
  case 'collab.1':case 'collab.4':return [marcus('Proud','I kept one of your early shirts. Look at that tag now. Your name next to Vauclair’s.')];
- case 'collab.2':return [f.collab?camille('Impressed','Both names on the main line, season after season? That changes who I invite to our buying appointments.'):camille('Observant','Vauclair’s new collection still has one name on the tag. When can I see your own line?')];
+ case 'collab.2':return [f.collab?camille('Impressed','Next season I’ll need you at the buying meeting alongside Vauclair’s director.'):camille('Observant','I didn’t see your name on the Vauclair collection. Can I see what you made instead?')];
  case 'collab.3':return [marcus('Curious','I saw who Vauclair picked. What are you making for us this season?')];
  case 'outside-deal.1':return [camille('Interested',did('off-calendar.1')?'I’m coming back to your showroom. Save me time to meet the new designers.':'Send me the list of labels. I can see everyone in one afternoon.')];
  case 'outside-deal.2':return [marcus('Concerned','People still ask for your shirts. I’ve got nothing new to show them.')];
  case 'outside-deal.3':return [marcus('Pleased','Small batches work for me. I can tell you exactly which sizes people keep asking for.')];
  case 'bomber.1':return [
-  marcus('Frustrated',did('make.3')?'First the shirts, now the jackets. I’m running out of things I can sell to your first customers.':'Three regulars tried it on this morning. All three put it back when they saw the price.'),
+  marcus('Frustrated',did('make.3')?'First the shirts, now the jackets. What can your first customers still afford?':'Three regulars tried it on this morning. All three put it back when they saw the price.'),
   camille('Interested','Customers ask for your jacket by name now. Four years ago I had to explain who you were.')];
  case 'bomber.2':return [marcus('Torn','We sold out by noon. The second guy in line bought four. Now he’s asking triple for them online.')];
  case 'bomber.3':return [marcus('Relieved',did('make.3')?'After the shirts went up, people expected the jacket to go up too. I liked proving them wrong.':'I told a regular the price hadn’t changed. He thought I’d read the wrong tag.')];
  case 'offer.1':return [camille('Impressed','I just got the invitation to Vauclair. Your name is at the top. I still have our first appointment in my diary.')];
- case 'offer.2':return [marcus('Pleased','Your own name’s still on the door. When can I see the next collection?')];
+ case 'offer.2':return [marcus('Pleased','I’m glad you’re keeping the label going. When can I see the next collection?')];
  case 'no-offer.1':return [camille('Encouraging',did('shelf.3')?'I gave you one rack. These three shop owners want to choose their own pieces from the collection.':'I gave those shops your number. All three called back to thank me.')];
  case 'no-offer.2':return [marcus('Concerned','Someone asked if you were still making clothes. I used to get asked when the next batch was coming.')];
  case 'no-offer.3':return [camille('Interested','I’m hearing your name at buying appointments again. Bring the new pieces over.')];
@@ -74,7 +74,7 @@ export function shopTalk(s){
  case 'access-rope.3':return [marcus('Concerned','She stopped by the shop looking for a buyer’s number. I remember you doing that.')];
  case 'reverse-rope.1':return [marcus('Proud','A kid asked who drew the print. This time I could show him the name on the shirt.')];
  case 'reverse-rope.2':return [marcus('Curious','People like the drawing. Whose name should I give them when they ask who made it?')];
- case 'reverse-rope.3':return [marcus('Disappointed',did('copy.1')?'Two pictures, side by side. That’s how you showed us what Vauclair did to you.':'I’ve seen the original drawing. What do I tell the artist when they come into my shop?')];
+ case 'reverse-rope.3':return [marcus('Disappointed',did('copy.1')?'You showed us two photos to prove Vauclair copied you. Now the artist’s done the same.':'I’ve seen the original drawing. What do I tell the artist when they come into my shop?')];
  default:return [];
  }
 }
@@ -85,19 +85,19 @@ export function farewell(s,title){
  const lines={
   'A house of your own':[
    'I’ve still got one of those first forty shirts behind the counter. People ask if it’s for sale.',
-   'I offered you a rack in casualwear. Now my director wants to know how we get you upstairs.'],
+   'I offered you a rack in casualwear. Now my director wants your collection on the luxury floor.'],
   'Luxury streetwear, on your terms':[
    'Saw your shirt in the magazine. Look down the street. I’m wearing mine.',
-   did('shelf.2')?'Remember the queue at your pop-up? I’d like that crowd at our store.':'I’m saving you a spot upstairs. What do you want to put there?'],
+   did('shelf.2')?'Remember the queue at your pop-up? I’d like that crowd at our store.':'I’ve saved you a spot on the luxury floor. Which pieces should we start with?'],
   'Still streetwear':[
    did('bomber.3')?'You held the price on that jacket. Those customers came back for shirts.':'Your first customer was here before I opened this morning.',
-   'You know your customers by name. I’m still trying to work out who’d buy it upstairs.'],
+   'Your regulars love these shirts. I’m unsure our luxury customers would pay for them.'],
   'Fashion without a home':[
-   did('bomber.1')?'The day the jacket went up, I lost three regulars. They never came back.':'I saw the reviews. It’s been months since anyone here asked for your label.',
+   did('bomber.1')?'When you raised the jacket price, three regulars stopped asking for your clothes.':'I saw the reviews. It’s been months since anyone here asked for your label.',
    'The editors love it. How much of that collection is still sitting in boxes?'],
   'Lost in between':[
    'I took your shirts out of the window last week. Nobody’s asked where they went.',
-   'Bring me one piece. Show me who you made it for.'],
+   'I can’t picture who would buy this collection. Who did you have in mind?'],
   'A different kind of career':[
    'I knew that jacket was yours before I saw the other name on the tag.',
    'I keep finding your work on other people’s racks. Who’s your next client?'],
@@ -106,10 +106,10 @@ export function farewell(s,title){
    'The new owners sent me a catalogue. Which pieces did you pick?'],
   'Inside the house':[
    'I’m looking at the new Vauclair jacket. Which part is yours?',
-   'I recognize that shoulder. What did the house let you change?'],
+   'It still looks like a Vauclair jacket. How much did they let you change?'],
   'You changed the house':[
    'One of my regulars just asked to try on a Vauclair jacket. That’s a first.',
-   'Your apprentice told me how the jacket changed. I’d like to meet the rest of the workshop.']
+   'Your apprentice showed me the cut they suggested. Can I meet the rest of the team?']
  };
  return [marcus('',lines[title][0]),camille('',lines[title][1])];
 }

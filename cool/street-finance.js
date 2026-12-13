@@ -166,6 +166,11 @@ export function retrospective(s){
 
 export function action(s,id,base){
  const picked=k=>s.history.some(h=>h.choice===k);
+ if(id==='partner-terms.3'||id==='partner-counter.2'){
+  const index=s.history.findIndex(x=>x.choice===id);
+  const prior=index<0?s.history:s.history.slice(0,index);
+  return prior.some(h=>h.scene==='no-offer'||h.choice==='funding-crisis.3')?'Keep joint ownership and rule out a takeover':'Keep joint ownership. Rule out a takeover or the Vauclair job';
+ }
  if(id==='offer.2'&&s.flags.rights_preserved)return 'Honour the agreement and stay independent';
  if(id==='outside-deal.1'&&picked('off-calendar.1'))return 'Expand your shared showroom to include more labels';
  if(id==='no-offer.2'&&picked('funding-crisis.3'))return 'Take another paid job while the label is on hold';
