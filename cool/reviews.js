@@ -1,0 +1,82 @@
+import {story} from './content.js';
+import {OTS} from './engine.js';
+import {money} from './street-finance.js';
+import {positions} from './directors.js';
+
+const years=['2010–2013','2014–2016','2017–2020'];
+const alt=[
+ 'A designer lifts a screen from a freshly printed tee.',
+ 'Two generations pass the doors of the Vauclair boutique.',
+ 'A designer holds a finished work jacket up to the studio light.',
+ 'Nora sets out place cards before a Paris runway show.',
+ 'Friends take a photograph together outside a streetwear event.',
+ 'A finished coat on a dress form in the quiet Vauclair workshop.'
+];
+export function plate(n,label=alt[n],reaction=false){
+ const src=reaction?'./assets/react70.webp':'./assets/reviews70.webp';
+ return '<div class="plate" role="img" aria-label="'+label+'" style="--pos-x:'+(-100*(n%2))+'%;--pos-y:'+(-100*Math.floor(n/2))+'%"><img src="'+src+'" alt="" aria-hidden="true"></div>';
+}
+export function period(s){
+ const h=s.history.at(-1);
+ if(!h)return -1;
+ if(s.finished)return 2;
+ if(h.year<=2013&&s.year>2013)return 0;
+ if(h.year<=2016&&s.year>2016)return 1;
+ return -1;
+}
+export function completed(s){
+ return years.filter((_,i)=>i===2?s.finished:s.year>[2013,2016][i]);
+}
+// Reconstruct the period at its actual closing decision. Later events must not rewrite it.
+export function pastReview(s,index){
+ const at=OTS.init(story,s.role,s.name);
+ for(const h of s.history){
+  OTS.choose(story,at,h.choice);
+  if(period(at)===index)return review(at,true,true);
+ }
+ return '';
+}
+export function reviewCopy(s){
+ const index=period(s),f=s.flags,pick=id=>s.history.some(h=>h.choice===id);
+ const take=(id,...options)=>options[Number(s.history.find(h=>h.scene===id)?.choice.split('.')[1])-1];
+ if(s.role==='house'){
+  if(index===0)return [
+   'Who walks into Vauclair?',
+   pick('h-outlets.2')?'You closed the outlets. Private clients came back for fittings, and Colette could concentrate on the main collection.':f.segmented_outlets?'Giving the outlets a different name helped boutique clients tell the two lines apart. Colette can commit her team to the main collection.':'You kept the same initials on both lines. Now a retailer can point to a discount bag when you ask for a premium price.',
+   take('h-generation-gap','Your film about craftsmanship filled the appointment book with familiar names. Nora still needs a way to reach their children.','The rapper’s fans shared the campaign. Nora needs to find out how many will buy the clothes.','Nora left the pop-ups with a list of people she can invite back. She can now check which shoppers come back.'),
+   'Paris is debating who deserves a runway slot. Should the people setting the trends get to show alongside you?'];
+  if(index===1){
+   const team=positions(s),v=OTS.boardVotes(s);
+   const ally=team[2].yes?'Colette':'André';
+   return ['Can you share the collection?',
+    take('h-sweatshirt','Hoodies brought younger buyers into the boutiques. A permanent second line would put more work on the same machines.','You kept the perfume and handbag profits in reserve. Nora can accept more risk, but she still needs evidence of demand.','You bought machines and trained apprentices. Colette says her team can take on a second collection.'),
+    take('h-committee','Independent designers now vote on admissions. They can also help you find new talent.','The new showcase gave buyers a way to see streetwear labels without changing who runs the official calendar.','You kept the committee closed. Buyers started looking for new labels outside the official shows.'),
+    !v.marketing?'Nora still doubts the collection will sell. Even two other directors together cannot authorize shared control.':v.passed?'Nora and '+ally+' are ready to back a permanent partnership. You decide how much authority to offer.':'Nora sees buyers for the collection. She needs André or Colette to approve shared control.'];
+  }
+  return ['Who decides what Vauclair makes?',
+   f.joint_mandate?'The 2017 vote gave you authority to interview an outsider. You didn’t need another vote when the menswear job opened.':f.renewed_mandate?'The first meeting left you with a one-season limit. A second vote let you interview an independent designer for menswear.':pick('h-board-review.2')?'You kept the search inside established fashion. The independent designer never reached the interview table.':'The board blocked the open search. The veteran and the couture designer were the only candidates left.',
+   f.hired?take('h-workshop','You hired the independent designer and gave the workshop an equal vote. Both sides have to approve the clothes.','You hired the independent designer. Colette can still reject a pattern before it goes into production.','You hired the independent designer and gave him the last word at fittings. The workshop received training to make his designs.'):
+    (pick('h-hire.2')?'The workshop veteran took over menswear. ':'The couture designer took over menswear. ')+take('h-stake','You also bought control of a younger label. Its founders now answer to you.','You financed another label while its founders kept control of their designs.','You left the independent label to seek another investor.'),
+   take('h-final-rope','You delayed the campaign so the illustrator could approve the credit. Customers can see whose work they’re looking at.','You paid the illustrator privately. The posters name only Vauclair.','You kept the launch date. The illustrator published the original drawing for customers to compare.')];
+ }
+ if(index===0)return ['Who knows your label?',
+  take('night','Your club nights put the shirts on a dance floor every week.','Rafi’s fans took the tour shirts home. '+(f.rafi_partner?'You and Rafi now share rights to the next collection.':'The fee left you in control of the designs.'),'Working with Ines brought people from the tattoo studio to the label.')+' '+take('shelf','You sold small runs directly online.','The crowd at your pop-up caught a retailer’s eye.','The store put you in casualwear, one floor away from the buyers you wanted.'),
+  take('post','The last twelve hoodies went to customers. The fashion desk still hasn’t seen a sample.','You gave up immediate sales to send samples to critics. One wants to see the next collection.','You paid for more hoodies so you could serve customers and send samples to the press.'),
+  'You have '+money(s.resources.$)+'. '+(s.resources.$>=5?'A runway slot costs $5,000. A showroom costs $2,000. How much will you risk in Paris?':s.resources.$>=2?'The runway costs $5,000. You can still meet buyers in a $2,000 showroom or sell from home.':'Even the $2,000 showroom is out of reach. You’ll sell from home during Fashion Week.')];
+ if(index===1)return ['Who takes you seriously?',
+  pick('paris.1')?(f.credible_runway?'Your following helped the Paris show turn into orders. You collected $3,000 after costs.':'The Paris show cost $5,000. A bad review reached your original crowd, and no orders followed.'):pick('paris.2')?'Three boutiques ordered at the Paris showroom. Their orders brought in $2,000 after costs.':'You stayed home and sold online. You kept your regulars close, but missed the Paris buyers.',
+  f.maya_departed?'You paid Maya for her work. She left the label and you kept the designs.':f.shared_credit?'Maya stayed because you agreed to choose designs together. That promise matters if another company makes an offer.':f.collective_credit?'The crew now shares the design rights. You’ll need their agreement to include that work in a deal.':pick('italian-terms.2')?'The distributor funded production. It can now charge for permission to sell through another company.':take('name','Your picture ran beside the clothes. Editors now know whom to call.','The gallery show got an editor to answer your emails.','You kept the crew’s signature on the collection even when editors asked for one name.'),
+  s.current==='collab'?'Your work reached fashion buyers without losing its street following. Vauclair wants six pieces. What rights would you share?':s.resources.cr<7?'Vauclair wanted a label with a larger street following. You’ll have to finance the next collection without its deal.':'You have a street following. Vauclair still wants more evidence from the fashion industry before offering a deal.'];
+ return ['Who controls the work?',
+  f.cd?'You took the Vauclair job. '+(pick('heritage.1')?'The house kept its familiar cut.':s.history.find(h=>h.scene==='heritage').effects.au>0?'The cutters agreed to try your looser shoulder.':'The workshop kept its original shoulder despite your request.'):
+  f.sold?'You sold 51% of the label. The buyer now controls the business.':f.paused_label?'You paused regular production. Commissions kept the studio going.':
+  pick('stake.2')||pick('stake.3')?'You accepted investment while keeping the final say on design.':pick('stake.4')?'You turned down investment. Future collections depend on sales.':f.rights_preserved?'You protected your partners’ vote. A takeover and the Vauclair job were both off the table.':pick('collab.1')||pick('collab.4')?'You shared a collection with Vauclair. The house could decide whether it would run again.':pick('collab.2')&&f.collab?'You won a continuing place for both names on the main collection.':'You kept the label in your hands. There was no sale to finance the next collection.',
+  f.commissioning_authority?take('reverse-rope','When the illustrator challenged you, you delayed the launch to pay them and print their name.','You paid for the drawing privately. Only the label’s name went on the shirts.','You launched without a settlement. Your audience saw the drawing beside the finished print.'):take('access-rope','You gave a new designer the introduction you once needed. The buyer still decides whether to place an order.','You split the rent so a new designer could show her first collection.','You finished a paying job. The designer who asked for an introduction went home without one.'),
+  'The label closes the decade with '+money(s.resources.$)+' available.'+(s.finance.advanceDue?' Future sales must repay the distributor '+money(s.finance.advanceDue)+'.':'')+(s.finance.supplierDue?' Your suppliers are still owed '+money(s.finance.supplierDue)+'.':'')];
+}
+export function review(s,text,inJournal=false){
+ const i=period(s),[title,a,b,c]=reviewCopy(s);
+ const art=text?'':plate(i*2+(s.role==='house'?1:0));
+ return '<section class="'+(inJournal?'archived':'paper')+' period-page'+(art?' with-art':'')+'">'+art+'<div class="report-copy"><div class="eyebrow">'+years[i]+' · '+(s.role==='house'?'Chair’s review':'Label review')+' · '+(i+1)+' of 3</div><h1>'+title+'</h1><p>'+a+'</p><p>'+b+'</p><aside><b>'+(i===2?'At the close of 2020':'Looking ahead')+'</b>'+c+'</aside>'+(inJournal?'':'<button data-continue-review>'+(s.finished?'See your ending':'Continue to '+s.year)+' →</button>')+'</div></section>';
+}
+

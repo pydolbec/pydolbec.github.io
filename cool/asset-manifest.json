@@ -1,5 +1,5 @@
 {
-  "source": "Atelier Collage with 16 additional illustrations for Who Owns Cool?",
+  "source": "Who Owns Cool? · original game, illustrated reactions and period reviews",
   "dimensions": {
     "./assets/01a0d5cfdfdcc7dc.webp": [
       754,
@@ -580,6 +580,14 @@
     "./assets/decade4.webp": [
       744,
       496
+    ],
+    "./assets/react70.webp": [
+      1536,
+      1024
+    ],
+    "./assets/reviews70.webp": [
+      1254,
+      1254
     ]
   }
 }

@@ -1,3 +1,6 @@
+import {feedback,receiptDetail} from './aftermath.js';
+import {review,period,completed,pastReview} from './reviews.js';
+import {directorGuide,hearing} from './directors.js';
 import {page,background,fitScene,readingPosition,restorePosition} from './reader.js';
 import {houseChallenge,houseReceipt,interlude,streetAfter,bothSides,echo,coda,relationships,rewind,compare,closingStory} from './voices.js';
 import {money,signedMoney,streetChoices,receipt,retrospective,obligations,lines,recordedAction,outcome,turnText} from './street-finance.js';
@@ -61,7 +64,7 @@ function persist(){
  document.getElementById('save-status').textContent=branch?'Replay · original kept':storage.sessionOnly?'Session only — keep this tab open':state?'Saved in this browser':'Two perspectives. Your own path.'}
 function sync(){
  document.body.dataset.phase=phase;document.body.dataset.textView=String(textMode);document.body.dataset.role=state?.role||'';
- const scene=phase==='after'?story.scenes[state.history.at(-1).scene]:state?.current?story.scenes[state.current]:null;
+ const scene=phase==='after'||phase==='review'?story.scenes[state.history.at(-1).scene]:state?.current?story.scenes[state.current]:null;
  document.body.dataset.environment=environmentFor(state,scene);
  document.getElementById('budget-head').hidden=!state;
  document.getElementById('home').hidden=!state;document.getElementById('home').textContent=branch?'Leave replay':'Menu';document.getElementById('journal').hidden=!state;
@@ -75,7 +78,7 @@ function intro(){
  const street=saved('street'),house=saved('house');
  const issues=['street','house'].map(role=>inspectSave(storage,role).issue).filter(Boolean);
  const resume=(s,role)=>s?`<button class="secondary" data-resume="${role}">Continue ${role==='street'?esc(s.state.name):'Maison Vauclair'}<small>${s.state.finished?'2020 · Your ending':s.state.year+' · '+s.state.history.length+' scene'+(s.state.history.length===1?'':'s')+' completed'}</small></button>`:'';
- main.innerHTML=`<section class="paper"><div class="intro-layout"><div class="intro-copy"><div class="eyebrow">Who Owns Cool? · 2010–2020</div><h1>Whose story will you play?</h1><p>A print from a basement studio turns up on a Paris runway. Play the next decade from either side.</p><p class="note">20–30 minutes per story · Each saves separately.</p></div><img class="intro-art" src="${OPENING_ART[0]}" ${imageSize(OPENING_ART[0])} alt="Two designers printing shirts in their basement studio"></div>${issues.map(message=>`<p class="save-warning" role="status">${esc(message)}</p>`).join('')}<aside class="phone-tip"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="3"/><path d="M24 12v16M5 9Q13 -2 24 8M24 2v6h-6"/></svg><span><strong>Turn your phone sideways</strong> to see the artwork and dialogue side by side.</span></aside><div class="role-grid"><section class="role-card"><div class="eyebrow">The street designer</div><h2>Build your label</h2><p>Can you build a name in Paris and still make clothes your friends want to wear?</p><label for="name">Name your streetwear label</label><input id="name" value="${esc(street?.state.name||'Night Shift')}" maxlength="24" autocomplete="off"><button data-start="street">Start your label</button>${resume(street,'street')}</section><section class="role-card"><div class="eyebrow">Maison Vauclair</div><h2>Lead the house</h2><p>You chair a 160-year-old fashion house. Can you win over younger buyers and keep the clients who built Vauclair?</p><button data-start="house">Lead Vauclair</button>${resume(house,'house')}</section></div><p><a href="./endings.html">Explore endings · spoilers</a></p></section>`;
+ main.innerHTML=`<section class="paper"><div class="intro-layout"><div class="intro-copy"><div class="eyebrow">Who Owns Cool? · 2010–2020</div><h1>Whose story will you play?</h1><p>A print from a basement studio turns up on a Paris runway. Play the next decade from either side.</p><p class="note">20–30 minutes per story · Each saves separately.</p></div><img class="intro-art" src="${OPENING_ART[0]}" ${imageSize(OPENING_ART[0])} alt="Two designers printing shirts in their basement studio"></div>${issues.map(message=>`<p class="save-warning" role="status">${esc(message)}</p>`).join('')}<aside class="phone-tip"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="3"/><path d="M24 12v16M5 9Q13 -2 24 8M24 2v6h-6"/></svg><span><strong>Turn your phone sideways</strong> to see the artwork and dialogue side by side.</span></aside><div class="role-grid"><section class="role-card"><div class="eyebrow">The street designer</div><h2>Build your label</h2><p>Can you build a name in Paris and still make clothes your friends want to wear?</p><label for="name">Name your streetwear label</label><input id="name" value="${esc(street?.state.name||'Night Shift')}" maxlength="24" autocomplete="off"><button data-start="street">Start your label</button>${resume(street,'street')}</section><section class="role-card"><div class="eyebrow">Maison Vauclair</div><h2>Lead the house</h2><p>You chair a 160-year-old fashion house. Can you win over younger buyers and keep the clients who built Vauclair?</p><button data-start="house">Lead Vauclair</button><button class="meet-link" data-board="guide">Meet the directors</button>${resume(house,'house')}</section></div><p><a href="./endings.html">Explore endings · spoilers</a></p></section>`;
  finishRender();
 }
 
@@ -89,11 +92,13 @@ function scene(){
 }
 
 function after(){
- phase='after';
- const h=state.history.at(-1),image=interlude(state,h,textMode);
- main.innerHTML=banner()+'<section class="paper result'+(image?' illustrated':'')+'"><div class="result-copy"><div class="eyebrow">'+h.year+' · '+esc(story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(state,h))+'</h1><p class="outcome">'+turnText(state,h)+'</p>'+streetAfter(state,h)+(state.role==='house'?houseReceipt(state,h):receipt(state,h))+'<button data-next>'+ (state.finished?'See your ending':'Next scene →')+'</button></div>'+image+'</section>';finishRender();
+ phase='after';main.innerHTML=banner()+feedback(state,textMode);finishRender();
 }
-function render(){if(!state)return intro();if(phase==='after')return after();if(state.finished)return ending();scene()}
+function reviewPage(){
+ phase='review';main.innerHTML=banner()+review(state,textMode);finishRender();
+}
+function onward(){if(period(state)>=0)reviewPage();else scene()}
+function render(){if(!state)return intro();if(phase==='after')return after();if(phase==='review')return reviewPage();if(state.finished)return ending();scene()}
 function openDialog(title,body){returnFocus=document.activeElement;dialog.scrollTop=0;dialog.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="dialog-close" data-close>Close</button></div>${body}`;dialog.showModal();dialog.querySelector('[data-close]').focus()}
 function closeDialog(){dialog.close();returnFocus?.focus()}
 function recap(show){
@@ -104,7 +109,7 @@ function recap(show){
 }
 document.getElementById('map-recap').addEventListener('click',()=>recap(main.querySelector('.recap-book').hidden));
 document.getElementById('map-back').addEventListener('click',()=>main.querySelector('.ending-lead [data-section=last]').click());
-function journal(){const canFork=state.finished&&!branch;openDialog('Decision journal',`<p>${esc(state.name)} · ${state.history.length} scene${state.history.length===1?'':'s'} · ${state.role==='house'?'Cultural relevance: '+esc(houseStanding(state.resources).label):money(state.resources.$)+' available'}</p>${canFork?'<p>Choose a starting point. The original stays saved. Your replay lasts until you leave it or reload.</p>':''}${obligations(state)}${state.history.length?state.history.map(h=>`<article class="journal-entry"><div class="eyebrow">${h.year} · ${esc(story.scenes[h.scene].title)}</div><h3>${h.transition?"Story event":"Decision"} · ${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.finance?`<p class="journal-balance">${signedMoney(h.finance.after-h.finance.before)} · ${money(h.finance.after)} remaining</p>${lines(h)}`:''}${canFork&&!h.transition?'<button data-fork="'+state.history.indexOf(h)+'">Replay from here</button>':''}</article>`).join(''):'<p>Your first decision is still ahead of you.</p>'}`)}
+function journal(){const canFork=state.finished&&!branch;openDialog('Decision journal',`<p>${esc(state.name)} · ${state.history.length} scene${state.history.length===1?'':'s'} · ${state.role==='house'?'Cultural relevance: '+esc(houseStanding(state.resources).label):money(state.resources.$)+' available'}</p>${canFork?'<p>Choose a starting point. The original stays saved. Your replay lasts until you leave it or reload.</p>':''}${obligations(state)}${completed(state).length?'<div class="journal-buttons">Reviews '+completed(state).map((name,i)=>'<button data-archive="'+i+'">'+name+'</button>').join('')+'</div><div class="journal-reviews" aria-live="polite"></div>':''}${state.history.length?state.history.map(h=>`<article class="journal-entry"><div class="eyebrow">${h.year} · ${esc(story.scenes[h.scene].title)}</div><h3>${h.transition?"Story event":"Decision"} · ${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.finance?`<p class="journal-balance">${signedMoney(h.finance.after-h.finance.before)} · ${money(h.finance.after)} remaining</p>${lines(h)}`:''}${canFork&&!h.transition?'<button data-fork="'+state.history.indexOf(h)+'">Replay from here</button>':''}</article>`).join(''):'<p>Your first decision is still ahead of you.</p>'}`)}
 function start(role,name,snapshot){expectedSave=snapshot;branch=null;state=OTS.init(story,role,name||'Night Shift');phase='scene';scene()}
 function requestStart(role){pendingStart=storage.getItem(saveKey(role));const name=document.getElementById('name').value.trim().slice(0,24)||'Night Shift';if(inspectSave(storage,role).exists){openDialog('Start a new story?',`<p>This replaces the saved ${role==='street'?'streetwear':'house'} story in this browser. The other role’s story stays saved.</p><div class="dialog-actions"><button data-confirm-start="${role}" data-name="${esc(name)}">Start a new story</button><button data-close>Keep my saved story</button></div>`)}else start(role,name,pendingStart)}
 main.addEventListener('click',event=>{
@@ -115,7 +120,10 @@ main.addEventListener('click',event=>{
    const dest=b.dataset.section;if(dest==='more')recap(!!branch);
    for(const [k,cls] of Object.entries({lead:'ending-lead',last:'last-page',more:'more-page'}))main.querySelector('.'+cls).hidden=k!==dest;
    fitSheet();main.querySelector('.'+({lead:'ending-lead',last:'last-page',more:'more-page'})[dest]+' button')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
-  }else if(b.dataset.context)openDialog(story.scenes[state.current].title,background(state,saved(opposite(state.role))?.state,textMode));
+  }else if(b.dataset.board)openDialog(b.dataset.board==='votes'?'How the directors would vote':'Meet the Vauclair board',b.dataset.board==='votes'?hearing(state,textMode):directorGuide(state,textMode));
+  else if(b.dataset.receipt)openDialog(state.role==='house'?'The response at Vauclair':'Your budget',receiptDetail(state));
+  else if(b.hasAttribute('data-continue-review')&&phase==='review')scene();
+  else if(b.dataset.context)openDialog(story.scenes[state.current].title,background(state,saved(opposite(state.role))?.state,textMode));
   else if(b.dataset.step)fitScene(main,Number(b.dataset.step));
   else if(b.dataset.replay)journal();
   else if(b.dataset.return&&branch){state=branch.original;branch=null;ending()}
@@ -126,14 +134,14 @@ main.addEventListener('click',event=>{
   else if(b.dataset.transition&&phase==='scene'){
    const available=OTS.choices(story,state).filter(c=>c.available);
    if(available.length!==1||available[0].id!==b.dataset.transition)return;
-   const candidate=structuredClone(state);OTS.choose(story,candidate,b.dataset.transition);state=candidate;scene()
+   const candidate=structuredClone(state);OTS.choose(story,candidate,b.dataset.transition);state=candidate;onward()
   }
   else if(b.dataset.choice&&phase==='scene'){const candidate=structuredClone(state);OTS.choose(story,candidate,b.dataset.choice);state=candidate;after()}
-  else if(b.hasAttribute('data-next')&&phase==='after')scene();
+  else if(b.hasAttribute('data-next')&&phase==='after')onward();
   else if(b.hasAttribute('data-reset'))intro();
  }catch(error){openDialog('The next step could not be completed',`<p>Your current story remains in this tab. Close this message to try again, or return to the menu.</p><p class="note">${esc(error.message)}</p>`)}
 });
-dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.fork!==undefined){closeDialog();fork(Number(b.dataset.fork))}else if(b.dataset.newLabel){const name=document.getElementById('other-name').value.trim().slice(0,24);closeDialog();start('street',name,pendingStart)}else if(b.dataset.confirmStart){const role=b.dataset.confirmStart,name=b.dataset.name;closeDialog();start(role,name,pendingStart)}else if(b.hasAttribute('data-close'))closeDialog()});
+dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.archive!==undefined){dialog.querySelector('.journal-reviews').innerHTML=pastReview(state,Number(b.dataset.archive));dialog.querySelector('.journal-reviews').scrollIntoView({block:'nearest'});return}if(b.dataset.fork!==undefined){closeDialog();fork(Number(b.dataset.fork))}else if(b.dataset.newLabel){const name=document.getElementById('other-name').value.trim().slice(0,24);closeDialog();start('street',name,pendingStart)}else if(b.dataset.confirmStart){const role=b.dataset.confirmStart,name=b.dataset.name;closeDialog();start(role,name,pendingStart)}else if(b.hasAttribute('data-close'))closeDialog()});
 document.getElementById('home').addEventListener('click',intro);
 document.getElementById('journal').addEventListener('click',journal);
 document.getElementById('reading').addEventListener('click',()=>{

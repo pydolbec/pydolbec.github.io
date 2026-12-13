@@ -1,3 +1,6 @@
+import {consequence} from './consequences.js';
+import {period} from './reviews.js';
+import {votePanel,isMeeting} from './directors.js';
 import {story} from './content.js';
 import {OTS} from './engine.js';
 import {houseChallenge,echo} from './voices.js';
@@ -5,7 +8,7 @@ import {streetChallenge} from './street-opening.js';
 import {streetChoices,money,obligations,turnText} from './street-finance.js';
 import {panels} from './panels.js';
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const board=id=>['h-board-review','h-coalition'].includes(id);
+
 export function background(s,other,text){
  const sc=story.scenes[s.current],market=s.market.at(-1);
  const previous=echo(s,other,text).replace('<details>','<details open>');
@@ -17,10 +20,9 @@ export function page(s,other,text){
  const stage=panels(sc,s,text,true);
  const open=choices.filter(c=>c.available);
  if(open.length===1)return transition(s,open[0],stage,past);
- const vote=OTS.boardVotes(s);
- const tally=board(sc.id)?'<div class="tally"><strong>Board vote</strong>'+['Marketing','Strategy','Workshop'].map((n,i)=>'<span>'+n+' <b>'+([vote.marketing,vote.strategy,vote.atelier][i]?'Yes':'No')+'</b></span>').join('')+'<button data-context="1">Hear their reasons</button></div>':'';
+ const tally=isMeeting(sc.id)?votePanel(s,text):'';
  const options=s.role==='street'?streetChoices(s,choices):'<div class="choices">'+choices.map(c=>'<button data-choice="'+c.id+'" '+(c.available?'':'disabled')+'><span>'+esc(c.l)+'</span>'+(c.available?'':'<small>'+esc(c.unavailableReason)+'</small>')+'</button>').join('')+'</div>';
- return '<section class="paper play"><div class="scene-heading"><div class="scene-title"><time>'+sc.year+'</time><h1>'+esc(sc.title)+'</h1></div><div class="scene-meta"><span>'+esc(s.name)+' · Decision '+(s.history.filter(h=>!h.transition).length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div>'+
+ return '<section class="paper play'+(tally?' meeting':'')+'"><div class="scene-heading"><div class="scene-title"><time>'+sc.year+'</time><h1>'+esc(tally?(sc.id==='h-coalition'?'Sharing control':'Opening the search'):sc.title)+'</h1></div><div class="scene-meta"><span>'+(tally?'Board meeting':esc(s.name))+' · Decision '+(s.history.filter(h=>!h.transition).length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div>'+
  houseChallenge(s)+streetChallenge(s)+'<div class="sequence">'+stage+'</div><section class="decisions" aria-label="Your decision">'+tally+options+'</section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next</button></nav></section>';
 }
 // Match dialogue in reading order, including extra lines before or after the art.
@@ -139,6 +141,6 @@ function transition(s,c,stage,past){
  'quiet-season':'You can’t afford a new collection or a workshop. You take a paid project to cover rent.'
  }[s.current]||'Your earlier agreements leave one way forward.';
  const cash=f?'<p><b>Budget '+money(f.before)+' → '+money(f.after)+'</b></p>':'';
- return '<section class="paper play passage"><div class="scene-heading"><div class="scene-title"><time>'+h.year+'</time><h1>'+esc(story.scenes[s.current].title)+'</h1></div><div class="scene-meta"><span>'+esc(s.name)+' · Scene '+(s.history.length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div><aside class="culture-context"><p>'+esc(why)+'</p></aside><div class="sequence">'+stage+'</div><section class="decisions" aria-label="What happens next"><p>'+turnText(projected,h)+'</p>'+cash+obligations(projected)+'<div class="choices"><button data-transition="'+c.id+'">'+(projected.finished?'See your ending':'Continue →')+'</button></div></section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next →</button></nav></section>';
+ return '<section class="paper play passage"><div class="scene-heading"><div class="scene-title"><time>'+h.year+'</time><h1>'+esc(story.scenes[s.current].title)+'</h1></div><div class="scene-meta"><span>'+esc(s.name)+' · Scene '+(s.history.length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div><aside class="culture-context"><p>'+esc(why)+'</p></aside><div class="sequence">'+stage+'</div><section class="decisions" aria-label="What happens next"><p><b>What happened</b> '+turnText(projected,h)+'</p><p><b>What this means for your label</b> '+esc(consequence(projected,h).impact)+'</p>'+cash+obligations(projected)+'<div class="choices"><button data-transition="'+c.id+'">'+(period(projected)>=0?'Review the period →':'Continue →')+'</button></div></section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next →</button></nav></section>';
 }
 

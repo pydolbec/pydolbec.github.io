@@ -11,6 +11,7 @@ export function replaySave(record, role) {
   const state = OTS.init(story,role,String(record.name || 'Night Shift').slice(0,24));
   for (const choice of record.choices) OTS.choose(story,state,choice);
   if (record.phase === 'after' && !state.history.length || record.phase === 'ending' && !state.finished) throw Error('Invalid saved position');
+  if(record.review===true&&record.phase==='after'&&(state.finished||state.history.at(-1).year<=2013&&state.year>2013||state.history.at(-1).year<=2016&&state.year>2016))return {state,phase:'review'};
   return {state,phase:state.finished && record.phase !== 'after' ? 'ending' : record.phase};
 }
 export function inspectSave(storage,role) {
@@ -29,7 +30,7 @@ export function saveGame(storage,state,phase,expected) {
   const key=saveKey(state.role),raw=storage.getItem(key);
   if(expected!==undefined && raw!==expected)return false;
   if(raw){try{const r=JSON.parse(raw);if(!r.version)throw Error();replaySave(r,state.role)}catch{const backup=key+'-unreadable-backup';if(!storage.getItem(backup))storage.setItem(backup,raw)}}
-  const next=JSON.stringify({schema:1,version:'0.5.6',role:state.role,name:state.name,choices:state.history.map(h=>h.choice),phase});
+  const next=JSON.stringify({schema:1,version:'0.5.6',role:state.role,name:state.name,choices:state.history.map(h=>h.choice),phase:phase==='review'?'after':phase,...(phase==='review'?{review:true}:{})});
   if(next!==raw)storage.setItem(key,next);
   return next;
 }

@@ -1,0 +1,98 @@
+import {OTS} from './engine.js';
+import {story} from './content.js';
+import {consequence} from './consequences.js';
+import {interlude,houseReceipt,streetAfter} from './voices.js';
+import {directors,positions} from './directors.js';
+import {period,plate} from './reviews.js';
+import {money,signedMoney,outcome,turnText,receipt,recordedAction} from './street-finance.js';
+
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const reactions={
+ 'h-sweatshirt.1':[0,'A young shopper holds up a hoodie as a couture client watches.','Nora · Marketing','She came in for the hoodie. It’s her first time in this shop.','Colette · Workshop','Which table do we use for the coats now?'],
+ 'shelf.2':[1,'A queue stretches down the street outside the pop-up.','A customer','We came for the DJ. Where do we buy those shirts?','A retail buyer','Could your team do this in our store next spring?'],
+ 'h-sweatshirt.3':[2,'The head cutter guides an apprentice at a new sewing machine.','Apprentice','Can I try the shoulder on the next one?','Colette · Workshop','Yes. I finally have time to show you how I do it.'],
+ 'post.1':[3,'The studio crew wraps the last hoodie in brown paper.','Studio assistant','That’s the last parcel. What do we send the critic?','You','A photo. We’ve sold the one in their size.']
+};
+const existing={
+ 'paris.1':['Show producer','You have six minutes. Who do you want in the front row?'],
+ 'paris.2':['A buyer','I’ll take a small run. Payment on delivery.'],
+ 'h-bomber.1':['Client adviser','She wants a private fitting. She asked who else has seen the jacket.'],
+ 'offer.1':['The chair','The keys are yours. I need to see the first sketches on Monday.'],
+ 'offer.2':['You','I’d rather sign the next collection with my own label.'],
+ 'h-hire.1':['The new director','Where do I pick up the keys to the workshop?'],
+ 'stake.1':['The buyer','We have the deciding vote now.'],
+ 'h-stake.1':['A founder','We used to approve our own budgets. Now we have to call Paris.']
+};
+const quote=([who,line])=>'<p><b>'+who+'</b> “'+line+'”</p>';
+function illustration(s,h,text){
+ const shot=reactions[h.choice];
+ if(shot)return '<figure class="reaction">'+(text?'':plate(shot[0],shot[1],true))+'<figcaption>'+quote(shot.slice(2,4))+quote(shot.slice(4))+'</figcaption></figure>';
+ const img=interlude(s,h,text),speech=existing[h.choice];
+ if(!img&&!speech)return '';
+ return '<figure class="reaction">'+img+(speech?'<figcaption>'+quote(speech)+'</figcaption>':'')+'</figure>';
+}
+export function receiptDetail(s){
+ const h=s.history.at(-1);
+ return '<div class="account"><p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
+}
+export function feedback(s,text){
+ const h=s.history.at(-1),home=s.role==='house',first=h.scene==='h-outlets';
+ const side=first?'<aside class="meet-first"><h2>Your three directors</h2><p>You usually decide. To share control or consider an outside hire, you need Nora’s vote and one other.</p>'+directors(s,text,true)+'</aside>':illustration(s,h,text);
+ const parts=consequence(s,h);
+ let happened=h.carry?.now||outcome(s,h);
+ // The vote must be read before the decision changes demand, prestige or the mandate.
+ if(h.choice==='h-coalition.2'||h.choice==='h-board-review.1'){
+  const before=OTS.init(story,'house');
+  for(const step of s.history.slice(0,-1))OTS.choose(story,before,step.choice);
+  const [n,a,c]=positions(before),v=OTS.boardVotes(before);
+  const vote=v.passed?(c.yes?c:a):!n.yes?n:null;
+  parts.why=vote?vote.name+' · '+vote.job+' “'+vote.why+'”'+(v.passed?' Nora backed the proposal too.':' Marketing’s vote was required.'):'Nora backed the proposal. André and Colette both opposed it, leaving her one vote short.';
+ }
+ if(h.choice==='h-sweatshirt.1')happened='The new line makes a profit. A private client asks why there’s a hoodie next to a handmade gown.';
+ if(h.choice==='h-sweatshirt.3')happened='The workshop takes delivery of two machines. The first apprentices start on Monday.';
+ 
+ if(h.choice==='post.1')happened='All twelve hoodies sell before the fashion desk gets a sample.';
+ 
+ const why=parts.why,what=parts.impact;
+ const concise={
+ 'h-outlets.2':'Private clients book fittings again. Younger shoppers still walk past.',
+ 'h-outlet-pressure.1':'Boutique clients can now tell the two lines apart.',
+ 'h-outlet-pressure.2':'The outlets keep selling. Colette asks how exclusive a half-price monogram can be.',
+ 'h-board-review.2':'HR sets aside the independent designer’s portfolio.',
+ 'h-coalition.1':'Vauclair agrees to a one-season trial and a study of demand.',
+ 'h-coalition.3':'The board retains final approval over the designs.',
+ 'h-hire.1':'Reporters call before the new director has even seen his desk.',
+ 'h-committee.1':'Established houses must publish their criteria for admitting a label.',
+ 'h-sweatshirt.2':'You put the profits from bags and perfume into a partnership fund.',
+ 'h-stake.1':'The founders bring their next budget to Vauclair.',
+ 'h-collab.2':'The permanent line goes ahead. Both names appear on every collection.',
+ 'h-drops.2':'The cutters finish the winter coats on time.',
+ 'shelf.2':'The queue for the pop-up stretches around the block.',
+ 'shelf.3':'The store pays you and hangs the shirts between two mall brands in casualwear.',
+ 'copy.3':'The new shirts sell out by Sunday. An old customer writes, “Glad you’re still doing your thing.”',
+ 'tour-merch.1':'Rafi introduces you as his partner on the next collection.',
+ 'name.1':'The magazine prints your portrait. Maya leaves a copy on your desk without a word.',
+ 'post.2':'Two critics reply after the samples arrive.',
+ 'post.3':'Orders keep coming in. The press samples are on their way.',
+ 'bomber.2':'The jackets sell out. Some regulars can’t afford the resale prices.',
+ 'stake.1':'The sale closes. The buyer takes a 51% stake.',
+ 'stake.2':'A new investor buys a minority share in the label.',
+ 'stake.4':'You turn down the offer to open three stores.',
+ 'crew-credit.1':'Maya stays with the label.',
+ 'crew-credit.2':'Maya takes the payment and leaves.',
+ 'offer.1':'You sign on as menswear director. Only the agreed designs go to the house.',
+ 'funding-crisis.1':'You cut the collection and keep $2,000 in the business for now.'
+ };
+ if(concise[h.choice]&&!h.carry)happened=concise[h.choice];
+ const f=h.finance,d=f?f.after-f.before:0;
+ const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
+ const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
+ const scope=h.carry?'How earlier choices mattered':'Why it happened';
+ const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
+ return '<section class="paper effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
+ '<div class="effect-item"><h2>What happened</h2><p>'+esc(happened)+'</p></div>'+
+ '<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>'+
+ '<aside class="effect-impact"><h2>What this means for '+(home?'Vauclair':'your label')+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+
+ '<div class="effect-controls"><button data-receipt="1">'+(home?(h.carry?'See the earlier decisions':'More on this decision'):'Budget details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
+}
+

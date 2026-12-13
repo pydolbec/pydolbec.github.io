@@ -1,0 +1,138 @@
+/* Directors and decisions that need board approval */
+#main .meet-link,#main .effect-controls [data-receipt],#main .vote-heading button{
+ background:none;color:#164e43;padding:5px 0;border:0;box-shadow:none;text-decoration:underline;text-underline-offset:3px;
+ min-height:0;width:auto;font:650 1rem/1.2 system-ui;letter-spacing:0}
+#main .meet-link{margin:4px 12px}
+.roster{display:grid;gap:12px;margin:14px 0}
+.roster>div,.ballot{display:flex;align-items:center;gap:12px}
+.roster b{display:block;font:700 1rem/1.4 system-ui;color:#21584b}
+#dialog .roster p,#main .roster p{margin:0;font:1.12rem/1.26 Georgia,serif}
+.portrait{width:62px;aspect-ratio:1;flex:none;display:block;position:relative;overflow:hidden;border-radius:50%;box-shadow:0 0 0 2px #9a774b;background:#e4c49b}
+.portrait img{position:absolute;height:auto;max-width:none;width:512%;left:-45%;top:-5%}
+.portrait-1 img{left:-331%;top:-5%}
+.portrait-2 img{left:-52%;top:-178%}
+#main .meeting .culture-context:before{content:'On the agenda'}
+#main .vote-panel .ballot b{display:inline-block;font:800 .93rem/1.1 system-ui;letter-spacing:.04em}
+#main .vote-panel .ballot b::before{content:'· ';color:#f8dfa4}
+#main .effect .roster p{font:1.12rem/1.22 Georgia,serif;margin:0}
+#main .meeting .tally.vote-panel{display:block;background:#123831;color:#fff4da;padding:13px 16px;margin:0 0 12px;border-radius:3px}
+#main .vote-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;font:700 1.18rem/1.1 Georgia,serif}
+#main .vote-heading button{font-size:.92rem;color:#fed899;flex:none}
+#main .vote-panel p.vote-rule{color:inherit;margin:2px 0 7px;font:1rem/1.25 system-ui}
+.ballots{display:grid;gap:7px}
+#main .ballots .ballot{gap:10px;color:#fff4da;font:600 1rem/1.2 system-ui}
+#main .ballot>div{flex:1}
+#main .ballot .portrait{width:38px}
+#main .vote-panel .ballot.supports b{color:#bce9c8}
+#main .ballot.opposes b{color:#ffc3a1}
+#main .ballot small{display:block;font:1.03rem/1.16 Georgia,serif;color:#faedd6}
+#main .verdict{color:#ffda99;font:650 1rem/1.22 system-ui;margin-top:8px}
+#main .meeting.spread .decisions .choices button[data-choice]{padding:11px 14px;font-size:1.16rem}
+#main .meeting.spread.short .choices{gap:6px}
+#main .meeting.short .tally.vote-panel{padding:7px 12px;margin:0 0 7px}
+#main .meeting.short .ballot small{font-size:1rem}
+#main .meeting.short .ballots{gap:4px}
+#main .meeting.compact .ballot small,#main .meeting.compact .ballot .portrait{display:none}
+#main .meeting.compact .decisions .choices button[data-choice]{padding:9px 12px}
+#main .meeting .street-speaker{font-size:.9rem}
+#main .meeting .scene-meta>span{color:#79472c}
+/* Each result has a cause and a next step. */
+body #main .paper.effect,body #main .paper.period-page{
+ --pad:clamp(23px,3.1vw,52px);padding:var(--pad);width:min(100%,890px);font:1.27rem/1.35 Georgia,serif}
+body #main .paper.effect.paired,body #main .paper.period-page.with-art{display:grid;width:min(100%,1320px);grid-template-columns:1.08fr 1fr;align-items:center;gap:4%}
+body #main .paper.period-page.with-art{grid-template-columns:1fr 1.06fr}
+#main .effect h1,#main .period-page h1,.archived h1{font:700 clamp(1.85rem,2.6vw,2.8rem)/1.06 Georgia,serif;margin:8px 0 20px;letter-spacing:-.025em;text-wrap:balance}
+#main .effect p,#main .period-page p,.archived p{font:inherit;color:inherit;margin:4px 0 0;max-width:none}
+#main .effect h2,.period-page aside b,#main .reaction figcaption b{
+ font:750 .94rem/1.23 system-ui;letter-spacing:.045em;text-transform:uppercase;color:#235846;margin:0;display:block}
+#main .effect-item{margin:16px 0}
+#main .effect-impact,.period-page aside,#main .meet-first{background:#295c4612;border-left:4px solid #29604f;padding:15px 19px}
+#main .meet-first{padding:24px}
+#main .meet-first h2{font:700 1.65rem Georgia,serif;letter-spacing:0;text-transform:none;color:#16483f}
+#main .meet-first>p{font-size:1.13rem}
+#main .effect-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:17px}
+#main .effect-controls [data-next],#main [data-continue-review]{width:auto;background:#19483d;color:#fff3d9;padding:13px 19px;border:0;font:680 1.05rem/1.2 system-ui;border-radius:3px}
+#main .effect-controls button:hover,#main [data-continue-review]:hover,#main .vote-heading button:hover,#main .meet-link:hover{filter:brightness(1.25)}
+#main .delta{margin-top:7px;color:#184638;font:1.08rem/1.3 system-ui}
+#main .delta small{display:block;font-size:.95rem}
+#main .reaction{margin:0;min-width:0;align-self:center}
+#main .reaction .still{height:auto;max-height:54vh;object-fit:contain;width:100%;display:block}
+#main .reaction figcaption{margin:0;background:#163d36;color:#fff3da;padding:12px 19px;font:1.2rem/1.26 Georgia,serif}
+#main .reaction figcaption p{margin:0}
+#main .reaction figcaption p+p{margin-top:9px}
+#main .reaction figcaption b{display:inline;color:#ffd496;letter-spacing:.02em}
+#main .plate{width:100%;aspect-ratio:3/2;overflow:hidden;position:relative;isolation:isolate;background:#ecd1ac}
+#main .plate img{display:block;width:200%;max-width:none;height:auto;position:absolute;left:var(--pos-x);top:var(--pos-y)}
+#main .period-page .plate{box-shadow:0 0 0 1px #543d2d55,0 4px 10px #351b101a}
+#main .period-page p,.archived p{margin:0 0 16px}
+.period-page aside{margin-bottom:18px}
+.period-page aside b{margin-bottom:4px}
+.journal-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#dialog .journal-buttons button{font:650 1rem system-ui;padding:7px 12px}
+#dialog .archived{font:1.12rem/1.3 Georgia,serif;margin:18px 0}
+#dialog .account p{font-size:1.13rem}
+#dialog .account .turn-effect{display:block;margin-top:8px}
+#main .trim.effect,#main .trim.period-page{--pad:22px;font-size:1.15rem}
+#main .trim.effect h1,#main .trim.period-page h1{margin:4px 0 10px;font-size:1.9rem}
+#main .trim.effect .effect-item{margin:10px 0}
+#main .trim.effect .effect-impact{padding:10px 15px}
+@media(max-width:850px) and (orientation:portrait),(max-width:600px){
+ body #main .paper.effect.paired,body #main .paper.period-page.with-art{display:flex;flex-direction:column;align-items:stretch;gap:15px}
+ body #main .paper.effect,body #main .paper.period-page{--pad:16px;font-size:1.1rem}
+ #main .effect h1,#main .period-page h1{font-size:1.68rem;margin:5px 0 10px}
+ #main .reaction{width:100%;order:-1}
+ #main .reaction figcaption{font-size:1rem;padding:8px 12px}
+ #main .reaction .plate,#main .period-page .plate{width:min(100%,35dvh);margin:auto}
+ #main .reaction .still{max-height:23dvh}
+ #main .meet-first{order:-1;padding:12px}
+ #main .roster{gap:8px;margin-bottom:0}
+ .portrait{width:45px}
+ #main .effect-item{margin:9px 0}
+ #main .effect-impact,#main .period-page aside{padding:10px 13px}
+ #main .effect-controls{margin-top:10px}
+ #main .effect-controls [data-next]{padding:11px 12px}
+ #main .vote-heading{flex-wrap:wrap}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body #main .paper.effect,body #main .paper.period-page{--pad:11px 16px;font-size:1.02rem;line-height:1.16}
+ body #main .paper.effect.paired,body #main .paper.period-page.with-art{display:grid;gap:15px;grid-template-columns:1.55fr 1fr}
+ body #main .paper.period-page.with-art{grid-template-columns:.75fr 1.55fr}
+ #main .period-page h1,#main .effect h1,#main .trim.period-page h1,#main .trim.effect h1{font-size:1.42rem;line-height:1.06;margin:3px 0 6px}
+ #main .period-page p,#main .effect .effect-item,#main .trim.effect .effect-item{margin:5px 0}
+ #main .effect-item h2,#main .effect-impact h2,.period-page aside b{display:inline;font-size:.83rem;margin-right:6px}
+ #main .effect-item p,#main .effect-impact p{display:inline;margin:0}
+ #main .effect .effect-impact,#main .trim.effect .effect-impact,#main .period-page aside{padding:6px 10px;margin:5px 0}
+ #main .effect-controls{margin-top:6px}
+ #main .effect-controls [data-next],#main [data-continue-review]{font-size:1rem;padding:9px 13px}
+ #main .delta{font-size:.98rem;margin-top:3px}
+ #main .reaction{order:initial}
+ #main .reaction figcaption{font-size:1rem;line-height:1.13;padding:7px 10px}
+ #main .reaction figcaption b{font-size:.8rem}
+ #main .reaction figcaption p+p{margin-top:4px}
+ #main .reaction .plate{max-width:65dvh;margin:auto}
+ #main .meet-first{order:initial;padding:9px}
+ #main .meet-first h2{font-size:1.15rem}
+ #main .meet-first>p,#main .roster p{font-size:.98rem;line-height:1.13}
+ #main .roster{gap:6px;margin:9px 0 0}
+ #main .roster .portrait{width:34px}
+ #main .roster>div{gap:8px}
+ #main .meeting.paged .ballots{display:flex;gap:12px;justify-content:space-between}
+ #main .meeting.paged .ballot small,#main .meeting.paged .portrait{display:none}
+ #main .meeting.paged .tally.vote-panel{padding:6px 12px}
+ #main .meeting.paged .vote-rule,#main .meeting.paged .verdict{margin:2px 0}
+ #main .meeting.paged .vote-heading{flex-wrap:nowrap}
+}
+
+
+@media(max-height:540px) and (orientation:landscape){
+ #main .effect .roster p,#main .effect .roster p b{font-size:.94rem;line-height:1.13}
+ #main .effect .roster{gap:6px;margin:6px 0}
+ #main .effect .meet-first{padding:7px}
+ #main .effect .meet-first>p{font-size:.94rem}
+ #main .meeting .ballots .ballot{font-size:.94rem}
+}
+@media(max-width:715px) and (orientation:landscape){
+ #main .meeting .ballot .vote-name{display:none}
+ #main .meeting .vote-heading b{font-size:1.02rem}
+ #main .meeting.paged .decisions .choices button[data-choice]{padding:7px 8px;font-size:1rem}
+}
