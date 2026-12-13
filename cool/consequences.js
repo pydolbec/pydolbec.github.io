@@ -251,3 +251,14 @@ export function consequence(s,h){
  return {why,impact};
 }
 
+
+const followUp=new Set([
+ 'copy.1','copy.2','make.1','make.2','night.3','post.2','post.3','paris.1','paris.2',
+ 'local-capacity.3','italian-terms.2','italian-terms.3','crew-credit.1','crew-credit.3',
+ 'funding-crisis.1','funding-crisis.2','funding-crisis.3','partner-terms.1','partner-terms.2',
+ 'partner-counter.1','partner-counter.2','offer.1','quiet-season.2','stake.1','stake.4',
+ 'access-rope.1','reverse-rope.1'
+]);
+export function showImpact(h){
+ return followUp.has(h.choice)||(h.choice==='heritage.2'&&!(h.effects.au>0));
+}

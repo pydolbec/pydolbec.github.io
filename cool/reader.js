@@ -1,4 +1,4 @@
-import {consequence} from './consequences.js';
+import {consequence,showImpact} from './consequences.js';
 import {period} from './reviews.js';
 import {votePanel,isMeeting} from './directors.js';
 import {story} from './content.js';
@@ -11,8 +11,10 @@ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 
 export function background(s,other,text){
  const sc=story.scenes[s.current],market=s.market.at(-1);
+ const setup=sc.id==='reverse-rope'?(s.flags.cd?'As Vauclair’s menswear director, you approved the shirt the illustrator is challenging.':'The illustrator’s claim concerns a shirt from your own label.'):
+  sc.id==='post'&&s.history.some(h=>h.choice==='night.2')?'Rafi posted a photo of your hoodie. Orders are pouring in.':sc.setup;
  const previous=echo(s,other,text).replace('<details>','<details open>');
- return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(sc.setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. Vauclair’s board must approve adding the streetwear designer to the shortlist. The final appointment is yours.':sc.setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
+ return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. Vauclair’s board must approve adding the streetwear designer to the shortlist. The final appointment is yours.':setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
 }
 export function page(s,other,text){
  const sc=story.scenes[s.current],choices=OTS.choices(story,s);
@@ -137,10 +139,10 @@ function transition(s,c,stage,past){
  'flash-rights':'You can’t pay to use the old drawing. You and Ines make a new one together.',
  'local-capacity':'You can’t afford new equipment or another supplier. Luc takes the orders he can fill.',
  'no-offer':'You paused production to pay the bills. A buyer offers you another paid design job.',
- 'reverse-rope':'There’s no money for a settlement. The launch goes ahead after a legal review.',
+ 'reverse-rope':s.flags.cd?'There’s no money for a settlement. Vauclair’s menswear launch goes ahead after a legal review.':'There’s no money for a settlement. Your label launches the shirt after a legal review.',
  'quiet-season':'You can’t afford a new collection or a workshop. You take a paid project to cover rent.'
  }[s.current]||'Your earlier agreements leave one way forward.';
  const cash=f?'<p><b>Budget '+money(f.before)+' → '+money(f.after)+'</b></p>':'';
- return '<section class="paper play passage"><div class="scene-heading"><div class="scene-title"><time>'+h.year+'</time><h1>'+esc(story.scenes[s.current].title)+'</h1></div><div class="scene-meta"><span>'+esc(s.name)+' · Scene '+(s.history.length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div><aside class="culture-context"><p>'+esc(why)+'</p></aside><div class="sequence">'+stage+'</div><section class="decisions" aria-label="What happens next"><p><b>What happened</b> '+turnText(projected,h)+'</p><p><b>What this means for your label</b> '+esc(consequence(projected,h).impact)+'</p>'+cash+obligations(projected)+'<div class="choices"><button data-transition="'+c.id+'">'+(period(projected)>=0?'Review the period →':'Continue →')+'</button></div></section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next →</button></nav></section>';
+ return '<section class="paper play passage"><div class="scene-heading"><div class="scene-title"><time>'+h.year+'</time><h1>'+esc(story.scenes[s.current].title)+'</h1></div><div class="scene-meta"><span>'+esc(s.name)+' · Scene '+(s.history.length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div><aside class="culture-context"><p>'+esc(why)+'</p></aside><div class="sequence">'+stage+'</div><section class="decisions" aria-label="What happens next"><p><b>What happened</b> '+turnText(projected,h)+'</p>'+(showImpact(h)?'<p><b>What this means for your label</b> '+esc(consequence(projected,h).impact)+'</p>':'')+cash+obligations(projected)+'<div class="choices"><button data-transition="'+c.id+'">'+(period(projected)>=0?'Review the period →':'Continue →')+'</button></div></section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next →</button></nav></section>';
 }
 

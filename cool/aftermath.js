@@ -1,7 +1,7 @@
 import {customerQuotes,shopTalk} from './customers.js';
 import {OTS} from './engine.js';
 import {story} from './content.js';
-import {consequence} from './consequences.js';
+import {consequence,showImpact} from './consequences.js';
 import {interlude,houseReceipt,streetAfter} from './voices.js';
 import {movement,boardResult} from './chair.js';
 import {boardResponse} from './responses.js';
@@ -145,10 +145,14 @@ export function feedback(s,text){
   'reverse-rope.1':'You delay the launch, pay the illustrator and print their name on the shirts.'
  };
  if(heard&&!h.carry&&short[h.choice])happened=short[h.choice];
+ if(h.choice==='post.3'&&s.history.some(e=>e.choice==='make.1'))happened='The press samples go out today. Customers join the waiting list for next month’s delivery from Italy.';
+ if(h.scene==='reverse-rope'&&s.flags.cd)happened=happened.replace('the shirts','Vauclair’s shirts').replace('The shirts','Vauclair’s shirts').replace('You launch on time','You launch Vauclair’s shirt on time');
  // Explain a condition when earlier choices changed the result. Keep other background in details.
  const explain=h.carry||['paris.1','collab.2','heritage.2'].includes(h.choice)||
   (h.choice==='partner-terms.1'&&s.flags.partner_refused)||(h.choice==='post.1'&&h.effects.cr===3);
- const subject=s.flags.cd&&['offer','heritage','story','reverse-rope'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
+ // Give the second paragraph to a new consequence the player can act on.
+ const more=showImpact(h);
+ const subject=h.scene==='reverse-rope'?'the illustrator':s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
@@ -157,7 +161,7 @@ export function feedback(s,text){
  return '<section class="paper effect'+(side?' paired':'')+(heard?' with-shops':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
  '<div class="effect-item"><h2>What happened</h2><p>'+esc(happened)+'</p></div>'+
  (explain?'<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>':'')+
- '<aside class="effect-impact"><h2>What this means for '+subject+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+
+ '<aside class="effect-impact">'+(more?'<h2>What this means for '+subject+'</h2><p>'+esc(what)+'</p>':'')+cash+'</aside>'+
  '<div class="effect-controls"><button data-receipt="1">'+'Decision details'+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
 }
 

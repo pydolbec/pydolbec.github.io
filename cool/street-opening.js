@@ -4,14 +4,14 @@ import {story} from './content.js';
 // One short, in-world prompt per decision. No additional scores or rules.
 const challenges = {
   copy: ['Make a name of your own', 'Vauclair put your print on its runway. How will you get people to recognize your work?'],
-  'public-echo': ['A name in print', 'Should the magazine spotlight you, name the whole crew or give readers the print to use themselves?'],
+  'public-echo': ['A name in print', 'A magazine wants to know who made the shirt. Your crew did the work together. Whose name will readers remember?'],
   'legal-reply': ['The cost of a claim', 'How will you defend your print when Vauclair is challenging your right to use your own logo?'],
   make: ['A price your crowd can pay', 'Can you impress buyers and keep your shirts affordable?'],
   mood: ['A look of your own', 'What would make someone recognize one of your pieces from across the street?'],
   night: ['Beyond the shop', 'Which collaboration will bring new people to the label?'],
   'club-night': ['A bigger room', 'Is a bigger room worth putting a sponsor’s name on your club night?'],
   'tour-merch': ['After the tour', 'Rafi helped sell the shirts. What share of the next collection should be his?'],
-  'flash-rights': ['Permission to print', 'Pay the artists for their drawing or spend the afternoon making a new one with Ines?'],
+  'flash-rights': ['Permission to print', 'Three artists drew the design on your sample. You have permission from none of them.'],
   shelf: ['Beyond the basement', 'Does a place in casualwear help your label reach the people you want?'],
   post: ['Twelve hoodies left', 'Who gets the last twelve hoodies? Another batch would cost you money set aside for Paris.'],
   paris: ['Six minutes in Paris', 'Is the publicity of a runway show worth $3,000 more than meeting buyers in a showroom?'],
@@ -32,14 +32,16 @@ const challenges = {
   'no-offer': ['A future beyond Vauclair', 'How much of the next season can you afford to spend building your own label?'],
   heritage: ['Inside Vauclair', 'How far can you change the cut of a jacket before clients stop recognizing the house?'],
   stake: ['Who controls the label?', 'How much say would you give an investor in exchange for the money to grow?'],
-  story: ['The people behind the headline', 'Will readers meet you, the people who choose the Paris lineup or two designers looking for a first break?'],
-  forward: ['A first job in fashion', 'Will you teach new designers, hire them or take a paying job yourself?'],
-  'showroom-selection': ['Twelve places for twenty-seven labels', 'Who gets the twelve racks? Let judges choose, reward the best sellers or give everyone an equal chance?'],
-  'reverse-rope': ['An illustrator’s claim', 'You once saw your work on Vauclair’s runway. Now an artist says you copied their drawing. How will you respond?'],
+  story: ['The people behind the headline', 'The reporter has eight hundred words for your rise to Vauclair. Who else deserves space in that story?'],
+  forward: ['A first job in fashion', 'A young designer brings a sketchbook to your studio. The time you spend helping her would cost you a commission.'],
+  'showroom-selection': ['A first meeting with a buyer', 'The biggest sellers can cover the rent. For a label without a sales record, this may be the only chance to meet a buyer.'],
+  'reverse-rope': ['An illustrator’s claim', 'An illustrator recognizes their drawing on your label’s new shirt. You remember seeing your print on Vauclair’s runway.'],
   'access-rope': ['An introduction', 'You know how long the wait for a buyer can be. How much of your time can you give the next designer?']
 };
 
 function promptFor({current, resources, flags}) {
+  if (current === 'reverse-rope' && flags.cd)
+    return ['An illustrator’s claim', 'An illustrator recognizes their drawing on a shirt you approved for Vauclair menswear. Ten years ago, you were the one asking for credit.'];
   if (current === 'local-capacity' && resources.cr <= 4)
     return ['An idle press', 'With orders this thin, how much work can you promise Luc next season?'];
   if (current === 'shelf' && resources.cr >= story.threshold)

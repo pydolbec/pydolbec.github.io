@@ -3037,7 +3037,7 @@ export const story = {
             },
             "line": [
               "HR DIRECTOR",
-              "He remembers our lobbying against street designers joining the schedule. If we want him, we will have to answer for it."
+              "The streetwear designer remembers how hard we fought to keep him off the schedule. He’ll want an explanation."
             ]
           },
           {
@@ -3051,7 +3051,7 @@ export const story = {
             },
             "line": [
               "HR DIRECTOR",
-              "He remembers that we supported the new designers’ admission. That helped him agree to this meeting."
+              "The streetwear designer agreed to meet us because we backed his place on the Paris schedule."
             ]
           }
         ],
@@ -4416,7 +4416,7 @@ export const story = {
       "dialogue": [
         [
           "ASSISTANT",
-          "An illustrator says we used their drawing on our new shirt."
+          "An illustrator says we printed their drawing without asking."
         ],
         [
           "YOU",

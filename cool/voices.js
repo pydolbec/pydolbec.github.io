@@ -7,15 +7,15 @@ import {arrangementFor,labelOwnership,designRights,creativeRole} from './strateg
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const has=(s,id)=>s.history.some(h=>h.choice===id);
 const problems={
- 'h-outlets':['The name on the bag','If clients can buy the Vauclair logo at half price, what will bring them back to your boutiques?'],
+ 'h-outlets':['The name on the bag','Your boutique sells a bag at full price. Down the road, the same initials appear on a bag for half as much.'],
  'h-outlet-pressure':['One name, two prices','A client saw your initials on a half-price tracksuit. How do you persuade her to pay full price for a coat?'],
- 'h-street-look':['Who designed the look?','Should you hire the skate designer whose hoodie drew the crowd, adapt it yourselves or stick to your classics?'],
+ 'h-street-look':['Who designed the look?','The crowd knows who made that hoodie. If you put one like it on the runway, whose work will they see?'],
  'h-monogram':['A deck with your initials','A skate label used your initials without permission. Should you stop it from selling the boards?'],
  'h-generation-gap':['An empty seat','Your best client came to the show. Her daughter went to a gig. How do you get them both talking about the collection?'],
  'h-archive':['The names on the wall','You bought the skateboards. Should the people who designed them tell their own story in your exhibition?'],
  'h-paris':['A place on the calendar','Should streetwear labels get places on the official Paris Fashion Week schedule?'],
- 'h-sweatshirt':['One investment this year','Should you invest in new products, save for a partnership or pay for machines and training?'],
- 'h-committee':['Who gets a vote?','Should streetwear designers help choose who shows in Paris, hold their own event or leave selection to the current committee?'],
+ 'h-sweatshirt':['One investment this year','Your best cutters are nearing retirement. Training their replacements would leave no money for the new sweatshirt line.'],
+ 'h-committee':['Who gets a vote?','Independent shows are drawing buyers. The designers behind them still have no vote on who shows in Paris.'],
  'h-official':['A calendar under pressure','Rivals sell small batches between runway shows. Should Vauclair try it too?'],
  'h-coalition':['Count the votes','Marketing needs one ally. Will the directors trust both teams to approve the work?'],
  'h-collab':['Two names on the label','A pop-up protects the Vauclair name. A permanent line gives new buyers a reason to return. Which matters more?'],
@@ -25,9 +25,9 @@ const problems={
  'h-codes':['The line of a shoulder','Which details must survive the director’s first collection?'],
  'h-stake':['A stake in another label','The founders want to sell in your shops. How much of their business do you want to own?'],
  'h-workshop':['Who approves production?','If Colette and the director disagree about a jacket, who decides whether to make it?'],
- 'h-story':['Who follows the director?','Should the campaign budget promote your new director or help designers who can’t afford unpaid training?'],
+ 'h-story':['Who follows the director?','Your recruiters visit the same three schools. Even the best candidates drop out if they can’t afford an unpaid trial.'],
  'h-drops':['Between runway shows','Can the shop have something new next month while the cutters finish winter coats?'],
- 'h-final-rope':['Before the posters go up','Delay to give credit, settle privately to launch on time, or defend the print and keep tonight’s exclusive preview?']
+ 'h-final-rope':['Before the posters go up','The posters go up tomorrow. The illustrator’s name is missing. The retailer wants an answer before tonight’s preview.']
 };
 export function houseChallenge(s){
  if(s.role!=='house')return '';
@@ -35,13 +35,13 @@ export function houseChallenge(s){
  const changes={
   'h-collab':f.joint_mandate?'The board cleared a permanent deal. How long do you want to work together?':f.board_veto?'You kept final approval at Vauclair. Will you offer a single collection on those terms?':f.review_commissioned?'You can negotiate one season. Are the founder’s terms worth signing?':'The board rejected shared control. Is a one-season deal still worth making?',
   'h-bomber':f.shared_outlet_identity?(has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Discount stores sell your logo and the workshop is stretched. Can a $30,000 jacket still feel exclusive?':'Two retailers are ordering less because your logo appears on discount clothes. Can a $30,000 jacket restore their confidence?'):has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Two collections use the same machines. Can the workshop still give a $30,000 jacket the finish clients expect?':'',
-  'h-board-review':'You can hire a workshop veteran or a couture designer. Should you ask the board to add the streetwear designer to the shortlist?',
+  'h-board-review':'The workshop wants training and a seat at design reviews before it backs the streetwear designer. Will Marketing back him too?',
   'h-coalition':'You can offer one season yourself. Should both labels have an equal say if the partnership lasts?',
   'h-workshop':f.codes_lock?'You promised the workshop a say over the cut. Should the cutters decide alone or with the director?':'',
   'h-codes':has(s,'h-sweatshirt.3')?'Your new apprentices can reproduce the old shoulder in a different cut. How much freedom will you give the director?':'',
   'h-drops':has(s,'h-official.2')?'The buyers from your trial left their numbers. What can you offer them between shows?':'',
   'h-hire':f.joint_mandate?'The 2017 vote let you interview the streetwear designer. Who should lead menswear?':has(s,'h-board-review.2')?'You limited the search to established designers. Who gets the job?':f.restricted_mandate?'The board refused to interview the streetwear designer. Which of the two remaining candidates can bring in new buyers?':'The board approved the interview. Who should lead menswear?',
-  'h-story':f.open_criteria?'Streetwear designers on the committee can reach students your recruiters miss. Should you fund their training?':''
+  'h-story':f.open_criteria?'The designers you brought onto the committee know talented students outside your usual three schools. Many can’t afford an unpaid trial.':''
  };
  if(s.current==='h-hire'&&f.separate_showcase&&!has(s,'h-collab.2')){
   changes['h-hire']=f.restricted_mandate?(has(s,'h-board-review.2')?'You limited the shortlist.':'The board blocked the streetwear candidate.')+' The showcase you funded now competes for buyers. Who can win them back?':'Your separate showcase now competes for buyers. The streetwear designer could draw some back this season. Who should lead?';
@@ -124,7 +124,7 @@ export function streetMemory(s){
  if(s.role!=='street')return null;
  const f=s.flags, did=k=>has(s,k);
  switch(s.current){
-  case 'post':return did('make.1')?['No rush order','When you moved production to Italy, Luc gave another label your Friday slot. Who gets the last twelve hoodies?']:did('make.3')?['The regulars still remember','Some regulars couldn’t afford the new shirts. Will you sell your last hoodies to customers or send them to critics?']:['A box for Friday','Luc can set up the press again on Friday. Which orders should he fill first?'];
+  case 'post':return did('make.1')?['No rush order','Luc gave your Friday slot to another label. The Italian factory can make more hoodies next month. You have twelve until then.']:did('make.3')?['The regulars still remember','Some regulars couldn’t afford your new shirts. Now they and the fashion desk want the same twelve hoodies.']:['A box for Friday','Luc can set up the press again on Friday. Which orders should he fill first?'];
   case 'paris':
    if(s.resources.$>=5&&s.resources.cr<5)return ['An empty front row','Maya asks, “If we spend $5,000 on the show, who’s going to fill the room? Our local crowd is still small.”'];
    if(f.rafi_partner)return ['Two names on the ticket','Rafi wants both your names in the programme. Can you afford to show the tour collection in Paris?'];break;
@@ -174,7 +174,7 @@ export function coda(s,mode){
  const opening=mode?'':'<img class="then-print" src="'+OPENING_ART[first]+'" alt="'+caption+'">';
  const closing=picture(group,Number(id.split('.')[1])-1,alt,mode);
  const frame=(year,img,copy)=>'<figure>'+img+'<figcaption><b>'+year+'</b> '+copy+'</figcaption></figure>';
- return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,line+(after?' '+after:''))+'</section>';
+ return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,(s.flags.cd?line.replace('your label’s name','Vauclair’s name'):line)+(after?' '+after:''))+'</section>';
 }
 export function people(s){
  const f=s.flags,r=s.resources,did=k=>has(s,k);

@@ -189,7 +189,7 @@ export function outcome(s,h){
    let cr=story.initial.street.cr;
    for(const step of s.history.slice(0,index))cr=Math.min(story.max,Math.max(0,cr+(step.effects.cr||0)));
    if(cr<=4)return ({
-    'local-capacity.1':'The new machine and apprentice are ready. You still need orders to keep them busy.',
+    'local-capacity.1':'The new press arrives. Luc starts training the apprentice while you look for orders.',
     'local-capacity.2':'You pay to set up a second supplier for future orders. Luc keeps the signature pieces.',
     'local-capacity.3':'Luc fills the few orders on hand. The small run leaves some cash for next month.'
    })[h.choice];

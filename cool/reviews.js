@@ -36,6 +36,67 @@ export function pastReview(s,index){
  }
  return '';
 }
+// Both the review and its Journal entry read the completed history.
+export function finalDecision(s){
+ const id=s.history.at(-1).choice,r=s.resources,f=s.flags;
+ const did=id=>s.history.some(h=>h.choice===id);
+ if(s.role==='house'){
+  const action={
+   'h-final-rope.1':did('h-bomber.1')?'You delayed the posters to pay and credit the illustrator. Your private clients went to a rival’s preview.':'You delayed the posters to pay and credit the illustrator. A rival got the preview. Your clients kept their fittings.',
+   'h-final-rope.2':'You paid the illustrator privately. The preview fell through, but the posters went up on time.',
+   'h-final-rope.3':'Your preview sold out. With no settlement, young buyers shared the illustrator’s sketch beside your poster.'
+  }[id];
+  const change=s.history.at(-1).change;
+  const result=r.co>=6&&r.ex>=6?
+    (f.joint_council?'Young buyers returned to a house where the workshop and director now share approval.':
+     f.director_mandate?'You gave the director room to experiment and kept both generations buying.':
+     f.atelier_veto||(!f.hired&&f.board_veto)?'You reached younger buyers while keeping final approval with the house.':
+     'You won younger buyers and kept Vauclair exclusive.'):
+    r.co>=6?(r.ex===5&&change.ex<0?'Losing those fittings cost you the exclusivity you needed. Young buyers stayed.':'You reached young buyers at the cost of some exclusivity.'):
+    r.ex>=6?(r.co===5&&change.co<0?'The dispute cost you the young buyers you needed. Vauclair kept its prestige.':'Vauclair kept its prestige. Younger buyers still looked elsewhere.'):
+    'Vauclair lost prestige and struggled to attract younger buyers.';
+  return [action,result];
+ }
+ const where=f.cd?'Vauclair’s':'your label’s';
+ const first=did('copy.1')?'In 2010 you posted two photos to defend your print.':did('copy.2')?'In 2010 you paid a lawyer to defend your print.':'In 2010 you answered Vauclair with a new print.';
+ const action={
+  'reverse-rope.1':first+' Ten years later you delayed '+where+' launch to pay and credit the illustrator.',
+  'reverse-rope.2':first+' This time you paid privately. Only '+where+' name went on the shirts.',
+  'reverse-rope.3':first+' You launched '+where+' shirt without settling. This time the illustrator’s supporters shared the pictures.',
+  'access-rope.1':f.showroom_gatekeeping?'You reserved the racks for established labels, then introduced a newcomer to Camille.':'You once needed a buyer to take your call. This time you introduced a new designer to Camille.',
+  'access-rope.2':f.showroom_gatekeeping?'Your sales rule kept newcomers off the racks. You helped pay for a show of their own.':'Once you needed a place to show your clothes. You split the rent so a new designer could show hers.',
+  'access-rope.3':f.showroom_gatekeeping?'You reserved the racks for proven sellers. When a newcomer asked for help, you chose a paying job.':'Years ago you waited for a buyer to call. You took the commission and left another designer waiting.'
+ }[id];
+ if(f.cd){
+  const kept=did('heritage.1'),tried=s.history.some(h=>h.scene==='heritage'&&h.effects.au>0);
+  const design=kept?'You kept the signature shoulder.':tried?'The cutters tried your looser shoulder.':'The cutters resisted your looser shoulder.';
+  return [action,design+(r.au>=2?' You earned the workshop’s trust to try new ideas.':' The workshop still decides which changes last.')];
+ }
+ if(f.sold)return [action,'Selling 51% gave the new board the last word on your next collection.'];
+ if(f.paused_label)return [action,'Commissions kept the studio open while your own label stayed on hold.'];
+ const strong=r.cr>=6, press=r.cm>=6;
+ const result=strong&&press?(r.cr+r.cm>=18?'Regulars and fashion buyers now seek out your label by name.':'You kept your regulars and won over fashion buyers.') : strong?'Your regulars stayed. Fashion buyers still hesitate.':press?'You won over fashion buyers and lost touch with your original crowd.':'You still need a stronger following in the shops and among fashion buyers.';
+ return [action,streetTurningPoint(s)||result];
+}
+
+// Check actual alternatives, including their costs and availability, before crediting a turning point.
+function streetTurningPoint(s){
+ const prior=OTS.init(story,s.role,s.name);
+ for(const h of s.history.slice(0,-1))OTS.choose(story,prior,h.choice);
+ const id=s.history.at(-1).choice,title=OTS.ending(story,s).title;
+ for(const c of OTS.choices(story,prior)){
+  if(!c.available||c.id===id)continue;
+  const alternative=JSON.parse(JSON.stringify(prior));
+  OTS.choose(story,alternative,c.id);
+  if(OTS.ending(story,alternative).title===title)continue;
+  const won=s.resources.cr>alternative.resources.cr;
+  const crossed=(s.resources.cr>=6)!==(alternative.resources.cr>=6);
+  if(crossed)return won?'That choice secured the backing you needed from your regulars. '+(s.resources.cm>=6?'Fashion buyers backed you too.':'Fashion buyers still hesitate.'):
+    (s.resources.cm>=6?'Fashion buyers backed you. ':'')+(id==='reverse-rope.3'?'The dispute cost you the street support you needed.':'You finished just short of the street support you needed.');
+  return won?'With fashion buyers already behind you, the backing of your regulars put you among the leading labels.':'Both audiences backed you. You fell just short of the street support that would put you among the leading labels.';
+ }
+ return '';
+}
 export function reviewCopy(s){
  const index=period(s),f=s.flags,pick=id=>s.history.some(h=>h.choice===id);
  const take=(id,...options)=>options[Number(s.history.find(h=>h.scene===id)?.choice.split('.')[1])-1];
@@ -62,12 +123,9 @@ export function reviewCopy(s){
   pick('paris.1')?(f.credible_runway?'Your following helped the Paris show turn into orders. The $3,000 in orders covered part of the $5,000 show.':'The Paris show cost $5,000. A bad review reached your original crowd, and no orders followed.'):pick('paris.2')?'Three boutiques ordered at the Paris showroom. Their $2,000 payment covered the showroom booking and travel.':'You stayed home and sold online. You kept your regulars close, but missed the Paris buyers.',
   f.maya_departed?'You bought Maya’s rights to the designs. She left the label.':f.shared_credit?'Maya stayed because you agreed to choose designs together. That promise matters if another company makes an offer.':f.collective_credit?'The crew now shares the design rights. You’ll need their agreement to include that work in a deal.':pick('italian-terms.2')?'The distributor funded production. It can now charge for permission to sell through another company.':take('name','Your picture ran beside the clothes. Editors now know whom to call.','An editor at your exhibition asked to see the collection.','You kept the crew’s signature on the collection even when editors asked for one name.'),
   s.current==='collab'?'Your work reached fashion buyers without losing its street following. Vauclair wants six pieces. What rights would you share?':s.resources.cr<7?'Vauclair wanted a label with a larger street following. You’ll have to finance the next collection without its deal.':'You have a street following. Vauclair still wants more evidence from the fashion industry before offering a deal.'];
- return ['Who controls the work?',
-  f.cd?'You took the Vauclair job. '+(pick('heritage.1')?'The house kept its familiar cut.':s.history.find(h=>h.scene==='heritage').effects.au>0?'The cutters agreed to try your looser shoulder.':'The workshop kept its original shoulder despite your request.'):
-  f.sold?'You sold 51% of the label. The buyer now controls the business.':f.paused_label?'You paused regular production. Commissions kept the studio going.':
-  pick('stake.2')||pick('stake.3')?'You kept design approval. Your earlier promises to collaborators still apply.':pick('stake.4')?'You turned down investment. Future collections depend on sales.':f.rights_preserved?'Your partners kept their vote over the shared designs. You couldn’t sell control of the label.':pick('collab.1')||pick('collab.4')?'You shared a collection with Vauclair. The house could decide whether it would run again.':pick('collab.2')&&f.collab?'You won a continuing place for both names on the main collection.':'You kept the label in your hands. There was no sale to finance the next collection.',
-  f.commissioning_authority?take('reverse-rope','When the illustrator challenged you, you delayed the launch to pay them and print their name.','You paid for the drawing privately. Only the label’s name went on the shirts.','You launched without a settlement. Your audience saw the drawing beside the finished print.'):take('access-rope','You introduced the designer to Camille. She’ll decide whether to order after seeing the samples.','You split the rent so a new designer could show her first collection.','You finished a paying job. The designer who asked for an introduction went home without one.'),
-  'The label closes the decade with '+money(s.resources.$)+' available.'+(s.finance.advanceDue?' Future sales must repay the distributor '+money(s.finance.advanceDue)+'.':'')+(s.finance.supplierDue?' Your suppliers are still owed '+money(s.finance.supplierDue)+'.':'')];
+ const [action,result]=finalDecision(s);
+ return ['Who controls the work?',action,result,
+  'Studio budget · '+money(s.resources.$)+' available.'+(s.finance.advanceDue?' Future sales must repay the distributor '+money(s.finance.advanceDue)+'.':'')+(s.finance.supplierDue?' Your suppliers are still owed '+money(s.finance.supplierDue)+'.':'')];
 }
 // Keep the decision behind each judgement with its line so replays can check attribution.
 export function assessments(s){
@@ -121,10 +179,10 @@ export function assessments(s){
 function closingReview(s,copy,text,inJournal){
  const [title,...lines]=copy;
  const art=text?'':plate(5);
- const chair=s.flags.joint_mandate?'You won approval to share control in 2017.':s.flags.renewed_mandate?'You won approval in 2018 to interview the streetwear designer.':s.history.some(h=>h.choice==='h-board-review.2')?'You limited the search to established designers.':'The board refused to interview the streetwear designer.';
+ const [action,result]=finalDecision(s);
  const hire=s.flags.hired?'You hired the streetwear designer.':s.history.some(h=>h.choice==='h-hire.2')?'You promoted the workshop veteran.':'You recruited the couture designer.';
  const voices=lines.map((line,i)=>'<div class="judgement">'+(text?'':head(i))+'<div><b>'+team[i][0]+' · '+team[i][1]+'</b><p>“'+line+'”</p></div></div>').join('');
- return '<section class="'+(inJournal?'archived':'paper')+' period-page close-review'+(art?' with-art':'')+'"><div class="closing-art">'+art+'<p>'+chair+' '+hire+'</p></div><div class="report-copy"><div class="eyebrow">2017–2020 · Board review · 3 of 3</div><h1>'+title+'</h1>'+voices+(inJournal?'':'<button data-continue-review>See your ending →</button>')+'</div></section>';
+ return '<section class="'+(inJournal?'archived':'paper')+' period-page close-review'+(art?' with-art':'')+'"><div class="closing-art">'+art+'<p>'+hire+' '+action+' '+result+'</p></div><div class="report-copy"><div class="eyebrow">2017–2020 · Board review · 3 of 3</div><h1>'+title+'</h1>'+voices+(inJournal?'':'<button data-continue-review>See your ending →</button>')+'</div></section>';
 }
 export function crewMemories(s){
  const f=s.flags,did=id=>s.history.some(h=>h.choice===id);
@@ -154,7 +212,7 @@ function crewReview(s,a,c,text,inJournal){
 export function review(s,text,inJournal=false){
  const i=period(s),[title,a,b,c]=reviewCopy(s);
  const home=s.role==='house',r=s.resources;
- if(!home&&i===2)return crewReview(s,a,c,text,inJournal);
+ if(!home&&i===2)return crewReview(s,a+' '+b,c,text,inJournal);
  if(home&&i===2)return closingReview(s,[title,a,b,c],text,inJournal);
  const assessment=home?(r.co>=6?(r.ex>=6?'You’re reaching younger buyers and keeping the house exclusive.':'You’re reaching younger buyers, but the house feels less exclusive.'):(r.ex>=6?'The house remains exclusive. Younger buyers are still looking elsewhere.':'You’re losing the appeal of exclusivity without securing a younger audience.')):'';
  const line=(label,value)=>'<p><strong>'+label+'</strong> '+value+'</p>';
