@@ -741,7 +741,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "They have a palace. We have a damp ceiling. Now what?"
+          "They have a palace. We have a damp ceiling. Do we post the photos, call a lawyer or get back to printing?"
         ]
       ],
       "choices": [
@@ -811,7 +811,7 @@ export const story = {
         ],
         [
           "YOU",
-          "Better clothes, affordable clothes, or a little of both?"
+          "So what goes on the price tag? I’ve seen a local tee sell for as much as an Italian one."
         ]
       ],
       "choices": [
@@ -880,11 +880,11 @@ export const story = {
         ],
         [
           "MAYA",
-          "And the gallery invitation. And this ridiculous wrench."
+          "And the artist’s invitation. She wants to work with us. Please tell me you’re not wearing that wrench."
         ],
         [
           "YOU",
-          "Right. What do we actually want people to see?"
+          "It’s a perfectly good necklace."
         ]
       ],
       "choices": [
@@ -951,7 +951,7 @@ export const story = {
         ],
         [
           "YOU",
-          "Or we put on a night of our own?"
+          "We could run our own night. I know two designers who’d split the door."
         ],
         [
           "DJ",
@@ -1027,7 +1027,7 @@ export const story = {
         ],
         [
           "YOU",
-          "A rack downstairs. Or a whole room of our own."
+          "Or we sell online. Or give a DJ and a tattoo artist the keys to an empty shop for a weekend."
         ]
       ],
       "choices": [
@@ -1101,7 +1101,7 @@ export const story = {
         ],
         [
           "FRIEND",
-          "The fashion desk wants samples too. Can you fill both requests?"
+          "The fashion desk wants samples, too. Can you afford another batch?"
         ]
       ],
       "choices": [
@@ -1169,7 +1169,7 @@ export const story = {
             ],
             [
               "RAFI",
-              "The fashion desk wants samples too. Who gets the next run?"
+              "The fashion desk wants samples, too. Do I tell them to wait for another batch?"
             ]
           ]
         }
@@ -1198,7 +1198,7 @@ export const story = {
         ],
         [
           "YOU",
-          "For five thousand, I could make an awful lot of clothes."
+          "Five thousand? I could stay home and sell online without ironing a single shirt."
         ]
       ],
       "choices": [
@@ -1302,7 +1302,7 @@ export const story = {
         ],
         [
           "EDITOR",
-          "I can give you the cover if we feature one designer."
+          "One face gets the cover. I can name everyone inside."
         ],
         [
           "YOU",
@@ -1398,11 +1398,11 @@ export const story = {
         ],
         [
           "PRODUCER",
-          "That’s why they’re curious. You can impress them, or make them uncomfortable."
+          "They expect hand stitching. Imagine their faces if we sent them to the workwear floor of a department store."
         ],
         [
           "YOU",
-          "Let’s give them something to talk about."
+          "Or give a sweatshirt the grand entrance of a wedding gown."
         ]
       ],
       "choices": [
@@ -1637,11 +1637,11 @@ export const story = {
         ],
         [
           "FRIEND",
-          "People are comparing the two. You could charge more now."
+          "Raise your price or make fewer jackets and the resellers will do it for you."
         ],
         [
           "YOU",
-          "Would our regulars still buy it at that price?"
+          "I’d like the people who bought our first one to afford the next one."
         ]
       ],
       "choices": [
@@ -1703,15 +1703,15 @@ export const story = {
         ],
         [
           "YOU",
-          "You’re offering me the whole department?"
+          "What happens to my label if I say yes?"
         ],
         [
           "VAUCLAIR CHAIR",
-          "A desk, a team, a budget. And our name."
+          "You keep it. Here you’ll have a team and a budget. Our workshop gets a say in the cut."
         ],
         [
           "YOU",
-          "I already have a name. What happens to that?"
+          "So I get the keys to the workshop. Who gets the last word at a fitting?"
         ]
       ],
       "choices": [
@@ -1872,11 +1872,11 @@ export const story = {
         ],
         [
           "YOU",
-          "My crew helped me get here. So did the people who choose who gets to show in Paris."
+          "My crew helped. So did the Paris committee. I could fund two scholarships and introduce you to the designers."
         ],
         [
           "REPORTER",
-          "I have eight hundred words. Whose story should I tell?"
+          "I have eight hundred words. You, the committee or those two designers?"
         ]
       ],
       "choices": [
@@ -1936,19 +1936,19 @@ export const story = {
       "dialogue": [
         [
           "INVESTOR",
-          "We’ll open three stores for you. We want 51% of the label."
+          "Our group will open three stores for you. We want 51% of the label."
         ],
         [
           "YOU",
-          "What if I sell you a smaller share?"
+          "What if I sell you less? I could always grow one collection at a time."
         ],
         [
           "INVESTOR",
-          "Less money, but you’d keep control. At 51%, our board gets the deciding vote."
+          "At 51%, our board has the last word. With a smaller stake, we’ll advise you. You decide."
         ],
         [
           "YOU",
-          "I could also take less from the music and tech investors. They’d let me approve the designs."
+          "The music and tech investors offered less. They’ll back a collection before a single store places an order."
         ]
       ],
       "choices": [
@@ -2003,7 +2003,7 @@ export const story = {
           }
         },
         {
-          "l": "Share ownership with music and tech investors. Keep design approval",
+          "l": "Take less from music and tech investors for room to experiment",
           "tg": "indep",
           "e": {
             "$": 3,
@@ -2103,11 +2103,11 @@ export const story = {
         ],
         [
           "YOU",
-          "That shirt paid our rent. Are you looking for work?"
+          "That shirt paid our rent. I’ve been offered a commission, but I could make time to teach."
         ],
         [
           "YOUNG DESIGNER",
-          "I’m putting together my first collection. Could you teach me, or hire me to draw prints?"
+          "Could you help pay for training? Or hire me to draw prints? I brought my sketchbook."
         ]
       ],
       "choices": [
@@ -2221,11 +2221,11 @@ export const story = {
         ],
         [
           "FINANCE DIRECTOR",
-          "Outlets make money. But young buyers prefer the labels they see at gigs."
+          "Outlets pay the bills. They also sell our logo for half the price."
         ],
         [
           "YOU",
-          "We borrowed their look. What would make them want our name?"
+          "We put their print on our runway. Young buyers still queue at their shop. Why?"
         ]
       ],
       "choices": [
@@ -2283,7 +2283,7 @@ export const story = {
         ],
         [
           "YOU",
-          "We have six weeks until the show. Who would we have to call?"
+          "Six weeks to go. Do we call the designer, cut our own version or put the suits back in the show?"
         ]
       ],
       "choices": [
@@ -2343,7 +2343,7 @@ export const story = {
         ],
         [
           "YOU",
-          "Wait. Why do they want our initials on a board?"
+          "How much would it cost to get a few for the archive? I want our designers to see them."
         ]
       ],
       "choices": [
@@ -2399,7 +2399,7 @@ export const story = {
         ],
         [
           "MARKETING DIRECTOR",
-          "What would make them send our campaign to a friend?"
+          "Their children follow a rapper who wears our bags. We could call him, film the makers or open a pop-up where he plays."
         ]
       ],
       "choices": [
@@ -2492,7 +2492,7 @@ export const story = {
         ],
         [
           "COMMITTEE MEMBER",
-          "A place on this list is our endorsement. How will you vote?"
+          "Our invitation goes on their posters. Do you want a vote today or an independent review first?"
         ]
       ],
       "choices": [
@@ -2570,11 +2570,11 @@ export const story = {
         ],
         [
           "YOU",
-          "And how much do they spend making one?"
+          "And if we saved the profits from bags and perfume for a partnership instead?"
         ],
         [
           "MERCHANDISER",
-          "A fraction of what we spend on a coat. Look at that margin."
+          "That fund could sit there for years. We can put hoodies and sneakers in stores this season."
         ],
         [
           "WORKSHOP DIRECTOR",
@@ -2859,7 +2859,7 @@ export const story = {
         ],
         [
           "CLIENT RELATIONS",
-          "She wants mink and a private fitting. A cheaper version would sell to younger buyers. We can only make one."
+          "Mink lining. Private fittings. Thirty thousand dollars. Or a simpler jacket our younger customers could buy. We can’t make both."
         ]
       ],
       "choices": [
@@ -3453,7 +3453,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "A local magazine wants the story. Whose names do I give them?"
+          "The magazine wants a name for the story. Yours or the whole crew’s? Readers want the file to print their own shirts, too."
         ]
       ],
       "choices": [
@@ -3515,7 +3515,7 @@ export const story = {
       "dialogue": [
         [
           "COUNSEL",
-          "Their lawyers say the design belongs to the house."
+          "Vauclair denies copying the shirt. Now they say your logo belongs to them."
         ],
         [
           "YOU",
@@ -3523,7 +3523,7 @@ export const story = {
         ],
         [
           "COUNSEL",
-          "We can try to settle, find allies or save the money for the next collection."
+          "We could settle, ask the artists’ rights group for help or stop printing that design."
         ]
       ],
       "choices": [
@@ -3589,7 +3589,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "The sponsor will pay the DJs. They want their logo on every poster."
+          "The sponsor would pay the DJs. Down here we can book whoever we like. Upstairs, their logo goes on every poster."
         ]
       ],
       "choices": [
@@ -3699,7 +3699,7 @@ export const story = {
         ],
         [
           "INES",
-          "Several artists here worked on it. Ask them before you print it on a hundred shirts."
+          "Three of us drew it. Pay us a share or pull up a chair. We can start a new one together."
         ]
       ],
       "choices": [
@@ -3754,7 +3754,7 @@ export const story = {
         ],
         [
           "LUC",
-          "I’m proud of you. Really. But I’ve got people here asking if they have work next month."
+          "Give me a second press and an apprentice and we can grow. Send it all away and my crew’s out of work."
         ]
       ],
       "choices": [
@@ -3848,7 +3848,7 @@ export const story = {
         ],
         [
           "ELENA",
-          "We can charge more per piece, find a distributor or simplify the design."
+          "Pay a little more per piece or simplify the cut. A distributor will pay up front if you sell only through them."
         ]
       ],
       "choices": [
@@ -3918,7 +3918,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "Some. It definitely comes with a leaky roof. We can make our own show."
+          "A few. And a leaky roof. We could sell online together if you’re tired of waiting for Paris to call."
         ]
       ],
       "choices": [
@@ -3988,7 +3988,7 @@ export const story = {
             ],
             [
               "OPERATIONS MANAGER",
-              "Some. It definitely comes with a leaky roof. We can make our own show."
+              "A few. And a leaky roof. We could sell online together if you’re tired of waiting for Paris to call."
             ]
           ]
         }
@@ -4012,7 +4012,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "Three labels want to show alongside us. Another brand needs a designer."
+          "Three labels want to share a showroom. Another brand needs a designer. Or we can keep doing small runs."
         ]
       ],
       "choices": [
@@ -4085,7 +4085,7 @@ export const story = {
             ],
             [
               "OPERATIONS MANAGER",
-              "Three labels want to show alongside us. Another brand needs a designer."
+              "Three labels want to share a showroom. Another brand needs a designer. Or we can keep doing small runs."
             ]
           ]
         }
@@ -4109,7 +4109,7 @@ export const story = {
         ],
         [
           "MAYA",
-          "And if a company wants to buy our designs, who gets to decide? We need that in writing."
+          "Then buy my share and I’ll go. If I stay, I want a vote. What about everyone else who drew those prints?"
         ]
       ],
       "choices": [
@@ -4295,7 +4295,7 @@ export const story = {
         ],
         [
           "BUYER",
-          "Three shops. Or I could put you up for a paid design job."
+          "Three shops. I could also get you a paid design job. A full collection would have to come out of your savings."
         ]
       ],
       "choices": [
@@ -4370,7 +4370,7 @@ export const story = {
           "replace": [
             [
               "BUYER",
-              "I heard the label stopped releasing. I still have clients looking for your design work."
+              "I heard you’ve put the label on hold. A client of mine needs a designer."
             ],
             [
               "YOU",
@@ -4416,19 +4416,19 @@ export const story = {
       "dialogue": [
         [
           "ASSISTANT",
-          "An illustrator says your label copied their drawing for its new shirt."
+          "An illustrator says we used their drawing on our new shirt."
         ],
         [
           "YOU",
-          "Show me the two pictures."
+          "How close is it? Let me see the original."
         ],
         [
           "ASSISTANT",
-          "Our lawyers think we can defend the print. The artist wants a meeting and a credit."
+          "Close enough for a fight. We could settle quietly today. Adding their name means reprinting the shirts."
         ],
         [
           "YOU",
-          "Ten years ago, it was our print on Vauclair’s runway."
+          "Ten years ago, I was the one looking for my name on a Vauclair shirt."
         ]
       ],
       "choices": [
@@ -4510,7 +4510,7 @@ export const story = {
           },
           "prepend": [
             "YOU",
-            "I posted two photos when Vauclair used our print. Now someone has posted two photos of our work."
+            "My phone hasn’t stopped buzzing. Who put those two pictures up?"
           ]
         }
       ]
@@ -4529,11 +4529,11 @@ export const story = {
         ],
         [
           "YOU",
-          "I’ve spent some time staring at that phone."
+          "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
         ],
         [
           "YOUNG DESIGNER",
-          "Could you get me a meeting? Or help me find another way?"
+          "One meeting would help. So would a place to hang the samples."
         ]
       ],
       "choices": [
@@ -4597,7 +4597,7 @@ export const story = {
             ],
             [
               "YOU",
-              "The label’s paused, but I remember the rooms I got into."
+              "I could call Camille or help rent a room for a show. I’d have to turn down a paying job."
             ],
             [
               "YOUNG DESIGNER",
@@ -4618,7 +4618,7 @@ export const story = {
             ],
             [
               "YOU",
-              "I know that feeling. I don’t have an invitation myself, but I can introduce you to someone in the local scene."
+              "I could call Camille or help rent a room for a show. I’d have to turn down a paying job."
             ],
             [
               "YOUNG DESIGNER",
@@ -4642,11 +4642,11 @@ export const story = {
         ],
         [
           "WORKSHOP DIRECTOR",
-          "A client sent me this. Our initials on half-price tracksuits. She used to order two coats a year."
+          "I’ll back a new name if my cutters get a vote on the main collection. Every outlet rush order costs us a fitting."
         ],
         [
           "YOU",
-          "Would she come back if we put a different name on the tag?"
+          "And if we keep the initials, the workshop goes on fitting coats between batches of tracksuits?"
         ]
       ],
       "choices": [
@@ -4687,11 +4687,11 @@ export const story = {
             ],
             [
               "WORKSHOP DIRECTOR",
-              "A client sent me this. Our initials on half-price tracksuits. She used to order two coats a year."
+              "I’ll back a new name if my cutters get a vote on the main collection. Every outlet rush order costs us a fitting."
             ],
             [
               "YOU",
-              "Would she come back if we put a different name on the tag?"
+              "And if we keep the initials, the workshop goes on fitting coats between batches of tracksuits?"
             ]
           ]
         }
@@ -4762,7 +4762,7 @@ export const story = {
         ],
         [
           "YOU",
-          "Who should decide which designers get a place on next year’s schedule?"
+          "Do we give those designers seats here, fund their own show or keep choosing for them?"
         ]
       ],
       "choices": [
@@ -4863,7 +4863,7 @@ export const story = {
         ],
         [
           "YOU",
-          "I’m meeting the founder tomorrow. What can I promise?"
+          "I can offer one season and ask Nora to study demand. Shared control takes a vote. Or the board keeps the last word."
         ]
       ],
       "choices": [
@@ -4969,7 +4969,7 @@ export const story = {
         ],
         [
           "YOU",
-          "When you disagree, who gets the final say over which clothes we make?"
+          "Training could help. Do you both sign the order, or does one of you get the last word?"
         ]
       ],
       "choices": [
@@ -5054,15 +5054,15 @@ export const story = {
       "dialogue": [
         [
           "LEGAL COUNSEL",
-          "An illustrator says we copied this poppy. Both images are online."
+          "An illustrator says we copied this poppy. The posters go up tomorrow. Giving credit means printing them all again."
         ],
         [
           "MARKETING DIRECTOR",
-          "Our retailer promised a private preview tonight. Even a quick settlement means missing it."
+          "The retailer promised a private preview tonight. Even a private settlement means missing it."
         ],
         [
           "YOU",
-          "I remember two pictures like these in 2010. Get me the artist’s number."
+          "Last time I saw two pictures like that, it was a shirt from a basement studio. Get me the artist’s number."
         ]
       ],
       "choices": [
@@ -5206,7 +5206,7 @@ export const story = {
         ],
         [
           "YOU",
-          "I miss making things people actually want to wear."
+          "She wants to learn to print. Maybe we could run workshops and sell a few shirts here."
         ]
       ],
       "choices": [
@@ -5274,7 +5274,7 @@ export const story = {
             ],
             [
               "YOU",
-              "I miss making things people actually want to wear."
+              "She wants to learn to print. Maybe we could run workshops and sell a few shirts here."
             ]
           ]
         }
@@ -5303,7 +5303,7 @@ export const story = {
         ],
         [
           "COUNSEL",
-          "Yes. Or offer to buy your partners’ rights. They can refuse."
+          "Yes. You could also buy their share if they agree. Keep it all together and you can’t sign alone."
         ]
       ],
       "choices": [
@@ -5404,15 +5404,15 @@ export const story = {
         ],
         [
           "BUYER",
-          "Put the best sellers up front. They bring the buyers."
+          "The best sellers will pay for those racks. They’ll bring buyers, too. Where does that leave the newcomers?"
         ],
         [
           "YOU",
-          "Funny. I used to stand on the other side of this conversation."
+          "I used to be the one asking. We could pay judges to save places for newcomers."
         ],
         [
           "YOUNG DESIGNER",
-          "So how do we pick the twelve?"
+          "Or put all twenty-seven names in a hat. I’ll lend you mine."
         ]
       ],
       "choices": [

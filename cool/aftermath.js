@@ -56,18 +56,12 @@ export function feedback(s,text){
  const why=parts.why,what=parts.impact;
  const concise={
  'h-outlets.2':'Private clients book fittings again. Younger shoppers still walk past.',
- 'h-outlet-pressure.1':'The outlets get a new name. Colette’s workshop gains a vote on plans for the main collection.',
  'h-outlet-pressure.2':'The same initials now appear on full-price bags and discounted ones. Outlet sales hold up.',
- 'h-board-review.2':'You skip the vote. HR puts the streetwear designer’s portfolio aside.',
- 'h-coalition.1':'Vauclair agrees to a one-season trial and a study of demand.',
- 'h-coalition.3':'The board retains final approval over the designs.',
- 'h-hire.1':'Reporters call before the new director has even seen his desk.',
  'h-committee.1':'Streetwear designers gain a vote. The committee has to publish its selection rules.',
  'h-sweatshirt.2':'You put the profits from bags and perfume into a partnership fund.',
  'h-stake.1':'The founders bring their next budget to Vauclair.',
  'h-collab.2':'The permanent line goes ahead. Both names appear on every collection.',
- 'h-drops.2':'The cutters finish the winter coats on time.',
- 'shelf.2':'The queue for the pop-up stretches around the block.',
+ 'shelf.2':'The queue wraps around the block.',
  'shelf.3':'The store pays you and hangs the shirts between two mall brands in casualwear.',
  'copy.3':'The new shirts sell out by Sunday. An old customer writes, “Glad you’re still doing your thing.”',
  'tour-merch.1':'Rafi hands you the mic. “Meet my partner. We’re making the next collection together.”',
@@ -81,7 +75,24 @@ export function feedback(s,text){
  'post.3':'Orders keep coming in. The press samples are on their way.',
  'bomber.2':'The jackets sell out. Some regulars can’t afford the resale prices.',
  'stake.1':'The sale closes. The buyer takes a 51% stake.',
- 'stake.2':'A new investor buys a minority share in the label.',
+ 'stake.2':'The luxury group buys a minority share. Its buyer sends over a list of changes for the stores.',
+ 'stake.3':'The music and tech investors take a share. “Show us the piece no store would have ordered.”',
+ 'partner-terms.2':'Your lawyer draws a line through the shared pieces on the inventory. Your partners keep their rights.',
+ 'partner-counter.1':'You hand back a shorter list. Only your own designs are on it.',
+ 'forward.1':'Two new sketchbooks land on your desk. You set aside Friday mornings to go through them together.',
+ 'forward.2':'You take the commission. The client needs the first sketches by Friday.',
+ 'showroom-selection.3':'The last name comes out of the hat. One of last year’s biggest sellers has to give up a rack.',
+ 'public-echo.3':'The magazine posts the file. By Sunday, strangers are sending Maya pictures of shirts they printed at home.',
+ 'bomber.3':'A regular brings in the receipt from the first run. The price still matches.',
+ 'name.3':'The editor gives the crew a full credit inside the magazine. The cover still has room for one face.',
+ 'h-outlets.3':'You leave the outlet leases in place. A client brings a discount bag to her fitting and asks for a price match.',
+ 'h-outlets.1':'Twenty new outlets open. The boutique gets its first call asking when the new bags will be marked down.',
+ 'h-outlet-pressure.1':'Colette signs off on the new outlet name. For the first time, her cutters have a vote on the main collection.',
+ 'h-generation-gap.1':'Private clients ask to see the workshop in the film. One younger viewer tags a friend. “Your grandmother would love this.”',
+ 'h-hire.1':'The new director’s phone rings through the first fitting. Every editor in Paris wants the first interview.',
+ 'h-codes.1':'Colette puts the old pattern back on the cutting table. She secures a say in any future changes to the cut.',
+ 'h-workshop.1':'Training starts on Monday. The order form now has two signature lines, one for Colette and one for the director.',
+ 'h-workshop.2':'Colette sends the first sample back. The director can propose another cut, but the workshop has the last word.',
  'stake.4':'You turn down the offer to open three stores.',
  'crew-credit.1':'Maya pulls her chair back to the table. “Then let’s pick the next print together.”',
  'crew-credit.2':'Maya takes the payment and packs her things. “You can keep the designs.”',
@@ -100,6 +111,7 @@ export function feedback(s,text){
   const veteran=s.history.some(x=>x.choice==='h-hire.2');
   if(h.choice==='h-drops.1')happened=veteran?'The smaller items sell between shows. The apprentices still train on Fridays.':'Shops sell the smaller items early. The director saves the coats for Paris.';
   if(h.choice==='h-drops.2')happened=veteran?'The apprentices finish their first coats. Shops wait until next season for new pieces.':'The couture director unveils the full collection in Paris. Shops waited all season for it.';
+  if(h.scene==='h-workshop'&&s.flags.board_veto)impact=(impact?impact+' ':'')+'This replaces the board’s 2017 veto over designs.';
   if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
   if(h.scene==='h-hire'&&!s.flags.hired)impact=s.flags.board_veto?'Under your 2017 rule, the board must approve the new director’s designs.':'You left final design approval with the new director.';
   if(h.carry && ['h-story','h-drops'].includes(h.scene)){
@@ -136,7 +148,7 @@ export function feedback(s,text){
  // Explain a condition when earlier choices changed the result. Keep other background in details.
  const explain=h.carry||['paris.1','collab.2','heritage.2'].includes(h.choice)||
   (h.choice==='partner-terms.1'&&s.flags.partner_refused)||(h.choice==='post.1'&&h.effects.cr===3);
- const subject=s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
+ const subject=s.flags.cd&&['offer','heritage','story','reverse-rope'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';

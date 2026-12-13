@@ -1,5 +1,5 @@
 export const meetingOptions={
- 'h-coalition.1':{l:'Try one season and ask Nora to study demand',o:'You chose a one-season trial without a vote. The founder still has to agree. Nora will study demand before the hiring decision.'},
+ 'h-coalition.1':{l:'Negotiate one season and ask Nora to study demand',o:'You can offer one season without a vote. The founder still has to agree. Nora will study demand before the hiring decision.'},
  'h-coalition.2':{l:'Call a vote to share creative control',o:'The board approved shared control. You can offer a permanent partnership and interview the streetwear designer for menswear without another vote.'},
  'h-coalition.3':{l:'Keep final approval with Vauclair’s board',o:'You chose to give the board final approval over designs. You can offer one season only. No vote was needed.'},
  'h-board-review.1':{l:'Call a vote to interview the streetwear designer'},
@@ -11,7 +11,7 @@ export function hireOutcome(s){
  return picked(s,'h-board-review.2')?'The couture star makes the fashion pages. Young buyers ask why you ruled out the streetwear designer before interviews.':'The couture star makes the fashion pages. Young buyers wanted the streetwear designer, but the board blocked his interview.';
 }
 export function lockReason(s,id){
- if(id==='h-collab.2')return s.flags.review_commissioned?'You chose to test one season first.':s.flags.board_veto?'You kept final approval at Vauclair. The label wants equal say.':'The board rejected shared control. You can still offer one season.';
+ if(id==='h-collab.2')return s.flags.review_commissioned?'You authorized talks for one season only.':s.flags.board_veto?'You kept final approval at Vauclair. The label wants equal say.':'The board rejected shared control. You can still offer one season.';
  if(id==='h-hire.1')return picked(s,'h-board-review.2')?'You limited the shortlist to established designers.':'The board rejected your request to interview him.';
 }
 export function rivalWeek(s){
@@ -26,6 +26,7 @@ export function terms(s,id){
  return rivalWeek(s)?investment[id]:meetingOptions[id];
 }
 export function houseLines(s,lines){
+ if(s.current==='h-workshop'&&s.flags.board_veto)return lines.map(([who,say])=>[who,who==='YOU'?'The board can give up its veto. If we pay for training, could you sign together? Or should one of you decide?':say]);
  const veteran=picked(s,'h-hire.2');
  if(s.current==='h-drops')return [
   lines[0],

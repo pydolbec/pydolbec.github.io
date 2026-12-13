@@ -61,7 +61,7 @@ function locked(s,c){
  if(cost)reasons.push(money(cost)+(c.reactions?' needed to make the offer':' required'));
  if(shortage>0)reasons.push('Short by '+money(shortage)+(required>cost?' for the '+money(required)+' minimum':''));
  if(c.id==='forward.3'){
-   if(!shortage&&cost)reasons.length=0;
+   reasons[0]='Team costs '+money(cost);
    if(s.flags.paused_label||s.flags.sold)reasons.push('You need control of an active label.');
    if(s.resources.cr<6||s.resources.cm<6)reasons.push(s.resources.cr<6&&s.resources.cm<6?'You need more street and fashion recognition.':s.resources.cr<6?'You need more street recognition.':'You need more fashion recognition.');
  }else if(c.requires&&!OTS.matches(s,c.requires)&&!(shortage>0&&c.id==='collab.4'))reasons.push(c.reason);
