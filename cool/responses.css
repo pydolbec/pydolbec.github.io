@@ -97,3 +97,51 @@ body #main .paper.chair-effect.paired{
  #main .chair-effect.mini .effect-controls{margin-top:4px}
  #main .chair-effect.mini .echo-line{margin-block:3px}
 }
+
+/* The final review uses the same turn and archive controls as the two earlier reports. */
+#main .close-review.period-page.with-art{grid-template-columns:1fr 1.15fr}
+#main .close-review .closing-art p,.archived.close-review .closing-art p{
+ color:#314e43;margin:14px 0 0;font:italic 1.18rem/1.3 Georgia,serif
+}
+.close-review .judgement{display:flex;align-items:center;gap:18px;padding:15px 0}
+.close-review .judgement+.judgement{border-top:1px solid #b69569}
+.close-review .judgement b{color:#174438;font:700 1.03rem/1.2 system-ui}
+#main .close-review .judgement p,.archived.close-review .judgement p{margin:4px 0 0;font:1.19rem/1.24 Georgia,serif}
+.close-review .judgement .portrait{width:61px}
+#main .close-review button{margin-top:10px}
+#main .close-review:not(.with-art) .closing-art p,.archived.close-review .closing-art p{margin:0 0 12px}
+#main .close-review:not(.with-art){display:flex;flex-direction:column}
+#main .close-review:not(.with-art) .report-copy{display:contents}
+#main .close-review:not(.with-art) .closing-art{order:1}
+#main .close-review:not(.with-art) :is(.judgement,button){order:2}
+#main .close-review:not(.with-art) button{align-self:flex-start}
+@media(max-height:700px),(max-width:1050px){
+ .close-review .judgement{padding:10px 0;gap:12px}
+ .close-review .judgement .portrait{width:46px}
+ #main .close-review .judgement p,#main .close-review .closing-art p{font-size:1.08rem}
+}
+@media(orientation:portrait) and (max-width:850px){
+ body #main .paper.period-page.close-review.with-art{display:flex;flex-direction:column;gap:6px}
+ #main .close-review .report-copy{display:contents}
+ #main .close-review .closing-art{order:1}
+ #main .close-review .judgement,#main .close-review button{order:2}
+ #main .close-review .closing-art .plate{width:min(100%,25dvh)}
+ #main .close-review .closing-art p{margin-top:9px}
+ #main .close-review .judgement p,#main .close-review .closing-art p{font-size:1.04rem}
+ #main .close-review .judgement{padding:7px 0}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body #main .paper.period-page.close-review.with-art{grid-template-columns:.89fr 1.5fr;gap:18px}
+ #main .close-review .judgement{padding:5px 0;gap:10px}
+ #main .close-review .judgement .portrait{width:38px}
+ #main .close-review .closing-art .plate{width:min(100%,75dvh);margin:auto}
+ #main .close-review .judgement p,#main .close-review .closing-art p{font-size:1rem;line-height:1.13;margin:2px 0 0}
+ #main .close-review .closing-art p{margin-top:9px}
+ #main .close-review .judgement b{font-size:.94rem}
+ #main .close-review button{margin-top:4px}
+ #main .close-review.trim .judgement{padding:3px 0}
+ #main .close-review.mini .judgement b{display:inline;font-size:.9rem;margin-right:5px}
+ #main .close-review.mini .judgement p{display:inline}
+ #main .close-review.mini .judgement{display:flex}
+ #main .close-review.mini .closing-art .plate{width:min(100%,62dvh)}
+}

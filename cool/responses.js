@@ -8,221 +8,221 @@ const against=line=>['Opposed',line];
 const neutral=line=>['Neutral',line];
 const responses={
  'h-outlets.1':[
-  supports('I want to know how many outlet buyers visit a boutique next.'),
-  against('Our retailers will ask us to cut their prices next.'),
-  wary('Who will finish the coats if the outlets need my cutters?')],
+  supports('Will outlet shoppers visit our boutiques next?'),
+  against('Retailers will demand the same discounts.'),
+  wary('Who’ll finish the coats?')],
  'h-outlets.2':[
-  wary('What can a young shopper buy here with a first paycheque?'),
-  supports('I can invite clients back without explaining the discount down the street.'),
-  supports('My best cutters can spend the week on fittings again.')],
+  wary('What can a first paycheque buy here now?'),
+  supports('I can defend our prices again.'),
+  supports('My best cutters are back on fittings.')],
  'h-outlets.3':[
-  supports('We still have a way in for shoppers on a smaller budget.'),
-  wary('Our boutique staff keep getting asked to match outlet prices.'),
-  neutral('I’ll plan for the same two production runs as last year.')],
+  supports('First-time buyers still have a way in.'),
+  wary('Boutique shoppers keep asking for outlet prices.'),
+  neutral('I’ll keep both production runs on the calendar.')],
  'h-outlet-pressure.1':[
-  wary('Will shoppers find the outlet once our name comes off the door?'),
-  supports('Now clients can tell which bags we make for the boutiques.'),
-  supports('I get a say in the schedule before we accept more orders.')],
+  wary('Will shoppers find the renamed outlets?'),
+  supports('Clients can tell the bags apart.'),
+  supports('I can finally protect our fitting dates.')],
  'h-outlet-pressure.2':[
-  supports('People spot those initials from the other end of the mall.'),
-  against('A retailer can hold up a discount bag at every price negotiation.'),
-  wary('The same mark promises the same finish. Do we have time for that?')],
+  supports('You can spot those initials across the mall.'),
+  against('Every retailer now has grounds for a discount.'),
+  wary('Same initials, same finish. Can we deliver?')],
  'h-street-look.1':[
-  wary('We wanted skaters to talk about the collection. Now they’re calling us copycats.'),
-  against('If clients find the original for less, what are we selling them?'),
-  wary('We copied the sleeve. I wish we’d asked why they cut it that way.')],
+  wary('Skaters are calling us copycats.'),
+  against('Why pay us more for someone else’s design?'),
+  wary('Did anyone ask why they cut that sleeve?')],
  'h-street-look.2':[
-  supports('He’s introducing us to artists who never took our calls.'),
-  wary('When the press interviews him, will anyone remember who made the clothes?'),
-  supports('He showed us where the jacket pulls when he skates. We’re recutting the sleeve.')],
+  supports('Artists who ignored my calls are calling back.'),
+  wary('Whose name will make the headlines?'),
+  supports('He showed us where the sleeve catches when he skates.')],
  'h-street-look.3':[
-  against('I know everyone in the front row. So do their grandparents.'),
-  supports('A client can recognize our coat before she sees the label.'),
-  wary('My apprentices know that cut by heart. When can they try their own?')],
+  against('I know everyone here. So do their grandparents.'),
+  supports('You’d know that coat anywhere.'),
+  wary('When can my apprentices try their own cut?')],
  'h-monogram.1':[
-  against('Our letter is the funniest thing on the skate forums today.'),
-  supports('Other labels now know they need permission to use our initials.'),
-  neutral('I’ll keep a photograph of the pattern with our original drawings.')],
+  against('Our letter’s a joke on the skate forums.'),
+  supports('Other labels know to ask permission now.'),
+  neutral('I’ll file the photo with our drawings.')],
  'h-monogram.2':[
-  supports('A skate shop just asked if we’d like to host an event.'),
-  against('How do I sell a client an exclusive pattern she saw on a skateboard?'),
-  neutral('I’m curious how they got that print to follow the curve of the board.')],
+  supports('A skate shop wants to host an event.'),
+  against('An exclusive pattern on a skateboard?'),
+  neutral('How did they print around that curve?')],
  'h-monogram.3':[
-  wary('Will the people who ride these boards ever get to see our archive?'),
-  supports('Now we have a record of who used our pattern and when.'),
-  supports('I’d like the makers to show my apprentices how they layered the ink.')],
+  wary('Will skaters ever see the archive?'),
+  supports('We can document who used our pattern.'),
+  supports('I’d love to learn how they layered that ink.')],
  'h-generation-gap.1':[
-  wary('Our regulars sent the film to each other. How do we reach their children?'),
-  supports('Now clients can see what a hand-finished seam costs.'),
-  supports('For once the camera stayed on the cutter long enough to see her work.')],
+  wary('Our regulars loved it. What about their children?'),
+  supports('Clients can see why hand finishing costs more.'),
+  supports('You gave the cutter time to show her work.')],
  'h-generation-gap.2':[
-  supports('I want to invite his fans to try on the jacket before his next show.'),
-  wary('Will they still want the jacket when somebody else wears it?'),
-  neutral('Send me a photo of him moving in that jacket. I want to see how it hangs.')],
+  supports('Let’s invite his fans in before the concert.'),
+  wary('Will they want the jacket without him?'),
+  neutral('I’d like to see how it moves onstage.')],
  'h-generation-gap.3':[
-  supports('We can invite those shoppers back and see who actually returns.'),
-  wary('If every launch feels like a pop-up, why book a private fitting?'),
-  neutral('Send me the sizes people tried on. We can adjust the next samples.')],
+  supports('Now I can track who comes back.'),
+  wary('Will pop-up shoppers book private fittings?'),
+  neutral('Which sizes did people try?')],
  'h-archive.1':[
-  supports('The makers brought friends who’d never set foot in Vauclair.'),
-  wary('Will visitors understand which designs we actually commissioned?'),
-  supports('One maker showed us how she layers colours. We’ll try it on silk.')],
+  supports('The makers brought a whole new crowd.'),
+  wary('Can visitors tell which designs we commissioned?'),
+  supports('One maker taught us to layer colours.')],
  'h-archive.2':[
-  wary('The people most interested in these boards can’t get through the door.'),
-  supports('We can study the boards without suggesting we endorsed them.'),
-  wary('I can see the paint. I can’t ask a board how the colours stay separate.')],
+  wary('The skaters can’t get in.'),
+  supports('We can study the boards privately.'),
+  wary('A photograph can’t teach me that printing technique.')],
  'h-paris.1':[
-  against('Buyers are leaving our appointments early to catch the independent shows.'),
-  supports('An invitation to the Paris schedule still means something.'),
-  neutral('Our deadline stays where it was. I’ll keep the fitting dates.')],
+  against('Buyers leave our fittings early for independent shows.'),
+  supports('A Paris invitation still means something.'),
+  neutral('I’ll keep our fitting dates.')],
  'h-paris.2':[
-  supports('The new labels are bringing a younger crowd into our shows.'),
-  wary('Now we have to compete for the same hour in a buyer’s day.'),
-  supports('I’d like our apprentices to see how those designers build a jacket.')],
+  supports('Younger buyers are coming to both shows.'),
+  wary('We’re competing for the same buyers’ time.'),
+  supports('I’m taking my apprentices to see those jackets.')],
  'h-paris.3':[
-  wary('Buyers have already made up their minds. We’re still commissioning reports.'),
-  supports('I want to know what a Paris spot is worth before we change the rules.'),
-  neutral('I’ll send the reviewer our sample deadlines and staffing needs.')],
+  wary('Buyers are moving faster than our committee.'),
+  supports('I want evidence before we change the rules.'),
+  neutral('I’ll send the reviewer our deadlines.')],
  'h-sweatshirt.1':[
-  supports('She came in for the hoodie. It’s her first time in this shop.'),
-  against('Our best client asked if she’ll see our logo on every street corner.'),
-  wary('If the hoodies take off, which machines are left for the coats?')],
+  supports('That hoodie brought her in for the first time.'),
+  against('Our best client dreads seeing that logo everywhere.'),
+  wary('Which machines are left for coats?')],
  'h-sweatshirt.2':[
-  supports('That reserve buys me time to build an audience for a partnership.'),
-  supports('We can try a new label without putting our main collection on sale.'),
-  wary('Money in reserve won’t train a cutter in time for next season.')],
+  supports('That money buys time to find an audience.'),
+  supports('We can finance a trial without discounting clothes.'),
+  wary('Who’s going to train the extra cutters?')],
  'h-sweatshirt.3':[
-  wary('Better equipment won’t bring new customers through the door on its own.'),
-  supports('Clients will pay for a finish they can’t get elsewhere.'),
-  supports('When a partner brings us a sample, I’ll have hands free to make it.')],
+  wary('Who’ll bring the new shoppers in?'),
+  supports('Clients pay for a finish like ours.'),
+  supports('Now I can train a second team.')],
  'h-committee.1':[
-  supports('These designers know people our recruiters have never met.'),
-  wary('We’ll have to explain every rejection against the rules we publish.'),
-  supports('Someone who makes streetwear can finally judge how well it’s made.')],
+  supports('These designers know people our recruiters miss.'),
+  wary('Can we justify every rejection in public?'),
+  supports('A skate designer can judge a skate collection.')],
  'h-committee.2':[
-  wary('Will the buyers who count stay in Paris for a separate show?'),
-  supports('New labels meet buyers and we keep our place on the main calendar.'),
-  supports('Different show dates give me time to plan for both collections.')],
+  wary('Will buyers stay for a separate show?'),
+  supports('We keep our place on the calendar.'),
+  supports('Separate dates give us breathing room.')],
  'h-committee.3':[
-  against('Buyers keep asking us about designers we left off the schedule.'),
-  supports('The houses that built the calendar still set its standards.'),
-  wary('Who on this committee knows how to judge a skate collection?')],
+  against('Buyers keep asking about designers we excluded.'),
+  supports('The established houses still set the standards.'),
+  wary('Who here understands skatewear?')],
  'h-official.1':[
-  against('Young shoppers want the jacket they saw today. We’re asking them to wait months.'),
-  supports('Our clients can plan their fittings around the Paris shows.'),
-  supports('I can give each coat the full set of fittings.')],
+  against('Younger buyers won’t wait six months.'),
+  supports('Clients can plan around the Paris shows.'),
+  supports('Every coat gets a full fitting.')],
  'h-official.2':[
-  supports('Now I can show retailers how many customers came back.'),
-  supports('We sold more at full price. That matters more to me than a queue.'),
-  wary('I need the next batch size before I promise anyone a delivery date.')],
+  supports('I can show retailers who came back.'),
+  supports('More full-price sales. That’s what matters.'),
+  wary('What size is the next batch?')],
  'h-official.3':[
-  wary('Other houses get another season to learn what brings shoppers back.'),
-  neutral('We haven’t promised retailers a new schedule. Our options stay open.'),
-  supports('We can finish the winter samples without changing the rota.')],
+  wary('Our competitors get another season to experiment.'),
+  neutral('We’ve made no promises to retailers.'),
+  supports('My team can finish the winter samples.')],
  'h-coalition.1':[
-  supports('I’ll ask stores which buyers would come back for a second collection.'),
-  supports('One season gives us a chance to see whose name sells the clothes.'),
-  wary('Even a trial needs fitting dates. When will I see the samples?')],
+  supports('I’ll ask stores who’d buy a second collection.'),
+  supports('One season should tell us whose name sells.'),
+  wary('Even a trial needs fitting dates.')],
  'h-coalition.3':[
-  wary('The founder may walk away if we can overrule every design.'),
-  supports('I’ll expect us to keep that authority when we choose a director.'),
-  wary('I need decisions at the cutting table. How often will the board meet?')],
+  wary('Will the founder accept our veto?'),
+  supports('Let’s keep that authority when we hire.'),
+  wary('Can the board decide quickly enough for fittings?')],
  'h-collab.1':[
-  supports('Now we can invite the label’s customers back for our own collection.'),
-  supports('We can see what both names are worth before committing to another season.'),
-  wary('Two teams have to approve samples on a very short schedule.')],
+  supports('Let’s invite their customers back for our collection.'),
+  supports('We can test both names together.'),
+  wary('Two approvals for every sample?')],
  'h-collab.2':[
-  supports('I finally have an answer when shoppers ask when the label comes back.'),
-  wary('A client asked where she could still find a jacket signed by Vauclair alone.'),
-  wary('Two collections every season. I need a second cutting schedule.')],
+  supports('Now I can tell shoppers when they’ll be back.'),
+  wary('Where can clients find a jacket signed only by us?'),
+  wary('I need a second cutting schedule.')],
  'h-collab.3':[
-  against('Our rival gets the launch and the customers who come with it.'),
-  supports('The name on the main line stays ours alone.'),
-  neutral('I’ll put the sample makers back on our own winter collection.')],
+  against('Our rival gets to meet those young buyers first.'),
+  supports('The main line stays ours.'),
+  neutral('I’ll put the sample makers back on coats.')],
  'h-bomber.1':[
-  wary('A photograph may be all most of our new customers ever see.'),
-  supports('A private appointment gives our best clients a reason to come in.'),
-  supports('With so few orders, we can fit each jacket to its owner.')],
+  wary('Most young buyers will only see photographs.'),
+  supports('Now I can offer clients a private fitting.'),
+  supports('We can fit each jacket individually.')],
  'h-bomber.2':[
-  supports('People who used to try the jacket on can finally take it home.'),
-  against('How do I promise a private client she’ll be the only one wearing it?'),
-  wary('How many extra jackets can we finish before the next fitting?')],
+  supports('Those kids can finally afford the jacket.'),
+  against('Three identical jackets on the same street?'),
+  wary('How many can we finish before fittings?')],
  'h-board-review.2':[
-  against('We wanted to know why young buyers follow him. We didn’t even ask.'),
-  supports('Both candidates know what our private clients expect.'),
-  neutral('I’ll bring the two candidates in to meet my cutters.')],
+  against('We never even asked why young buyers follow him.'),
+  supports('Both candidates know our clients.'),
+  neutral('I’ll introduce both to my cutters.')],
  'h-hire.1':[
-  supports('Reporters who never covered menswear are calling for an interview.'),
-  wary('His followers know his label. What will they recognize as ours?'),
-  wary('Before he changes the shoulder, I want him at a fitting.')],
+  supports('Even the music press wants interviews.'),
+  wary('Will his fans recognize anything of ours?'),
+  wary('I want him at a fitting first.')],
  'h-hire.2':[
-  wary('The cutters know his work. How will a first-time buyer discover it?'),
-  supports('I can tell our regular clients their favourite cuts are in good hands.'),
-  supports('He knows which cutters to call over when a sleeve won’t sit right.')],
+  wary('How will young shoppers discover him?'),
+  supports('Our regulars are in good hands.'),
+  supports('He knows exactly who can fix that sleeve.')],
  'h-hire.3':[
-  wary('We’ve got the fashion pages. Who will come into the shop on Saturday?'),
-  supports('His name can bring clients from other couture houses to our fittings.'),
-  wary('I’d like to know how much of our pattern book he plans to keep.')],
+  wary('Will fashion coverage bring anyone into the shop?'),
+  supports('His clients may follow him here.'),
+  wary('How much of our pattern book will survive?')],
  'h-codes.1':[
-  wary('We hired him for a new look. What can he actually change?'),
-  supports('Clients will recognize the shoulder even with a new name on the invitation.'),
-  supports('We can teach him the cut that makes a Vauclair jacket hang properly.')],
+  wary('What can he actually change?'),
+  supports('Clients will recognize that shoulder.'),
+  supports('Let’s teach him how our jackets hang.')],
  'h-codes.2':[
-  supports('That new silhouette gives people a reason to try us again.'),
-  wary('A regular client asked if she’d walked into the wrong showroom.'),
-  supports('My youngest cutter just taught the whole team a new way to shape a sleeve.')],
+  supports('A reason to try us again.'),
+  wary('One client thought she’d entered the wrong showroom.'),
+  supports('Our youngest cutter taught us a new technique.')],
  'h-workshop.1':[
-  wary('Whose approval do I wait for before I send the photographs?'),
-  supports('Neither side can put our name on a design alone.'),
-  supports('We can stop a poor cut and he can challenge an old habit.')],
+  wary('Who approves the campaign photographs?'),
+  supports('Neither side can sign off alone.'),
+  supports('We can challenge each other at fittings.')],
  'h-workshop.2':[
-  against('What do I tell his fans if we turn down his boldest work?'),
-  supports('The people who know our signature cuts can protect them.'),
-  supports('I can send a jacket back if it won’t survive a second fitting.')],
+  against('What if we reject his boldest work?'),
+  supports('Our signature cuts are safe.'),
+  supports('I can send a badly cut jacket back.')],
  'h-workshop.3':[
-  supports('Now I can promise his followers they’ll see his ideas in the shop.'),
-  wary('Who can stop him if our most recognizable details disappear?'),
-  wary('I welcome the training. I still want the right to reject a bad cut.')],
+  supports('His fans will see his ideas in stores.'),
+  wary('Who can protect our signature details?'),
+  wary('Training helps. I still want a say on the final cut.')],
  'h-story.1':[
-  supports('I’d put his first sketch next to the jacket in our shop window.'),
-  wary('Our reputation is starting to depend on one person.'),
-  against('My best applicant can’t afford to work an unpaid trial.')],
+  supports('I’d put his first sketch in the window.'),
+  wary('Our reputation rests on one person.'),
+  against('My best applicant can’t afford an unpaid trial.')],
  'h-story.2':[
-  supports('We’ll meet designers who never thought we’d look at their portfolios.'),
-  neutral('I’ll judge the programme by the work we see at the interviews.'),
-  supports('I can invite a talented cutter who couldn’t afford to work for free.')],
+  supports('We’ll see portfolios we’d have missed.'),
+  neutral('I’ll judge the work at interviews.'),
+  supports('I know a cutter who needs that funding.')],
  'h-stake.1':[
-  supports('We can introduce the label to every buyer on our list.'),
-  supports('We have a say in how the founders spend our investment.'),
-  wary('Will their orders take time away from our own fittings?')],
+  supports('I’ll introduce them to our buyers.'),
+  supports('We can oversee the spending.'),
+  wary('Will their orders disrupt our fittings?')],
  'h-stake.2':[
-  supports('Their customers still know who designed the clothes.'),
-  wary('We’re putting up money without a deciding vote on the next collection.'),
-  neutral('The founders can still choose who makes their samples.')],
+  supports('Their customers still recognize the founders’ work.'),
+  wary('Our money, their decision. What protects us?'),
+  neutral('They can still choose their own cutters.')],
  'h-stake.3':[
-  wary('Another investor could introduce those customers to a rival.'),
-  supports('We keep the money available for our own collection.'),
-  neutral('I’ll leave our production schedule as it stands.')],
+  wary('What if a rival invests instead?'),
+  supports('We can invest in our own line.'),
+  neutral('Our production schedule stands.')],
  'h-drops.1':[
-  supports('Shoppers have a reason to check the store between shows.'),
-  wary('How long before a surprise release starts to feel routine?'),
-  supports('The time we set aside for coats makes the small batches possible.')],
+  supports('Shoppers will check back between shows.'),
+  wary('When does a surprise become routine?'),
+  supports('We’ve kept the fitting dates for coats.')],
  'h-drops.2':[
-  wary('Where will impatient buyers shop between collections?'),
-  supports('We can give the next launch the attention of a Paris show.'),
-  supports('Every coat gets the time it needs for hand finishing.')],
+  wary('Where will impatient buyers go?'),
+  supports('Paris still gets the big launch.'),
+  supports('Every coat gets hand-finished.')],
  'h-final-rope.1':[
-  supports('The artist is sharing the new poster with people we couldn’t reach.'),
-  wary('We lost launch weekend. I hope the retailers will give us another date.'),
-  supports('That credit tells everyone who works here that a signature matters.')],
+  supports('The illustrator is sharing the new poster.'),
+  wary('Can retailers give us another launch date?'),
+  supports('That signature matters to everyone in my workshop.')],
  'h-final-rope.2':[
-  wary('What do we say when customers ask who drew the image?'),
-  supports('We settled the claim and kept the campaign on schedule.'),
-  against('If my team drew that image, I’d want their names on it too.')],
+  wary('Who do we say drew it?'),
+  supports('We settled in time for launch.'),
+  against('My team would want credit too.')],
  'h-final-rope.3':[
-  against('People keep asking us to take the poster down. What do I tell them?'),
-  wary('Our lawyers cleared it. Our clients are asking who drew it.'),
-  against('How can I ask an artist to trust us with a sketch now?')]
+  against('Customers want the poster taken down.'),
+  wary('Our lawyers approved it. Our clients have questions.'),
+  against('Who’ll trust us with a sketch now?')]
 };
 
 // A previous decision may change what a particular director notices.
@@ -231,47 +231,150 @@ export function reactions(s){
  if(!lines)throw Error('Missing board responses for '+h.choice);
  const has=id=>s.history.some(step=>step.choice===id);
  switch(h.choice){
+  case 'h-street-look.2':
+   if(has('h-outlets.2'))lines[0]=supports('After closing the outlets, we needed another way to meet young buyers.');
+   break;
   case 'h-monogram.1':
-   if(has('h-street-look.1'))lines[0]=against('We borrowed a skate label’s look last year. Now we’re sending legal letters to skaters.');
+   if(has('h-street-look.1')){
+    lines[0]=against('We copied a hoodie. Now we’re threatening skaters for copying us.');
+    lines[2]=wary('I remember the sleeve we borrowed.');
+   }
    break;
   case 'h-monogram.2':
-   if(has('h-street-look.2'))lines[1]=wary('We paid a skate designer last year. Will buyers think we approved these boards too?');
+   if(has('h-street-look.2'))lines[1]=wary('We paid a skater last year. Will buyers think we commissioned these?');
+   break;
+  case 'h-monogram.3':
+   if(has('h-street-look.2'))lines[2]=supports('Let’s ask our skate designer to introduce the makers.');
+   break;
+  case 'h-generation-gap.1':
+   if(has('h-street-look.3'))lines[2]=supports('Now everyone can see how we cut that runway coat.');
+   break;
+  case 'h-generation-gap.3':
+   if(has('h-outlets.2'))lines[0]=supports('The outlets are gone. These pop-ups give us another way in.');
    break;
   case 'h-archive.1':
-   if(has('h-street-look.1'))lines[0]=supports('After that hoodie dispute, I’m glad the makers get to tell their own story.');
+   if(has('h-street-look.1'))lines[0]=supports('After the hoodie dispute, I’m glad the makers speak for themselves.');
+   if(has('h-street-look.2'))lines[1]=supports('First the skate designer, now the makers. Clear credit builds trust.');
+   break;
+  case 'h-archive.2':
+   if(has('h-street-look.2'))lines[2]=wary('Our skate designer taught us more than these boards ever could.');
+   break;
+  case 'h-paris.2':
+   if(has('h-street-look.2'))lines[0]=supports('We invited one skate designer in. Now a whole generation can show.');
+   break;
+  case 'h-sweatshirt.1':
+   if(s.flags.archive_dialogue)lines[0]=supports('The skateboard makers brought their customers to the launch.');
+   else if(has('h-street-look.2'))lines[0]=supports('Our first skate designer brought shoppers today.');
+   break;
+  case 'h-sweatshirt.3':
+   if(has('h-generation-gap.1'))lines[2]=supports('Now I can teach the techniques we filmed.');
+   break;
+  case 'h-committee.1':
+   if(has('h-paris.2'))lines[1]=supports('We opened the calendar. Publishing the rules protects our credibility.');
+   if(has('h-paris.1'))lines[0]=supports('We fought to keep them out. Today they get a vote.');
    break;
   case 'h-committee.2':
-   if(has('h-sweatshirt.3'))lines[2]=supports('With the shows on separate dates, I can train the apprentices between them.');
+   if(has('h-sweatshirt.3'))lines[2]=supports('I can train our new apprentices between shows.');
+   break;
+  case 'h-committee.3':
+   if(has('h-paris.2'))lines[0]=against('We invited them to show. Why can’t they help choose?');
+   break;
+  case 'h-official.1':
+   if(has('h-generation-gap.3'))lines[0]=against('Our pop-up shoppers gave us their emails. What can I send them now?');
+   break;
+  case 'h-official.2':
+   if(has('h-generation-gap.3'))lines[0]=supports('We can finally check those pop-up names against repeat orders.');
+   if(has('h-sweatshirt.3'))lines[2]=supports('Those new machines can handle small batches.');
+   break;
+  case 'h-coalition.1':
+   if(has('h-official.2'))lines[0]=supports('I’ll compare repeat orders with our small-release trial.');
+   break;
+  case 'h-coalition.3':
+   if(has('h-committee.1'))lines[0]=wary('We gave designers a vote in Paris. Here we can overrule them.');
    break;
   case 'h-collab.1':
-   if(s.flags.review_commissioned)lines[0]=supports('For the study you requested, I’ll track who returns after the pop-ups close.');
-   if(s.flags.board_veto)lines[1]=supports('Both names go on the tag. Our board still has the final say.');
+   if(s.flags.review_commissioned)lines[0]=supports('I’ll track who returns for the study you requested.');
+   if(s.flags.board_veto)lines[1]=supports('Both names are on the tag. We still decide.');
+   if(has('h-sweatshirt.3'))lines[2]=supports('Our new apprentices can help with the samples.');
    break;
   case 'h-collab.2':
-   if(has('h-sweatshirt.1'))lines[2]=wary('The hoodies already tie up our machines. Where will we make the partner’s line?');
-   else if(has('h-sweatshirt.3'))lines[2]=supports('The apprentices we trained can now take on the partner’s samples.');
+   if(has('h-sweatshirt.1'))lines[2]=wary('The hoodies already tie up our machines.');
+   else if(has('h-sweatshirt.3'))lines[2]=supports('Our apprentices can make the partner’s samples.');
+   break;
+  case 'h-collab.3':
+   if(s.flags.joint_mandate)lines[0]=against('We won permission to share control. Why walk away?');
+   else if(has('h-sweatshirt.2'))lines[0]=against('We saved the perfume profits for exactly this chance.');
    break;
   case 'h-bomber.1':
-   if(h.carry?.items.some(item=>item.points<0))lines[2]=wary('At that price I want time to check every seam. We’re already rushing.');
-   if(s.flags.shared_outlet_identity)lines[1]=wary('How do I defend $30,000 when our initials are on discount racks?');
+   if(h.carry?.items.some(item=>item.label==='Workshop capacity'))lines[2]=against('Hoodies and the joint line cost us a finishing step.');
+   if(s.flags.shared_outlet_identity)lines[1]=wary('How do I defend $30,000 with our initials on discount bags?');
+   break;
+  case 'h-bomber.2':
+   if(has('h-sweatshirt.1'))lines[1]=against('First the hoodie, now this. What stays rare?');
+   break;
+  case 'h-board-review.2':
+   if(s.flags.review_commissioned)lines[0]=against('You asked me to study demand. Why rule him out before an interview?');
    break;
   case 'h-hire.1':
-   if(s.flags.renewed_mandate)lines[2]=supports('We got the training and design reviews I asked for. Let’s get him to a fitting.');
+   if(s.flags.renewed_mandate)lines[2]=supports('You secured training and design reviews. Bring him to a fitting.');
+   if(has('h-street-look.2'))lines[0]=supports('First we hired a skate designer. Now streetwear leads menswear.');
+   break;
+  case 'h-hire.2':
+   if(s.flags.renewed_mandate||s.flags.joint_mandate)lines[0]=wary('We opened the search, then hired from inside. How do I explain that?');
+   if(has('h-sweatshirt.3'))lines[2]=supports('Our apprentices already know their new director.');
+   break;
+  case 'h-hire.3':
+   if(has('h-committee.1'))lines[0]=wary('Street designers help pick our shows. When will one lead a collection?');
+   break;
+  case 'h-codes.1':
+   if(has('h-street-look.3'))lines[1]=supports('You kept that classic runway cut alive. So will he.');
    break;
   case 'h-codes.2':
-   if(has('h-sweatshirt.3'))lines[2]=supports('The apprentices we trained are already adapting our old pattern to the new cut.');
+   if(has('h-sweatshirt.3'))lines[2]=supports('Our apprentices kept the shoulder detail clients recognize.');
    break;
-  case 'h-drops.1':
-   if(has('h-official.2'))lines[0]=supports('One customer from the trial brought friends. Can we get them back for the coats?');
+  case 'h-workshop.1':
+   if(has('h-codes.1'))lines[2]=supports('You promised us a say over those cuts. You kept your word.');
+   break;
+  case 'h-workshop.2':
+   if(has('h-codes.1'))lines[2]=supports('You promised us a say over signature cuts. Now we can protect them.');
+   if(has('h-codes.2'))lines[0]=against('We let him reinvent the shoulder. Now we can block his next idea.');
+   break;
+  case 'h-workshop.3':
+   if(s.flags.renewed_mandate)lines[2]=wary('We secured design reviews. Will he listen when we disagree?');
+   break;
+  case 'h-story.1':
+   if(has('h-committee.1'))lines[2]=against('We opened the committee. Unpaid trials still shut young cutters out.');
    break;
   case 'h-story.2':
-   if(h.carry?.items.some(item=>item.label==='Committee seats'))lines[0]=supports('A designer we put on the committee introduced me to a whole class of students.');
+   if(s.flags.open_criteria){
+    lines[0]=supports('Our new committee members shared the scholarship call.');
+    lines[1]=supports('Opening the Paris committee helped us find talent here.');
+   }
+   break;
+  case 'h-stake.1':
+   if(has('h-collab.2'))lines[1]=supports('We share power on the joint line. Here we control the budget.');
+   break;
+  case 'h-stake.2':
+   if(has('h-street-look.2'))lines[0]=supports('Like that first skate designer, these founders keep their own voice.');
+   break;
+  case 'h-drops.1':
+   if(has('h-official.2'))lines[0]=supports('Our trial customers brought friends. Will they come back for coats?');
+   else if(has('h-official.1'))lines[0]=supports('We defended the seasonal calendar. I’m glad we’re experimenting now.');
+   break;
+  case 'h-drops.2':
+   if(has('h-official.2'))lines[0]=wary('Our trial cut markdowns. Why abandon small releases?');
    break;
   case 'h-final-rope.1':
-   if(has('h-story.2'))lines[2]=supports('Our scholarship applicants can see that we credit the artist who made the work.');
+   if(has('h-story.2'))lines[2]=supports('Our scholarship applicants can see that we credit artists.');
+   if(has('h-street-look.1'))lines[1]=supports('After that hoodie dispute, proper credit is worth the delay.');
+   break;
+  case 'h-final-rope.2':
+   if(has('h-archive.1'))lines[2]=against('We named the skateboard makers. Why hide the illustrator?');
    break;
   case 'h-final-rope.3':
-   if(has('h-story.2'))lines[2]=against('What do I tell a scholarship applicant who asks if we’ll put their name on their work?');
+   if(has('h-story.2'))lines[2]=against('What do I tell our scholarship applicants about credit?');
+   if(has('h-street-look.1'))lines[1]=against('Another copying dispute. Did we learn nothing from that hoodie?');
+   else if(has('h-monogram.1'))lines[1]=against('We threatened skaters over our initials. Why ignore this artist’s claim?');
    break;
  }
  return lines;

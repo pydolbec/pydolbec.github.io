@@ -1,7 +1,7 @@
 import {story} from './content.js';
 import {OTS} from './engine.js';
 import {money} from './street-finance.js';
-import {positions} from './directors.js';
+import {positions,team,head} from './directors.js';
 
 const years=['2010–2013','2014–2016','2017–2020'];
 const alt=[
@@ -52,11 +52,7 @@ export function reviewCopy(s){
     take('h-committee','Independent labels now help choose who shows in Paris. They can introduce you to designers your recruiters miss.','The separate showcase brings buyers to new labels while the old committee keeps control of the calendar.','You kept the committee closed. Buyers began finding designers outside the official shows.'),
     'Tomorrow the board meets. '+(n.yes?'Nora sees demand. ':'Nora doubts enough buyers will come. ')+(a.yes?'André trusts the house’s reputation. ':'André fears losing exclusivity. ')+(c.yes?'Colette can take on the work.':'Colette’s workshop is full.')];
   }
-  return ['Who decides what Vauclair makes?',
-   f.joint_mandate?'The 2017 vote gave you authority to interview an outsider. You didn’t need another vote when the menswear job opened.':f.renewed_mandate?'The first meeting left you with a one-season limit. The board later approved an outside interview for menswear.':pick('h-board-review.2')?'You kept the search inside established fashion. The independent designer never reached the interview table.':'The board blocked the open search. The veteran and the couture designer were the only candidates left.',
-   f.hired?take('h-workshop','You hired the independent designer and gave the workshop an equal vote. Both sides have to approve the clothes.','You hired the independent designer. Colette can still reject a pattern before it goes into production.','You hired the independent designer and gave him the last word at fittings. The workshop received training to make his designs.'):
-    (pick('h-hire.2')?'The workshop veteran took over menswear. ':'The couture designer took over menswear. ')+take('h-stake','You also bought control of a younger label. Its founders now answer to you.','You financed another label while its founders kept control of their designs.','You left the independent label to seek another investor.'),
-   take('h-final-rope','You delayed the campaign so the illustrator could approve the credit. Customers can see whose work they’re looking at.','You paid the illustrator privately. The posters name only Vauclair.','You kept the launch date. The illustrator published the original drawing for customers to compare.')];
+  return ['How you led Vauclair',...assessments(s).map(item=>item.line)];
  }
  if(index===0)return ['Who knows your label?',
   take('night','Your club nights put the shirts on a dance floor every week.','Rafi’s fans took the tour shirts home. '+(f.rafi_partner?'You and Rafi now share rights to the next collection.':'The fee left you in control of the designs.'),'Working with Ines brought people from the tattoo studio to the label.')+' '+take('shelf','You sold small runs directly online.','The crowd at your pop-up caught a retailer’s eye.','The store put you in casualwear, one floor away from the buyers you wanted.'),
@@ -73,9 +69,51 @@ export function reviewCopy(s){
   f.commissioning_authority?take('reverse-rope','When the illustrator challenged you, you delayed the launch to pay them and print their name.','You paid for the drawing privately. Only the label’s name went on the shirts.','You launched without a settlement. Your audience saw the drawing beside the finished print.'):take('access-rope','You gave a new designer the introduction you once needed. The buyer still decides whether to place an order.','You split the rent so a new designer could show her first collection.','You finished a paying job. The designer who asked for an introduction went home without one.'),
   'The label closes the decade with '+money(s.resources.$)+' available.'+(s.finance.advanceDue?' Future sales must repay the distributor '+money(s.finance.advanceDue)+'.':'')+(s.finance.supplierDue?' Your suppliers are still owed '+money(s.finance.supplierDue)+'.':'')];
 }
+// Keep the decision behind each judgement with its line so replays can check attribution.
+export function assessments(s){
+ const choices=new Set(s.history.map(h=>h.choice));
+ const young=s.resources.co>=6,rare=s.resources.ex>=6;
+ function recall(options){
+  const [choice,line]=options.find(([key])=>choices.has(key));
+  return {choice,line};
+ }
+ const nora=recall([
+  ['h-collab.2',young?'You made the partnership permanent. The label’s customers came back with friends.':'You kept the partnership going. I wish we’d reached more young buyers beyond that label.'],
+  ['h-story.2',young?'You reached young buyers, then offered them a way into the business through scholarships.':'The scholarships opened our doors to students. I still need a reason for young shoppers to visit.'],
+  ['h-drops.1',young?'Your surprise releases gave young shoppers a reason to visit between shows.':'The surprise releases sold well. We still haven’t won enough young buyers.'],
+  ['h-collab.1',young?'Some pop-up shoppers followed the other label. You still built a young audience of our own.':'You ended the partnership after one season. Some shoppers left with the label.'],
+  ['h-collab.3',young?'You let a rival sign the label. I doubted you, but young buyers found us anyway.':'You passed on the partnership. I watched a rival win the young buyers we wanted.']
+ ]);
+ const andre=recall([
+  ['h-outlet-pressure.2',rare?'I fought you on keeping our initials in outlets. You kept the boutiques desirable anyway.':'You kept our initials on outlet bags. Clients still ask why they should pay full price.'],
+  ['h-bomber.2',rare?'I worried about the cheaper bomber. You proved we could sell more and still feel exclusive.':'You made the bomber affordable. Try promising a client she’ll be the only one wearing it.'],
+  [(!rare||choices.has('h-outlets.3'))&&'h-bomber.1',rare?'You reserved the bomber for private fittings. That’s the attention our best clients remember.':'You reserved the $30,000 bomber for private fittings. One rare piece couldn’t protect the whole house.'],
+  ['h-outlets.2',rare?'Closing the outlets took nerve. It gave me a reason to invite private clients back.':'Closing the outlets brought clients back. We didn’t give them enough reasons to stay.'],
+  ['h-outlet-pressure.1',rare?'Giving the outlets their own name protected what our clients pay for.':'You separated the outlet brand. That alone couldn’t keep Vauclair exclusive.']
+ ]);
+ const colette=recall([
+  ['h-workshop.1',choices.has('h-codes.1')?'You promised us a voice on signature cuts. Giving us an equal vote kept that promise.':'You made the director and the cutters decide together. I’d work for you again.'],
+  ['h-workshop.2','You trusted us to reject a design. That matters most when a deadline is close.'],
+  ['h-workshop.3','You paid for our training. I wish you’d trusted us with a vote on the clothes too.'],
+  ['h-final-rope.3',choices.has('h-street-look.1')?'First the hoodie, then the illustrator’s sketch. I wanted you to stand up for the makers.':'You ran the poster over the artist’s objection. My cutters wonder whose work you’ll defend.'],
+  ['h-final-rope.2','You paid the illustrator privately. I wanted my apprentices to see the artist’s name in print.'],
+  ['h-hire.2','Promoting one of our own showed every apprentice where a lifetime at the cutting table could lead.'],
+  ['h-final-rope.1','You delayed a launch to credit the illustrator. That told my team you value the people behind the work.']
+ ]);
+ return [nora,andre,colette];
+}
+function closingReview(s,copy,text,inJournal){
+ const [title,...lines]=copy;
+ const art=text?'':plate(5);
+ const chair=s.flags.joint_mandate?'You won approval to share control in 2017.':s.flags.renewed_mandate?'You won approval in 2018 to interview the streetwear designer.':s.history.some(h=>h.choice==='h-board-review.2')?'You limited the search to established designers.':'The board refused to interview the streetwear designer.';
+ const hire=s.flags.hired?'You hired the streetwear designer.':s.history.some(h=>h.choice==='h-hire.2')?'You promoted the workshop veteran.':'You recruited the couture designer.';
+ const voices=lines.map((line,i)=>'<div class="judgement">'+(text?'':head(i))+'<div><b>'+team[i][0]+' · '+team[i][1]+'</b><p>“'+line+'”</p></div></div>').join('');
+ return '<section class="'+(inJournal?'archived':'paper')+' period-page close-review'+(art?' with-art':'')+'"><div class="closing-art">'+art+'<p>'+chair+' '+hire+'</p></div><div class="report-copy"><div class="eyebrow">2017–2020 · Board review · 3 of 3</div><h1>'+title+'</h1>'+voices+(inJournal?'':'<button data-continue-review>See your ending →</button>')+'</div></section>';
+}
 export function review(s,text,inJournal=false){
  const i=period(s),[title,a,b,c]=reviewCopy(s);
  const home=s.role==='house',r=s.resources;
+ if(home&&i===2)return closingReview(s,[title,a,b,c],text,inJournal);
  const assessment=home?(r.co>=6?(r.ex>=6?'You’re reaching younger buyers and keeping the house exclusive.':'You’re reaching younger buyers, but the house feels less exclusive.'):(r.ex>=6?'The house remains exclusive. Younger buyers are still looking elsewhere.':'You’re losing the appeal of exclusivity without securing a younger audience.')):'';
  const line=(label,value)=>'<p><strong>'+label+'</strong> '+value+'</p>';
  const body=home?line('Your decisions',a+' '+b)+line('Where you stand',assessment):'<p>'+a+'</p><p>'+b+'</p>';
