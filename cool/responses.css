@@ -299,7 +299,7 @@ body[data-role=street] .mast #house-pulse:not([hidden]){padding:0}
  body[data-role=house] .mast .toolbar #board:not([hidden]){gap:10px;padding-inline:7px}
  body[data-role=house] .mast .toolbar button{padding-inline:5px}
 }
-@media(max-width:1430px){
+@media(max-width:1550px){
  body[data-role=house] .mast header>strong{display:none}
  body[data-role=house] .mast #house-pulse{flex:1;justify-content:space-evenly}
  body[data-role=house] .mast .gauge{flex:1}
@@ -347,7 +347,7 @@ body[data-role=street] .mast #house-pulse:not([hidden]){padding:0}
  .director-track{min-width:48px}
 }
 @media(max-width:760px) and (orientation:portrait), (max-width:540px){
- body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast{display:grid;grid-template-columns:1fr auto auto auto;gap:1px 4px;padding:2px 7px}
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,auto);gap:1px 3px;padding:2px 7px}
  body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast nav.toolbar{display:contents}
  body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast header{grid-row:1;min-width:0}
  body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast #board{grid-column:1/-1;grid-row:2;min-height:37px;justify-content:space-between;padding:2px 6px}
@@ -602,4 +602,33 @@ body[data-role=street] #main .ending-lead:has(.last-words) .ending-art{width:100
  body #main .with-shops.mini .effect-item p{margin:0}
  body #main .with-shops.mini .shop-quote{padding:4px 0}
  body #main .with-shops.mini .effect-impact{padding:6px 8px}
+}
+
+/* Leave room for About beside the story controls. */
+body[data-role=street] .mast nav.toolbar{gap:3px}
+body[data-role=street] .mast .toolbar button{padding-inline:5px}
+@media(max-width:1100px){
+ body[data-role=street] .mast .toolbar button{padding-inline:3px}
+ body[data-role=house] .mast nav.toolbar{gap:1px}
+}
+@media(max-width:690px) and (orientation:landscape){
+ body[data-role=street] .mast nav.toolbar{gap:1px}
+ body[data-role=street] .mast .toolbar button{font-size:13px;padding-inline:2px}
+ body[data-role=house] .mast{gap:2px}
+}
+@media(max-width:560px) and (orientation:landscape){
+ body[data-role=street] .mast .fan-gauge{width:84px}
+ body[data-role=street] .mast .budget-head strong{font-size:1rem}
+ body[data-role=house] .mast .gauge{width:66px}
+}
+
+@media(min-width:951px) and (max-width:1030px){
+ body[data-role=street] .mast .fan-gauge{width:166px}
+}
+@media(max-width:660px) and (orientation:landscape){
+ body[data-role=house] .mast .toolbar button{padding-inline:1px}
+}
+@media(max-width:350px){
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast{padding-inline:2px;column-gap:1px}
+ body[data-role=house] .mast #house-pulse{padding-inline:0;gap:3px}
 }

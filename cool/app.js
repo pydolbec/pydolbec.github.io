@@ -1,3 +1,4 @@
+import {aboutGame} from './about.js';
 import {boardCard} from './presence.js';
 import {boardBook,boardHeader} from './board.js';
 import {feedback,receiptDetail} from './aftermath.js';
@@ -89,7 +90,21 @@ function intro(){
  const street=saved('street'),house=saved('house');
  const issues=['street','house'].map(role=>inspectSave(storage,role).issue).filter(Boolean);
  const resume=(s,role)=>s?`<button class="secondary" data-resume="${role}">Continue ${role==='street'?esc(s.state.name):'Maison Vauclair'}<small>${s.state.finished?'2020 · Your ending':s.state.year+' · '+s.state.history.length+' scene'+(s.state.history.length===1?'':'s')+' completed'}</small></button>`:'';
- main.innerHTML=`<section class="paper"><div class="intro-layout"><div class="intro-copy"><div class="eyebrow">Who Owns Cool? · 2010–2020</div><h1>Whose story will you play?</h1><p>A print from a basement studio turns up on a Paris runway. Play the next decade from either side.</p><p class="note">20–30 minutes per story · Each saves separately.</p></div><img class="intro-art" src="${OPENING_ART[0]}" ${imageSize(OPENING_ART[0])} alt="Two designers printing shirts in their basement studio"></div>${issues.map(message=>`<p class="save-warning" role="status">${esc(message)}</p>`).join('')}<aside class="phone-tip"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="3"/><path d="M24 12v16M5 9Q13 -2 24 8M24 2v6h-6"/></svg><span><strong>Turn your phone sideways</strong> to see the artwork and dialogue side by side.</span></aside><div class="role-grid"><section class="role-card"><div class="eyebrow">The street designer</div><h2>Build your label</h2><p>Can you build a name in Paris and still make clothes your friends want to wear?</p><label for="name">Name your streetwear label</label><input id="name" value="${esc(street?.state.name||'Night Shift')}" maxlength="24" autocomplete="off"><button data-start="street">Start your label</button>${resume(street,'street')}</section><section class="role-card"><div class="eyebrow">Maison Vauclair</div><h2>Lead the house</h2><p>Paris, 2010. Your clients still order couture. Their children buy hoodies from skate shops. You have ten years to attract younger buyers and keep Vauclair exclusive.</p>${boardCard(house?.state,textMode,'welcome')}<button data-start="house">Lead Vauclair</button>${resume(house,'house')}</section></div><p><a href="./endings.html">Explore endings · spoilers</a></p></section>`;
+ main.innerHTML=`<section class="paper welcome-page">
+ <div class="intro-layout">
+  <div class="intro-copy">
+   <div class="eyebrow">An interactive story · 2010–2020</div>
+   <h1>Who gets to shape high fashion?</h1>
+   <p>Two friends are printing T-shirts in a basement when they spot their design on a Paris runway. Maison Vauclair, a luxury fashion house, used it without asking.</p>
+   <p>The designers want to break into high fashion. Vauclair wants their young fans.</p>
+  </div>
+  <img class="intro-art" src="${OPENING_ART[2]}" ${imageSize(OPENING_ART[2])} alt="A T-shirt hanging in the studio and a Paris runway look on a laptop bear the same portrait.">
+ </div>
+ <div class="intro-game"><p><strong>Choose a side.</strong> Spend a decade deciding who gets credit, who gets paid and who controls the designs.</p></div>
+ ${issues.map(message=>`<p class="save-warning" role="status">${esc(message)}</p>`).join('')}<aside class="phone-tip"><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="3"/><path d="M24 12v16M5 9Q13 -2 24 8M24 2v6h-6"/></svg><span><strong>Turn your phone sideways</strong> to see the artwork and dialogue side by side.</span></aside><div class="role-grid"><section class="role-card"><h2 class="eyebrow">The streetwear designer</h2><p>You and Maya have $6,000, 40 shirts and rent to pay. Can you win over Paris without losing your first fans?</p><label for="name">Name your streetwear label</label><input id="name" value="${esc(street?.state.name||'Night Shift')}" maxlength="24" autocomplete="off"><button data-start="street">Start your label</button>${resume(street,'street')}</section><section class="role-card"><h2 class="eyebrow">The chair of Maison Vauclair</h2><p>Your clients buy couture. Their children buy hoodies at skate shops. Can you attract younger buyers and keep Vauclair exclusive?</p>${boardCard(house?.state,textMode,'welcome')}<button data-start="house">Lead Vauclair</button>${resume(house,'house')}</section></div><div class="intro-foot">
+ <p>Play both roles to see how much power comes with a name on the label.</p>
+ <div class="intro-links"><span><strong>20–30 minutes per story.</strong> Each story saves separately.</span><a href="./endings.html">Explore endings · spoilers</a></div>
+ </div></section>`;
  finishRender();
 }
 
@@ -169,6 +184,7 @@ dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)ret
 if(b.dataset.archive!==undefined){dialog.querySelector('.journal-reviews').innerHTML=pastReview(state,Number(b.dataset.archive));dialog.querySelector('.journal-reviews').scrollIntoView({block:'nearest'});return}if(b.dataset.fork!==undefined){closeDialog();fork(Number(b.dataset.fork))}else if(b.dataset.newLabel){const name=document.getElementById('other-name').value.trim().slice(0,24);closeDialog();start('street',name,pendingStart)}else if(b.dataset.confirmStart){const role=b.dataset.confirmStart,name=b.dataset.name;closeDialog();start(role,name,pendingStart)}else if(b.hasAttribute('data-close'))closeDialog()});
 document.getElementById('home').addEventListener('click',intro);
 document.getElementById('journal').addEventListener('click',journal);
+document.getElementById('about').addEventListener('click',()=>openDialog('About the game',aboutGame));
 document.getElementById('reading').addEventListener('click',()=>{
  const mark=readingPosition(main);
  textMode=!textMode;
