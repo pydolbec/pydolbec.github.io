@@ -1,0 +1,28 @@
+#board[hidden]{display:none!important}
+.mast .toolbar #board:not([hidden]){color:#ffda9f}
+.mast .toolbar #board:hover,.mast .toolbar #board:focus-visible{background:#ffda9f;color:#163831}
+#dialog .board-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+#dialog .board-tabs button,#dialog .journal-board{
+ width:auto;margin:0;padding:9px 13px;min-height:38px;font:650 1rem/1.15 system-ui;
+ border:1px solid #806447;border-radius:3px;box-shadow:none;background:transparent;color:#194c40}
+#dialog .board-tabs button[aria-pressed=true],#dialog .board-tabs button:hover,#dialog .journal-board:hover{background:#17453c;color:#fff0d3}
+#dialog .board-tabs button::after,#dialog .journal-board::after{display:none}
+#dialog .board-book .minutes h3{font:700 1.52rem/1.16 Georgia,serif;margin:8px 0}
+#dialog .board-book p{margin:9px 0;font:1.16rem/1.32 Georgia,serif}
+#dialog .board-book .roster p{margin:0}
+#dialog .board-outcome{background:#295c4612;border-left:4px solid #29604f;padding:10px 14px}
+#dialog .board-outcome b{display:block;color:#17453c;font:750 1rem/1.4 system-ui}
+#dialog .board-book .rule{font:550 1rem/1.32 system-ui}
+#dialog .stance{padding:1px 6px;margin-left:5px;border-radius:3px;font-size:.93rem}
+#dialog .stance.for{background:#d0dec3;color:#154334}
+#dialog .stance.against{background:#f1cead;color:#742e19}
+#dialog .journal-board{margin:0 0 10px}
+#main button.meet-link[data-board=guide]{text-decoration:none;border:1px solid #29604f;border-radius:3px;padding:8px 12px;margin:6px 0}
+@media (max-width:1100px){body[data-role=house] .mast .toolbar{gap:1px}body[data-role=house] .mast .toolbar button{padding-inline:6px}}
+@media(max-width:750px){body[data-role=house] .mast .toolbar button{padding-inline:4px;font-size:.9rem}
+ #dialog .board-tabs button{font-size:.92rem;padding:7px 8px}
+ #dialog .roster .portrait{width:44px}}
+@media(max-width:670px) and (orientation:landscape){body[data-role=house] .mast header>strong{display:none}}
+@media(max-width:425px){body[data-role=house]:has(.more-page:not([hidden])) .mast .toolbar button{font-size:.79rem;padding-inline:2px}
+ #dialog .board-tabs{gap:4px}#dialog .board-tabs button{padding:6px;font-size:.85rem}}
+
