@@ -31,7 +31,7 @@ export function positions(s){
   :f.review_commissioned?'Even after the study, I can’t promise the stores enough buyers.':picked(s,'h-sweatshirt.2')?'The money you set aside helps. We still have too few buyers.':'Too few new customers are coming to our stores.';
  const strategy=v.strategy ?
   f.review_commissioned&&r.co>=6?'The study you ordered gives me confidence in this audience.':'Clients still seek us out for pieces they can’t find elsewhere.'
-  :f.board_veto?'You kept final approval with us. I need stronger demand to give it up.':f.shared_outlet_identity&&r.ex<6?'We sell our initials at a discount. Clients question our prices.':'Clients say our clothes no longer feel exclusive enough.';
+  :f.board_veto?'The board still has final approval. I doubt he’d take the job on those terms.':f.shared_outlet_identity&&r.ex<6?'We sell our initials at a discount. Clients question our prices.':'Clients say our clothes no longer feel exclusive enough.';
  const craft=!v.atelier?'My cutters are fully booked. We can’t take on more work.':
   picked(s,'h-sweatshirt.3')?'The apprentices you trained can help us make the samples.':
   picked(s,'h-outlets.2')?'You closed the outlets. My team can focus on the main line.':

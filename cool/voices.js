@@ -20,7 +20,7 @@ const problems={
  'h-coalition':['Count the votes','Marketing needs one ally. Will the directors trust both teams to approve the work?'],
  'h-collab':['Two names on the label','A pop-up protects the Vauclair name. A permanent line gives new buyers a reason to return. Which matters more?'],
  'h-bomber':['A jacket for whom?','One client wants a private fitting. A queue outside wants a jacket they can take home today.'],
- 'h-board-review':['Reopen the search','To open the search, you need Marketing and one other director.'],
+ 'h-board-review':['The menswear shortlist','To open the search, you need Marketing and one other director.'],
  'h-hire':['The shortlist','Who can attract new customers without losing the trust of your workshop?'],
  'h-codes':['The line of a shoulder','Which details must survive the director’s first collection?'],
  'h-stake':['A stake in another label','The founders want to sell in your shops. How much of their business do you want to own?'],
@@ -77,12 +77,13 @@ const voices={
 };
 export function houseReceipt(s,h){
  let [source,...comments]=voices[h.scene]||['The board'];
+ if(h.choice==='h-street-look.3')source='The boutique';
  const f=s.flags;
  const comment=h.scene==='h-coalition'?f.joint_mandate?'You can offer a permanent place on the main line and interview the streetwear designer.':f.review_commissioned?'The founder still has to agree. Nora asks buyers what would bring them back next season.':f.board_veto?'André will remember that promise when you ask him to consider an outside designer.':'You can offer one season. Hiring a streetwear designer to lead menswear will take another vote.':h.scene==='h-board-review'?f.renewed_mandate?'All three portfolios go back on the table.':'HR crosses the independent designer off the shortlist.':comments[Number(h.choice.split('.')[1])-1];
  const delta=h.change?.co||0;
  const level=houseStanding(s.resources).label;
  const direction=delta>0?'rose':delta<0?'fell':'held steady';
- return '<aside class="culture-context" aria-label="Cultural consequence"><strong>'+source+'</strong><p>'+comment+'</p><p>Cultural relevance '+direction+'. Current level · '+level+'</p></aside>';
+ return '<aside class="culture-context" aria-label="Cultural consequence"><strong>'+source+'</strong><p>'+comment+'</p><p>'+(h.carry?.key==='co'&&!s.finished?'':'Cultural relevance '+direction+'. ')+'Current level · '+level+'</p></aside>';
 }
 
 const art={
@@ -215,8 +216,10 @@ export function closingStory(s,ending){
   : ending.epilogue;
  const lines=[lead];
  if(s.flags.self_funded)lines.push('You turned down the investors. Sales fund the next collection.');
- else if(has(s,'stake.2'))lines.push('An investor owns a minority share. You still approve the designs.');
- else if(has(s,'stake.3'))lines.push('Music and tech investors own a share. You still approve designs.');
+ else if(has(s,'stake.2')||has(s,'stake.3')){
+  const deal=has(s,'stake.2')?'An investor owns a minority share.':'Music and tech investors own a share.';
+  lines.push(deal+((s.flags.rights_preserved||s.flags.rights_ringfenced)?' You approve your own designs. Your partners still vote on shared work.':' You still approve designs.'));
+ }
  const {supplierDue,advanceDue}=s.finance;
  if(supplierDue)lines.push('On Monday a supplier calls. “When can you pay the last '+money(supplierDue)+'?”');
  if(advanceDue)lines.push('The distributor gets the next '+money(advanceDue)+' from sales.');
@@ -248,6 +251,7 @@ export function discussionQuestion(street,a,b){
    return start+' '+(y==='h-outlets.3'&&x!=='copy.3'?'While Vauclair kept its outlet business running, who bore the cost of the dispute?':question);
   }
   case 'h-paris':{
+   if(a.transition&&x==='paris.3')return 'The label couldn’t afford a trip to Paris. Who gets left out when showing a collection costs thousands of dollars?';
    const route={'paris.1':'The label paid for a runway show.','paris.2':'The label went straight to buyers in a showroom.','paris.3':'The label sold online from home.'}[x];
    return route+' '+({'h-paris.1':'How much power did Vauclair have when it lobbied to keep the calendar closed?','h-paris.2':'What would an official place on the calendar add to that choice?','h-paris.3':'Who could afford to wait for the committee’s review?'}[y]);
   }
@@ -258,6 +262,7 @@ export function discussionQuestion(street,a,b){
     const route={'outside-deal.1':'The labels shared a showroom.','outside-deal.2':'The designer found paid work with another brand.','outside-deal.3':'The designer kept selling small collections.'}[x];
     return route+' '+(declined?'What did each side give up by going its own way?':permanent?'What would the designer gain or lose by joining Vauclair’s main collection?':'Would a season in the pop-ups have been worth changing course?');
    }
+   if(a.transition&&x==='collab.3')return 'The distributor’s fee put the deal out of reach. What could Vauclair have offered to make it possible?';
    if(x==='collab.3')return declined?'Both sides walked away. Were they protecting the same thing?':permanent?'The designer walked away. How much independence was a permanent place on the main line worth?':'The designer walked away. What would have made one season worth the trouble?';
    if(declined)return ({'collab.1':'The designer accepted one season in one story. Why did Vauclair let a rival have it in the other?','collab.2':'The designer wanted a permanent place. What did the chair risk by walking away?','collab.4':'The designer paid to clear a contract hurdle. How much should a label spend before a house commits?'})[x];
    if(x==='collab.2')return !street.flags.collab?(permanent?'Why might a permanent deal look attractive from the chair’s office yet fall through for this designer?':'The designer wanted a permanent place. What made the chair stop at one season?'):(permanent?'Both sides chose a permanent line. Whose approval would matter at the next fitting?':'Why did the designer want both names to stay on the tag longer than the chair did?');
@@ -275,6 +280,7 @@ export function discussionQuestion(street,a,b){
     if(street.flags.rights_preserved)return chair+' Could the designer have taken the job while keeping the promises made to partners?';
     return chair+' What was the designer free to do by turning down the job?';
    }
+   if(a.transition&&street.flags.paused_label)return chair+' With the label on hold, how could the designer’s paid work influence a future shortlist?';
    const path={'quiet-season.1':'take paid work to cover rent','quiet-season.2':'spend money on another season of samples','quiet-season.3':'bring local makers back into the studio','no-offer.1':'sell through independent shops','no-offer.2':'take paid work and scale back the label','no-offer.3':'risk savings on another collection'}[x];
    return chair+' How might the designer’s decision to '+path+' affect the next shortlist?';
   }
@@ -313,7 +319,7 @@ export function bothSides(s,other){
   ['Who can say no?',['heritage','stake'],['h-workshop','h-stake']],
   ['The next designer',['reverse-rope','access-rope'],['h-final-rope']]
  ];
- const item=(state,h)=>'<div><strong>'+esc(state.name)+' · '+h.year+'</strong><p>'+esc(recordedAction(state,h))+'</p><small>'+turnText(state,h)+'</small></div>';
+ const item=(state,h)=>'<div><strong>'+esc(state.name)+' · '+h.year+(h.transition?' · Story event':'')+'</strong><p>'+esc(recordedAction(state,h))+'</p><small>'+turnText(state,h)+'</small></div>';
  const rows=pairs.map(([title,left,right])=>{
   const a=street.history.find(h=>left.includes(h.scene)),b=house.history.find(h=>right.includes(h.scene));
   if(!a||!b)return '';

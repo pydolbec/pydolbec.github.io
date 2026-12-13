@@ -70,7 +70,9 @@ export function finalDecision(s){
  if(f.cd){
   const kept=did('heritage.1'),tried=s.history.some(h=>h.scene==='heritage'&&h.effects.au>0);
   const design=kept?'You kept the signature shoulder.':tried?'The cutters tried your looser shoulder.':'The cutters resisted your looser shoulder.';
-  return [action,design+(r.au>=2?' You earned the workshop’s trust to try new ideas.':' The workshop still decides which changes last.')];
+  const press=did('story.1')?' The article left out your collaborators.':did('story.2')?' You named the committee members who gave you a chance.':' You brought two scholarship recipients to the interview.';
+  const draw=did('showroom-selection.3')?' A buyer challenged the showroom draw.':'';
+  return [action,design+press+draw+(r.au>=2?' You earned the workshop’s trust to try new ideas.':' The workshop still decides which changes last.')];
  }
  if(f.sold)return [action,'Selling 51% gave the new board the last word on your next collection.'];
  if(f.paused_label)return [action,'Commissions kept the studio open while your own label stayed on hold.'];
@@ -116,13 +118,13 @@ export function reviewCopy(s){
   return ['How you led Vauclair',...assessments(s).map(item=>item.line)];
  }
  if(index===0)return [pick('shelf.2')?'Pop-up draws a crowd':pick('shelf.1')?'Small batches sell out online':'Department store stocks the label',
-  take('night','Your club nights put the shirts on a dance floor every week.','Rafi’s fans took the tour shirts home. '+(f.rafi_partner?'You and Rafi now share rights to the next collection.':'The fee left you in control of the designs.'),'Working with Ines brought people from the tattoo studio to the label.')+' '+take('shelf','You sold small runs directly online.','The crowd at your pop-up caught a retailer’s eye.','The store put you in casualwear, one floor away from the buyers you wanted.'),
+  take('night','Your club nights put the shirts on a dance floor every week.','Rafi’s fans took the tour shirts home. '+(f.rafi_partner?'You and Rafi now own the next tour designs together.':'The fee left you in control of the designs.'),'Working with Ines brought people from the tattoo studio to the label.')+' '+take('shelf','You sold small runs directly online.','The crowd at your pop-up caught a retailer’s eye.','The store put you in casualwear, one floor away from the buyers you wanted.'),
   take('post','The last twelve hoodies went to customers. The fashion desk still hasn’t seen a sample.','A critic wants to see the next collection. The samples cost you twelve possible sales.','You paid for more hoodies so you could serve customers and send samples to the press.'),
   'You have '+money(s.resources.$)+'. '+(s.resources.$>=5?'A runway slot costs $5,000. A showroom costs $2,000. How much will you risk in Paris?':s.resources.$>=2?'The runway costs $5,000. You can still meet buyers in a $2,000 showroom or sell from home.':'Even the $2,000 showroom is out of reach. You’ll sell from home during Fashion Week.')];
  if(index===1)return [f.credible_runway?'Paris show brings in orders':pick('paris.2')?'Three boutiques place orders':f.maya_departed?'Maya leaves the label':'Who takes you seriously?',
   pick('paris.1')?(f.credible_runway?'Your following helped the Paris show turn into orders. The $3,000 in orders covered part of the $5,000 show.':'The Paris show cost $5,000. A bad review reached your original crowd, and no orders followed.'):pick('paris.2')?'Three boutiques ordered at the Paris showroom. Their $2,000 payment covered the showroom booking and travel.':'You stayed home and sold online. You kept your regulars close, but missed the Paris buyers.',
   f.maya_departed?'You bought Maya’s rights to the designs. She left the label.':f.shared_credit?'Maya stayed because you agreed to choose designs together. That promise matters if another company makes an offer.':f.collective_credit?'The crew now shares the design rights. You’ll need their agreement to include that work in a deal.':pick('italian-terms.2')?'The distributor funded production. It can now charge for permission to sell through another company.':take('name','Your picture ran beside the clothes. Editors now know whom to call.','An editor at your exhibition asked to see the collection.','You kept the crew’s signature on the collection even when editors asked for one name.'),
-  s.current==='collab'?'Your work reached fashion buyers without losing its street following. Vauclair wants six pieces. What rights would you share?':s.resources.cr<7?'Vauclair wanted a label with a larger street following. You’ll have to finance the next collection without its deal.':'You have a street following. Vauclair still wants more evidence from the fashion industry before offering a deal.'];
+  s.current==='collab'?'Your work reached fashion buyers without losing its street following. Vauclair wants six pieces. What rights would you share?':s.resources.cr<7?'Vauclair wanted a label with a larger street following. You’ll have to finance the next collection without its deal.':'You have a street following. '+(s.resources.cm<6?'Vauclair still wants more evidence from the fashion industry before offering a deal.':'Vauclair wanted to see a successful Paris runway show, orders from a Paris showroom or a collection at couture week.')];
  const [action,result]=finalDecision(s);
  return ['Who controls the work?',action,result,
   'Studio budget · '+money(s.resources.$)+' available.'+(s.finance.advanceDue?' Future sales must repay the distributor '+money(s.finance.advanceDue)+'.':'')+(s.finance.supplierDue?' Your suppliers are still owed '+money(s.finance.supplierDue)+'.':'')];
@@ -152,7 +154,7 @@ export function assessments(s){
  const colette=recall([
   ['h-workshop.1',choices.has('h-codes.1')?'You promised us a voice on signature cuts. Giving us an equal vote kept that promise.':'You made the director and the cutters decide together. I’d work for you again.'],
   ['h-workshop.2','You trusted us to reject a design. That matters most when a deadline is close.'],
-  ['h-workshop.3','You paid for our training. I wish you’d trusted us with a vote on the clothes too.'],
+  ['h-workshop.3',choices.has('h-outlet-pressure.1')?'We still vote on plans for the collection. I wish we could stop a design at the final fitting.':'You paid for our training. I wish you’d trusted us with a vote on the clothes too.'],
   ['h-final-rope.3',choices.has('h-street-look.1')?'First the hoodie, then the illustrator’s sketch. I wanted you to stand up for the makers.':'You ran the poster over the artist’s objection. My cutters wonder whose work you’ll defend.'],
   ['h-final-rope.2','You paid the illustrator privately. I wanted my apprentices to see the artist’s name in print.'],
   ['h-hire.2','Promoting one of our own showed every apprentice where a lifetime at the cutting table could lead.'],

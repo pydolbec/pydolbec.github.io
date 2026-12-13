@@ -55,6 +55,9 @@ export function feedback(s,text){
  
  const why=parts.why,what=parts.impact;
  const concise={
+ 'story.1':'The magazine gives you all the credit. A cutter leaves it on your desk. “Did you make the jacket alone, too?”',
+ 'story.2':'The reporter asks who gave you a chance. You name the committee members who put you on the couture calendar.',
+ 'story.3':'You pay for two scholarships. The article opens with a photograph of the two designers at their first fitting.',
  'h-outlets.2':'Private clients book fittings again. Younger shoppers still walk past.',
  'h-outlet-pressure.2':'The same initials now appear on full-price bags and discounted ones. Outlet sales hold up.',
  'h-committee.1':'Streetwear designers gain a vote. The committee has to publish its selection rules.',
@@ -64,9 +67,9 @@ export function feedback(s,text){
  'shelf.2':'The queue wraps around the block.',
  'shelf.3':'The store pays you and hangs the shirts between two mall brands in casualwear.',
  'copy.3':'The new shirts sell out by Sunday. An old customer writes, “Glad you’re still doing your thing.”',
- 'tour-merch.1':'Rafi hands you the mic. “Meet my partner. We’re making the next collection together.”',
+ 'tour-merch.1':'Rafi hands you the mic. “Meet my partner. We each own half the designs for the next tour.”',
  'tour-merch.2':'Rafi checks the deal. “A fee now and a cut of sales? Fine. The drawings are yours.”',
- ...((s.resources.cr>4&&h.choice.startsWith('local-capacity.'))?{
+ ...((s.resources.cr-(h.effects.cr||0)>4&&h.choice.startsWith('local-capacity.'))?{
  'local-capacity.1':'Luc unpacks the new press. “Give me a week to teach the apprentice.”',
  'local-capacity.2':'Luc sets the first jacket aside. “I’ll make these. Send the extra orders across town.”',
  'local-capacity.3':'Luc calls the last shop on the list. “I can give you six shirts this week. You ordered twelve.”'}:{}),
@@ -84,7 +87,7 @@ export function feedback(s,text){
  'showroom-selection.3':'The last name comes out of the hat. One of last year’s biggest sellers has to give up a rack.',
  'public-echo.3':'The magazine posts the file. By Sunday, strangers are sending Maya pictures of shirts they printed at home.',
  'bomber.3':'A regular brings in the receipt from the first run. The price still matches.',
- 'name.3':'The editor gives the crew a full credit inside the magazine. The cover still has room for one face.',
+ 'name.3':'The editor prints every name. Back at the studio, you sign a joint ownership agreement with the crew.',
  'h-outlets.3':'You leave the outlet leases in place. A client brings a discount bag to her fitting and asks for a price match.',
  'h-outlets.1':'Twenty new outlets open. The boutique gets its first call asking when the new bags will be marked down.',
  'h-outlet-pressure.1':'Colette signs off on the new outlet name. For the first time, her cutters have a vote on the main collection.',
@@ -137,7 +140,7 @@ export function feedback(s,text){
   'make.3':'The higher price catches a buyer’s attention. You earn more per shirt.',
   'shelf.1':'Each small batch sells out online within minutes.',
   'post.2':'Two critics reply to your samples.',
-  'paris.1':s.flags.credible_runway?'A fashion daily praises the show. Two buyers ask to see the collection.':'A critic calls the collection a copy of the big houses. Regulars share the review.',
+  'paris.1':s.flags.credible_runway?'A fashion daily praises the show. Two buyers place orders after the fittings.':'A critic calls the collection a copy of the big houses. Regulars share the review.',
   'bomber.1':'The higher price helps pay for another run, but costs you regular customers.',
   'bomber.2':'The jackets sell out. Resellers keep the extra money.',
   'bomber.3':'Your regulars can still afford the jacket. Vauclair sells the mink version.',
@@ -151,8 +154,8 @@ export function feedback(s,text){
  const explain=h.carry||['paris.1','collab.2','heritage.2'].includes(h.choice)||
   (h.choice==='partner-terms.1'&&s.flags.partner_refused)||(h.choice==='post.1'&&h.effects.cr===3);
  // Give the second paragraph to a new consequence the player can act on.
- const more=showImpact(h);
- const subject=h.scene==='reverse-rope'?'the illustrator':s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'Lina':h.scene==='showroom-selection'?'the showroom':'your label';
+ const more=showImpact(h)||(h.choice==='showroom-selection.3'&&s.flags.cd);
+ const subject=h.choice==='showroom-selection.3'&&s.flags.cd?'your role at Vauclair':h.scene==='reverse-rope'?'the illustrator':s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'Lina':h.scene==='showroom-selection'?'the showroom':'your label';
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';

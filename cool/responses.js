@@ -70,7 +70,7 @@ const responses={
  'h-archive.2':[
   wary('The skaters can’t get in.'),
   supports('We can study the boards privately.'),
-  wary('A photograph can’t teach me that printing technique.')],
+  wary('How did the makers layer that ink?')],
  'h-paris.1':[
   against('Buyers leave our fittings early for independent shows.'),
   supports('A Paris invitation still means something.'),
@@ -84,7 +84,7 @@ const responses={
   supports('I want evidence before we change the rules.'),
   neutral('I’ll send the reviewer our deadlines.')],
  'h-sweatshirt.1':[
-  supports('That hoodie brought her in for the first time.'),
+  supports('The hoodie brought in new faces.'),
   against('Our best client dreads seeing that logo everywhere.'),
   wary('Which machines are left for coats?')],
  'h-sweatshirt.2':[
@@ -100,7 +100,7 @@ const responses={
   wary('Can we justify every rejection in public?'),
   supports('A skate designer can judge a skate collection.')],
  'h-committee.2':[
-  wary('What if buyers start choosing their show over ours?'),
+  wary('What if buyers prefer their show?'),
   supports('We keep our place on the calendar.'),
   supports('With the shows on different days, we have time for a final fitting.')],
  'h-committee.3':[
@@ -129,8 +129,8 @@ const responses={
   wary('Can the board decide quickly enough for fittings?')],
  'h-collab.1':[
   supports('Let’s invite their customers back for our collection.'),
-  supports('We can test both names together.'),
-  wary('How many samples can we remake before the pop-up opens?')],
+  supports('Both names on the tag brought people in.'),
+  wary('We barely finished the samples in time.')],
  'h-collab.2':[
   supports('Now I can tell shoppers when they’ll be back.'),
   wary('Where can clients find a jacket signed only by us?'),
@@ -150,7 +150,7 @@ const responses={
  'h-board-review.2':[
   against('We never even asked why young buyers follow him.'),
   supports('Both candidates know our clients.'),
-  neutral('I’ll introduce both to my cutters.')],
+  neutral('I’ll ask the cutters about both candidates.')],
  'h-hire.1':[
   supports('Even the music press wants interviews.'),
   wary('Will his fans recognize anything of ours?'),
@@ -205,7 +205,7 @@ const responses={
   neutral('Our production schedule stands.')],
  'h-drops.1':[
   supports('Shoppers will check back between shows.'),
-  wary('If we release something every month, will anyone wait for the show?'),
+  wary('With monthly releases, who’ll wait for the show?'),
   supports('We’ve kept the fitting dates for coats.')],
  'h-drops.2':[
   wary('Where will impatient buyers go?'),
@@ -295,8 +295,8 @@ export function reactions(s){
   case 'h-collab.1':
    if(s.flags.review_commissioned)lines[0]=supports('I’ll track who returns for the study you requested.');
    if(s.flags.board_veto)lines[1]=supports('Both names are on the tag. We still decide.');
-   if(has('h-sweatshirt.3'))lines[2]=supports('Our new apprentices can help with the samples.');
-   else if(s.flags.board_veto)lines[2]=wary('If the board rejects a sample, who tells the designer?');
+   if(has('h-sweatshirt.3'))lines[2]=supports('Our new apprentices finished the samples on time.');
+   else if(s.flags.board_veto)lines[2]=wary('Board approval left little time for fittings.');
    break;
   case 'h-collab.2':
    if(has('h-sweatshirt.1'))lines[2]=wary('The hoodies already tie up our machines.');

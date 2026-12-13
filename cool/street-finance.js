@@ -26,7 +26,7 @@ const sources={
  'no-offer.1':'Shop sales after costs','no-offer.2':'Paid design work','no-offer.3':'Collection costs',
  'stake.1':'Sale of control','stake.2':'Minority investment','stake.3':'Investor capital',
  'story.3':'Scholarships','forward.1':'Scholarships and mentoring','forward.2':'Paid commissions','forward.3':'Team costs',
- 'showroom-selection.1':'Jury and reserved places','showroom-selection.2':'Showroom fees after costs',
+ 'showroom-selection.1':'Jury and reserved places','showroom-selection.2':'Your share of showroom orders',
  'reverse-rope.1':'Illustrator’s fee','reverse-rope.2':'Order covers the settlement','reverse-rope.3':'Order after legal costs',
  'access-rope.2':'Your share of the rent','access-rope.3':'Paid commissions'
 };
@@ -179,8 +179,17 @@ export function action(s,id,base){
  if(id==='no-offer.2'&&picked('funding-crisis.3'))return 'Take another paid job while the label is on hold';
  return base;
 }
-export function recordedAction(s,h){return action(s,h.choice,h.label)}
+export function recordedAction(s,h){
+ if(h.transition){
+  const event={'collab.3':'The distributor’s fee puts the deal out of reach','paris.3':'The budget only covers selling from home','no-offer.2':'Paid work continues while the label is on hold','offer.2':'The shared rights agreement rules out the job'};
+  if(event[h.choice])return event[h.choice];
+ }
+ return action(s,h.choice,h.label);
+}
 export function outcome(s,h){
+ if(h.choice==='paris.1'&&s.flags.credible_runway)return 'A fashion daily praises the show. Two buyers place orders after the fittings.';
+ if(h.choice==='collab.1')return h.outcome+((s.flags.rafi_partner||s.flags.shared_credit||s.flags.collective_credit)?' Another season would need your partners’ approval.':' You and Vauclair would both have to agree to another season.');
+ if(h.choice==='showroom-selection.3'&&s.flags.cd)return h.outcome+' Vauclair asks to review your next design after a buyer complains about the draw.';
  // The distributor deal precedes any buyout. Keep its account accurate in the Journal.
  const f=s.flags;
  if(h.choice==='collab.4'&&(f.rafi_partner||f.shared_credit||f.collective_credit))return h.outcome+' Your partners keep their rights to the shared designs.';
@@ -224,7 +233,7 @@ export function turnText(s,h){
   return escape(carry.now)+'<span class="turn-effect"><b>'+stat+' from this choice '+signed(carry.base)+'</b></span><span class="turn-effect"><b>Earlier decisions</b> · '+detail+'<br>'+carry.items.map(i=>escape(i.text)).join(' ')+'</span><span class="turn-effect"><b>'+stat+' overall '+carry.before+' → '+carry.after+'</b>'+(projected===carry.after?'':carry.after===0?' (minimum 0)':' (maximum '+story.max+')')+'</span>';
  }
  let text=escape(outcome(s,h));
- if(h.choice==='post.1'&&h.effects.cr===3)text=escape(story.scenes.post.choices[0].o)+'<span class="turn-effect"><b>Street recognition</b> · Hoodie sale +2 · Earlier tour with Rafi +1</span>';
+ if(h.choice==='post.1'&&h.effects.cr===3)text=escape(story.scenes.post.choices[0].o)+'<span class="turn-effect"><b>Street recognition</b> · Hoodie sale +2 · Earlier tour with Rafi +1 · Maximum '+story.max+'</span>';
  const entries=h.finance?.entries||[];
  const earlier=entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0));
  if(earlier.length){

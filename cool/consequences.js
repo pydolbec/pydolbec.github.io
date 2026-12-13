@@ -100,12 +100,12 @@ mood:[
 night:[
 'People see the same shirts every week on the dance floor.|You now have a regular night where a sponsor could reach them.',
 'Rafi’s audience can take a piece of the show home.|Before another run you need to settle who owns the designs.',
-'People at the studio recognize the source of the drawing.|You need permission to use the original or a new design of your own.'],
+'Your first sample uses a drawing from the studio.|You need permission to use the original or a new design of your own.'],
 'club-night':[
 'Keeping the room small limits the ticket money.|You can give another new DJ a chance without consulting a sponsor.',
 'The larger room puts the sponsor in front of a bigger crowd.|You can pay performers and have to share the publicity.'],
 'tour-merch':[
-'You and Rafi both have a stake in the next collection.|You’ll need his agreement to include the shared designs in a future deal.',
+'You and Rafi split ownership of the next tour collection.|You’ll need his agreement to include the shared designs in a future deal.',
 'The fee compensates Rafi without transferring the designs.|Rafi gets paid whenever a shirt sells. You can reuse the drawing without another negotiation.'],
 'flash-rights':[
 'The artists get a share every time the licensed print sells.|You can put the original on a shirt under those terms.',
@@ -125,7 +125,7 @@ paris:[
 name:[
 'An editor can now attach one face to the label.|Maya’s contribution is harder for readers to see.',
 'The gallery introduced the work to editors outside the usual sales meetings.|You have a press contact who knows your paintings as well as your clothes.',
-'The signature gives the whole crew public credit.|Editors still need someone to speak for the group.'],
+'You agreed to own the designs together.|The crew will sign for one season. You’ll need their consent for a longer deal.'],
 'local-capacity':[
 'The new equipment needs a trained operator.|Luc can take more orders once the apprentice is ready.',
 'You split the work across two suppliers.|Luc can keep making your signature pieces.',
@@ -147,7 +147,7 @@ couture:[
 'The labels pooled their audiences online.|Customers can buy without waiting for the official show.',
 'You left the decision with the people who issue invitations.|The Paris committee still decides when you can show.'],
 collab:[
-'The deal covers six pieces for a single season.|Vauclair decides whether to invite you back.',
+'The deal covers six pieces for a single season.|Another season would take a new agreement.',
 'Your street following is strong enough for Vauclair to count on repeat orders.|Both names will stay on the clothes after the first season.',
 'You kept the collection out of the house.|Vauclair’s customers will see the other label’s work in its shops.',
 'Your distributor controls outside sales under the production agreement.|You’ll need fresh permission to sell through Vauclair next season.'],
@@ -160,7 +160,7 @@ bomber:[
 'Limited stock gives resellers a chance to charge more.|You control the first price. Resellers set the next one.',
 'You kept the jacket within reach of your usual customers.|The next person through your door can buy the jacket at the same price as the first.'],
 'funding-crisis':[
-'Your suppliers agreed to wait for their money.|Your suppliers will collect $2,000 at the final decision in 2020.',
+'Your suppliers agreed to wait for their money.|The $2,000 bill falls due at your final decision in 2020.',
 'The distributor paid your bills in return for control over timing.|Future sales go toward the advance before you can use them.',
 'Paid commissions cover bills while production stops.|A job at Vauclair is off the table while the label is on hold.'],
 'partner-terms':[
@@ -190,16 +190,16 @@ heritage:[
 'The workshop kept the shape that buyers recognize.|Your influence is harder to see in the finished jacket.',
 'The workshop trusts that your customers will follow you to Vauclair.|You can adapt a cut that Vauclair’s clients have recognized for twenty years.'],
 story:[
-'The reporter has a personal story that is easy to tell.|Readers learn where you came from and little about who chooses designers.',
-'You identified the people who control the guest list.|Readers can now ask them who gets invited.',
-'You used the interview to put two other designers in the room.|The reporter can now feature two new designers alongside you.'],
+'The article overlooks the people who helped you.|The cutters want to review your changes before you make them.',
+'You explained who chooses the designers for the Paris shows.|The workshop trusts you to give collaborators credit and gives you more room to experiment.',
+'You used the interview to introduce two new designers.|The cutters trust you to make room for other people’s ideas. They let you take the lead at the next fitting.'],
 forward:[
 'You paid for training and offered your time.|When the course ends, both will need someone willing to give them a first job.',
 'The client’s deadline takes the hours you would have spent teaching.|The fee covers studio time. The young designer leaves without a mentor.',
 'You hired other people to develop the prints.|With a team you can develop more prints. You also decide which newcomers get their first work into shops.'],
 'showroom-selection':[
 'Reserved spaces protect newcomers from being crowded out.|Newcomers can show their work before they have a sales record.',
-'Choosing by sales makes the rent easier to cover.|New designers need a sales record before they can get a rack.',
+'Established sellers bring in enough orders to pay you a commission.|New designers need a sales record before they can get a rack.',
 'A draw takes the choice out of the founders’ hands.|Lesser-known labels have the same chance of getting a rack as the best sellers.'],
 'reverse-rope':[
 'The retailer needed the shirts before the new print run could be ready.|A customer who likes the drawing can now find the artist and commission work directly.',
@@ -249,12 +249,13 @@ export function consequence(s,h){
   why=h.carry.items.map(item=>reasons[item.label]||item.text).join(' ');
  }
  if(h.scene==='reverse-rope'&&f.cd)why=h.choice==='reverse-rope.1'?'Vauclair covers the reprint and the fee. Your bonus depended on meeting the delivery date.':'Vauclair keeps the sales revenue and covers its own costs. Your studio receives your bonus for meeting the deadline.';
+ if(h.choice==='showroom-selection.3'&&f.cd)impact='The draw leaves a buyer’s favourite label off the list. Vauclair asks to review your next design before you send it to production.';
  return {why,impact};
 }
 
 
 const followUp=new Set([
- 'copy.1','copy.2','make.1','make.2','night.3','post.2','post.3','paris.1','paris.2',
+ 'name.3','story.1','story.2','story.3','copy.1','copy.2','make.1','make.2','night.3','post.2','post.3','paris.1','paris.2',
  'local-capacity.3','italian-terms.2','italian-terms.3','crew-credit.1','crew-credit.3',
  'funding-crisis.1','funding-crisis.2','funding-crisis.3','partner-terms.1','partner-terms.2',
  'partner-counter.1','partner-counter.2','offer.1','quiet-season.2','stake.1','stake.4',

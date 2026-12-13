@@ -67,6 +67,7 @@ function fallback(original){
 }
 export function summaryStats(s){
  const r=s.resources;
+ if(s.flags.cd)return [[r.au,'creative freedom'],[money(r.$),'left']];
  return s.role==='street'?[[r.cr+r.cm,'recognition points'],[money(r.$),'left']]:[[r.co,'cultural relevance'],[r.ex,'exclusivity']];
 }
 const callbacks={
@@ -102,6 +103,10 @@ export function effect(s,h){
   if(h.effects.au)parts.push('Creative freedom '+signed(h.effects.au));
   const ownership={'stake.1':'Buyer owns 51%','stake.2':'You keep a majority','stake.3':'Shared ownership','stake.4':'You keep 100%'};
   if(ownership[h.choice])parts.push(ownership[h.choice]);
+  const rights={'name.3':'Crew shares ownership','crew-credit.1':'Maya shares approval','crew-credit.3':'Crew shares ownership','tour-merch.1':'Rafi owns half the tour designs',
+   'partner-terms.1':s.flags.partner_refused?'Partners declined the buyout':'You bought the design rights',
+   'partner-terms.2':'Shared designs excluded','partner-counter.1':'Shared designs excluded','partner-counter.2':'Partners keep their vote','partner-terms.3':'Partners keep their vote'};
+  if(rights[h.choice])parts.push(rights[h.choice]);
   const cash=h.finance?.after-h.finance?.before;
   if(cash)parts.push((cash>0?'+':'−')+money(Math.abs(cash))+' net');
   else if(h.finance?.entries.some(e=>e.amount))parts.push('$0 net');
@@ -114,11 +119,14 @@ export function effect(s,h){
  for(const [key,name] of [['co','Relevance'],['ex','Exclusivity']]){
   if(h.change[key])parts.push(name+' '+signed(h.change[key]));
  }
- const terms={'h-stake.1':'Vauclair controls the label','h-stake.2':'Founders keep control','h-stake.3':'No investment','h-workshop.1':'Shared approval','h-workshop.2':'Workshop veto','h-workshop.3':'Director approves','h-coalition.3':'Board approves designs','h-coalition.1':'One-season trial'};
+ const terms={'h-stake.1':'Vauclair controls the label','h-stake.2':'Founders keep control','h-stake.3':'No investment','h-workshop.1':'Shared approval','h-workshop.2':'Workshop veto','h-workshop.3':'Director approves','h-coalition.3':'Board approves designs','h-coalition.1':'One season authorized · Demand study requested',
+  'h-coalition.2':s.flags.joint_mandate?'Shared control approved':'Shared control rejected',
+  'h-board-review.1':s.flags.renewed_mandate?'Interview approved':'Interview rejected',
+  'h-board-review.2':'Interview ruled out','h-outlet-pressure.1':'Workshop votes on collection plans'};
  if(terms[h.choice])parts.push(terms[h.choice]);
  if(h.carry){
   if(!h.change[h.carry.key])parts.push(h.carry.key==='co'?'Relevance unchanged':'Exclusivity unchanged');
-  parts.push(...h.carry.items.map(x=>callbacks[x.label]||x.text));
+  parts.push(...h.carry.items.map(x=>x.label==='Rival calendar'&&h.choice==='h-stake.2'?'Two buyers return for the joint preview':callbacks[x.label]||x.text));
  }
  return parts.join(' · ')||'No immediate score change';
 }

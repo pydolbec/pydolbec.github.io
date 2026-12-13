@@ -116,6 +116,39 @@ export function evidenceFor(s){
  return historyWithScores(s,true).filter(h=>!h.transition).toSorted((a,b)=>b.weight-a.weight||b.index-a.index).slice(0,2).toSorted((a,b)=>a.index-b.index);
 }
 
+// Only attribute an ending to a decision if the replacement and every later choice remain legal.
+export function directorDecisions(s){
+ if(!s.flags.cd||!s.finished)return [];
+ const rows=[],before=OTS.init(story,s.role,s.name),actual=OTS.ending(story,s).title;
+ for(const [i,h] of s.history.entries()){
+  const start=before.resources.au;
+  if(h.scene==='story'||h.scene==='showroom-selection'){
+   let alternative;
+   for(const c of OTS.choices(story,before)){
+    if(!c.available||c.id===h.choice)continue;
+    const fork=structuredClone(before);
+    OTS.choose(story,fork,c.id);
+    let legal=true;
+    for(const step of s.history.slice(i+1)){
+     if(fork.finished||fork.current!==step.scene||!OTS.choices(story,fork).some(o=>o.id===step.choice&&o.available)){legal=false;break}
+     OTS.choose(story,fork,step.choice);
+    }
+    if(!legal||!fork.finished)continue;
+    const title=OTS.ending(story,fork).title;
+    if(title!==actual){alternative={id:c.id,label:c.l,title,score:fork.resources.au};break}
+   }
+   OTS.choose(story,before,h.choice);
+   const end=before.resources.au;
+   if(start!==end||alternative){
+    const label=h.scene==='story'?'The interview':'The showroom';
+    const result=start===end?'Creative freedom stayed at '+end+'.':'Creative freedom went from '+start+' to '+end+'.';
+    const text='You chose “'+h.label+'”. '+result+(alternative?' With “'+alternative.label+'” and the same later choices, you would have finished at '+alternative.score+' and reached “'+alternative.title+'”.':'');
+    rows.push({id:h.choice,label,text,alternative});
+   }
+  }else OTS.choose(story,before,h.choice);
+ }
+ return rows;
+}
 export function endingReason(s){
  const r=s.resources,f=s.flags;
  if(s.role==='street'){
