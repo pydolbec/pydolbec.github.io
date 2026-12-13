@@ -27,7 +27,7 @@ const sources={
  'stake.1':'Sale of control','stake.2':'Minority investment','stake.3':'Investor capital',
  'story.3':'Scholarships','forward.1':'Scholarships and mentoring','forward.2':'Paid commissions','forward.3':'Team costs',
  'showroom-selection.1':'Jury and reserved places','showroom-selection.2':'Showroom fees after costs',
- 'reverse-rope.1':'Artist and delay costs','reverse-rope.2':'Settlement','reverse-rope.3':'Sales after legal costs',
+ 'reverse-rope.1':'Illustrator’s fee','reverse-rope.2':'Order covers the settlement','reverse-rope.3':'Order after legal costs',
  'access-rope.2':'Your share of the rent','access-rope.3':'Paid commissions'
 };
 
@@ -49,6 +49,8 @@ function terms(s,c){
  case 'italian-terms.2':return '';
  case 'collab.4':return '$1,000 fee due up front. Included here.';
  case 'bomber.2':return 'Resellers keep any markup.';
+ case 'reverse-rope.1':return s.flags.cd?'No launch bonus.':'The retailer cancels its order.';
+ case 'reverse-rope.2':return s.flags.cd?'Vauclair pays the artist.':'The $1,000 order covers the fee.';
  case 'stake.4':return 'No new shareholders.';
  case 'forward.3':return 'Requires $6,000 on hand before hiring.';
  default:return '';
@@ -72,7 +74,7 @@ function locked(s,c){
 export function quote(s,c){
  if(s.role!=='street')return null;
  if(!c.available)return {locked:locked(s,c)};
- const before=s.resources.$,source=sources[c.id];
+ const before=s.resources.$,source=s.flags.cd&&s.current==='reverse-rope'?c.finance.reason:sources[c.id];
  if(c.id==='collab.2'||c.id==='partner-terms.1'){
    const amount=c.ok?.$??c.e.$;
    return {source,conditional:true,amount,balances:[before+amount,before]};
@@ -91,6 +93,7 @@ function change(value,label){
 }
 function entryName(x,id){
  if(x.kind==='repayment')return x.reason.includes('advance')?'Advance repayment':'Supplier payment';
+ if(id.startsWith('reverse-rope.')&&x.kind==='contribution')return x.reason;
  if(id.startsWith('name.')&&x.amount>0)return 'Paris orders';
  if(x.amount===0)return 'Offer declined';
  if(id==='collab.2')return 'Joint collection sales';
@@ -178,7 +181,8 @@ export function action(s,id,base){
 }
 export function recordedAction(s,h){return action(s,h.choice,h.label)}
 export function outcome(s,h){
- if(h.choice==='heritage.2')return (h.effects.au||0)>0?'The cutters agree to try a looser shoulder. The workshop director trusts you to bring your customers to Vauclair.':'The workshop director rejects the looser cut and asks you to keep the original shoulder.';
+ if(h.choice==='collab.2')return s.flags.collab?'Vauclair agrees. Both names will appear on the main collection every season.':'Vauclair turns down the permanent deal and withdraws the one-season offer.';
+ if(h.choice==='heritage.2')return (h.effects.au||0)>0?'The cutters agree to try a looser shoulder.':'The workshop director rejects the looser cut and asks you to keep the original shoulder.';
  if(h.choice==='offer.2'&&s.flags.rights_preserved)return 'The chair puts the contract away. Your partners keep their rights and the label remains independent.';
  if(h.choice==='club-night.1')return 'New DJs get their first gig. Ticket sales just cover the cost of the night.';
  if(h.choice==='bomber.2')return 'The jackets sell out. Resellers keep the extra money when they sell them at prices some regulars can’t afford.';

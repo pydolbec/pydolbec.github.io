@@ -42,7 +42,7 @@ export function positions(s){
 export function votePanel(s){
  const hire=s.current==='h-board-review';
  const rule=hire?'Approval adds the streetwear designer to the shortlist. Colette gets training for her team and a seat at design reviews. You choose whom to hire.':'Approval lets you offer a permanent deal and interview the streetwear designer next year. If the vote fails, you can still offer one season.';
- return '<section class="tally vote-panel" aria-label="Before the vote"><div class="vote-heading"><b>What a vote changes</b><button data-board="votes">Hear the directors →</button></div><p class="vote-rule">'+rule+'</p><p class="vote-rule"><b>You need Nora and one other director.</b></p></section>';
+ return '<section class="tally vote-panel" aria-label="Before the vote"><div class="vote-heading"><b>What a vote changes</b><button data-board="votes">Hear the directors →</button></div><p class="vote-rule">'+rule+'</p><p class="vote-rule"><b>You need Nora and one other director, either André or Colette.</b></p></section>';
 }
 export function hearing(s,text){
  const hire=s.current==='h-board-review', r=s.resources,f=s.flags;

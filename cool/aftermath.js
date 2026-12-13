@@ -79,8 +79,8 @@ export function feedback(s,text){
  'stake.3':'The music and tech investors take a share. “Show us the piece no store would have ordered.”',
  'partner-terms.2':'Your lawyer draws a line through the shared pieces on the inventory. Your partners keep their rights.',
  'partner-counter.1':'You hand back a shorter list. Only your own designs are on it.',
- 'forward.1':'Two new sketchbooks land on your desk. You set aside Friday mornings to go through them together.',
- 'forward.2':'You take the commission. The client needs the first sketches by Friday.',
+ 'forward.1':'Lina and a second designer get scholarships. You set aside Friday mornings to go through their sketches.',
+ 'forward.2':'You take the commission. Lina tucks her sketchbook under her arm. “I’ll find someone else to teach me.”',
  'showroom-selection.3':'The last name comes out of the hat. One of last year’s biggest sellers has to give up a rack.',
  'public-echo.3':'The magazine posts the file. By Sunday, strangers are sending Maya pictures of shirts they printed at home.',
  'bomber.3':'A regular brings in the receipt from the first run. The price still matches.',
@@ -97,7 +97,7 @@ export function feedback(s,text){
  'crew-credit.1':'Maya pulls her chair back to the table. “Then let’s pick the next print together.”',
  'crew-credit.2':'Maya takes the payment and packs her things. “You can keep the designs.”',
  'crew-credit.3':'Everyone signs the ownership agreement. Maya passes the tags around. “Check the spelling before we print.”',
- 'offer.1':s.flags.rights_ringfenced?'You sign on as menswear director. The designs you share with your partners stay out of the contract.':'You sign on as Vauclair’s menswear director. Your first show is in January.',
+ 'offer.1':'You sign on as Vauclair’s menswear director. '+(s.flags.rights_ringfenced?'Your shared designs stay out of the contract. ':'')+'You put $5,000 of your pay into the studio. Launch on time and you’ll earn a $1,000 bonus.',
  'funding-crisis.1':'You cut the collection and keep $2,000 in the business for now.'
  };
  if(concise[h.choice]&&!h.carry&&!['h-board-review','h-coalition'].includes(h.scene))happened=concise[h.choice];
@@ -142,17 +142,17 @@ export function feedback(s,text){
   'bomber.2':'The jackets sell out. Resellers keep the extra money.',
   'bomber.3':'Your regulars can still afford the jacket. Vauclair sells the mink version.',
   'couture.2':'Two critics disagree about the hoodie. Both stay to see the rest.',
-  'reverse-rope.1':'You delay the launch, pay the illustrator and print their name on the shirts.'
+
  };
  if(heard&&!h.carry&&short[h.choice])happened=short[h.choice];
  if(h.choice==='post.3'&&s.history.some(e=>e.choice==='make.1'))happened='The press samples go out today. Customers join the waiting list for next month’s delivery from Italy.';
- if(h.scene==='reverse-rope'&&s.flags.cd)happened=happened.replace('the shirts','Vauclair’s shirts').replace('The shirts','Vauclair’s shirts').replace('You launch on time','You launch Vauclair’s shirt on time');
+
  // Explain a condition when earlier choices changed the result. Keep other background in details.
  const explain=h.carry||['paris.1','collab.2','heritage.2'].includes(h.choice)||
   (h.choice==='partner-terms.1'&&s.flags.partner_refused)||(h.choice==='post.1'&&h.effects.cr===3);
  // Give the second paragraph to a new consequence the player can act on.
  const more=showImpact(h);
- const subject=h.scene==='reverse-rope'?'the illustrator':s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'the young designer':h.scene==='showroom-selection'?'the showroom':'your label';
+ const subject=h.scene==='reverse-rope'?'the illustrator':s.flags.cd&&['offer','heritage','story'].includes(h.scene)?'your role at Vauclair':h.scene==='access-rope'?'Lina':h.scene==='showroom-selection'?'the showroom':'your label';
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';

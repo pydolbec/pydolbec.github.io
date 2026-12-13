@@ -33,15 +33,15 @@ const challenges = {
   heritage: ['Inside Vauclair', 'How far can you change the cut of a jacket before clients stop recognizing the house?'],
   stake: ['Who controls the label?', 'How much say would you give an investor in exchange for the money to grow?'],
   story: ['The people behind the headline', 'The reporter has eight hundred words for your rise to Vauclair. Who else deserves space in that story?'],
-  forward: ['A first job in fashion', 'A young designer brings a sketchbook to your studio. The time you spend helping her would cost you a commission.'],
+  forward: ['A first job in fashion', 'Lina brings her sketchbook to your studio. Teaching her would mean turning down a paying job.'],
   'showroom-selection': ['A first meeting with a buyer', 'The biggest sellers can cover the rent. For a label without a sales record, this may be the only chance to meet a buyer.'],
-  'reverse-rope': ['An illustrator’s claim', 'An illustrator recognizes their drawing on your label’s new shirt. You remember seeing your print on Vauclair’s runway.'],
-  'access-rope': ['An introduction', 'You know how long the wait for a buyer can be. How much of your time can you give the next designer?']
+  'reverse-rope': ['An illustrator’s claim', 'An illustrator recognizes their drawing on your label’s shirt. A $1,000 order depends on shipping today. The artist’s fee is $1,000.'],
+  'access-rope': ['An introduction', 'You know how long the wait for a buyer can be. How much time can you give Lina?']
 };
 
 function promptFor({current, resources, flags}) {
   if (current === 'reverse-rope' && flags.cd)
-    return ['An illustrator’s claim', 'An illustrator recognizes their drawing on a shirt you approved for Vauclair menswear. Ten years ago, you were the one asking for credit.'];
+    return ['An illustrator’s claim', 'An illustrator recognizes their drawing on a shirt you approved for Vauclair menswear. Vauclair covers the costs. Your $1,000 bonus depends on shipping on time.'];
   if (current === 'local-capacity' && resources.cr <= 4)
     return ['An idle press', 'With orders this thin, how much work can you promise Luc next season?'];
   if (current === 'shelf' && resources.cr >= story.threshold)
@@ -51,13 +51,13 @@ function promptFor({current, resources, flags}) {
   if (current === 'no-offer' && flags.paused_label)
     return ['Work between collections', 'You paused production to pay the bills. A buyer has another paid project for you while the label is on hold.'];
   if (current === 'forward' && flags.paused_label)
-    return ['A different kind of studio', 'Your label is on hold. What can you offer a new designer while you’re working on commissions?'];
+    return ['A different kind of studio', 'Your label is on hold. What can you offer Lina while you’re working on commissions?'];
   if (current === 'forward' && flags.shared_showroom)
-    return ['A place in the showroom', 'You helped open a shared showroom. What help can you offer a designer starting out now?'];
+    return ['A place in the showroom', 'You helped open a shared showroom. How can you help Lina get her start?'];
   if (current === 'access-rope' && flags.paused_label)
-    return ['An old contact', 'Your label is on hold. Who might still take your call on another designer’s behalf?'];
+    return ['An old contact', 'Your label is on hold. Who might still take your call on Lina’s behalf?'];
   if (current === 'access-rope' && resources.cm <= 3)
-    return ['A local connection', 'You’re still waiting for an invitation yourself. Who in your own scene could help this designer?'];
+    return ['A local connection', 'You’re still waiting for an invitation yourself. Who in your own scene could help Lina?'];
   return challenges[current];
 }
 

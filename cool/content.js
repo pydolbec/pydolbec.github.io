@@ -1707,7 +1707,7 @@ export const story = {
         ],
         [
           "VAUCLAIR CHAIR",
-          "You keep it. Here you’ll have a team and a budget. Our workshop gets a say in the cut."
+          "You keep it. Vauclair pays for its own collections. You get a bonus for launching on time. Our cutters get a say in the fit."
         ],
         [
           "YOU",
@@ -1724,7 +1724,7 @@ export const story = {
             "$": 5
           },
           "f": "cd",
-          "o": "You take charge of menswear at Vauclair. Your first collection is due in January.",
+          "o": "You lead menswear at Vauclair. You put $5,000 of your pay into your label. An on-time launch earns you another $1,000.",
           "id": "offer.1",
           "requires": {
             "any": [
@@ -2095,10 +2095,10 @@ export const story = {
       "year": 2019,
       "title": "Who gets a start?",
       "location": "Back at the studio",
-      "setup": "A young designer asks for your help starting a career.",
+      "setup": "Lina, a young designer, brings her sketchbook to your studio.",
       "dialogue": [
         [
-          "YOUNG DESIGNER",
+          "LINA",
           "I still have your first shirt. The print is nearly gone."
         ],
         [
@@ -2106,7 +2106,7 @@ export const story = {
           "That shirt paid our rent. I’ve been offered a commission, but I could make time to teach."
         ],
         [
-          "YOUNG DESIGNER",
+          "LINA",
           "Could you help pay for training? Or hire me to draw prints? I brought my sketchbook."
         ]
       ],
@@ -2119,7 +2119,7 @@ export const story = {
             "au": 1,
             "cr": 1
           },
-          "o": "Two designers start training with your financial support. You meet them each week to review their work.",
+          "o": "You fund two scholarships. Every Friday morning, you meet Lina and the other designer to go through their sketches.",
           "id": "forward.1",
           "finance": {
             "reason": "Scholarships and mentoring budget",
@@ -2132,7 +2132,7 @@ export const story = {
           "e": {
             "$": 2
           },
-          "o": "You take a paying client’s brief. There’s no room for mentoring this season.",
+          "o": "You take the commission. Lina leaves with her sketchbook and a promise to show you what she makes.",
           "id": "forward.2",
           "finance": {
             "reason": "Paid work contributed to available funds",
@@ -2145,7 +2145,7 @@ export const story = {
           "e": {
             "$": -2
           },
-          "o": "Three designers bring you their first sketches. You select two prints for the next collection.",
+          "o": "Three designers join your team, including Lina. You select two prints for the next collection.",
           "f": "commissioning_authority",
           "requires": {
             "min": {
@@ -2176,7 +2176,7 @@ export const story = {
           },
           "replace": [
             [
-              "YOUNG DESIGNER",
+              "LINA",
               "I kept one of your first tees. I’m trying to start my own label."
             ],
             [
@@ -2184,7 +2184,7 @@ export const story = {
               "Mine is on hold. I still have work, just not a collection every season."
             ],
             [
-              "YOUNG DESIGNER",
+              "LINA",
               "Would you have time to help someone like me?"
             ]
           ]
@@ -2196,8 +2196,8 @@ export const story = {
             ]
           },
           "prepend": [
-            "YOUNG DESIGNER",
-            "Your showroom gave us a way to meet buyers. But how do you decide who gets a rail?"
+            "LINA",
+            "You set up a showroom for small labels. How do you decide who gets a rack?"
           ]
         }
       ],
@@ -4424,11 +4424,11 @@ export const story = {
         ],
         [
           "ASSISTANT",
-          "Close enough for a fight. We could settle quietly today. Adding their name means reprinting the shirts."
+          "We can pay the illustrator privately today. Printing their name means a delay. One retailer will cancel if we’re late."
         ],
         [
           "YOU",
-          "Ten years ago, I was the one looking for my name on a Vauclair shirt."
+          "I remember checking every inch of that Vauclair shirt for my name."
         ]
       ],
       "choices": [
@@ -4440,10 +4440,10 @@ export const story = {
             "$": -1,
             "cr": 1
           },
-          "o": "You delay the launch to pay the illustrator and put their name on the printed shirts.",
+          "o": "You pay the illustrator and print their name on the shirts. The delay costs you the retailer’s $1,000 order.",
           "f": "shared_redress",
           "finance": {
-            "reason": "Artist payment and delay costs",
+            "reason": "Illustrator’s fee",
             "kind": "operations"
           }
         },
@@ -4452,12 +4452,12 @@ export const story = {
           "l": "Settle privately and launch on time",
           "tg": "reciprocity",
           "e": {
-            "$": -1
+            "$": 0
           },
-          "o": "You pay the illustrator privately. The shirts go on sale on time without the artist’s name.",
+          "o": "The retailer’s $1,000 order covers the private settlement. The shirts launch on time without the illustrator’s name.",
           "f": "quiet_redress",
           "finance": {
-            "reason": "Settlement payment",
+            "reason": "Order covers the settlement",
             "kind": "operations"
           }
         },
@@ -4469,10 +4469,10 @@ export const story = {
             "$": 1,
             "cr": -1
           },
-          "o": "You launch on time without paying the illustrator. Supporters of the artist share the original drawing online.",
+          "o": "You keep the order and launch without a settlement. The illustrator’s supporters share the original drawing online.",
           "f": "defend_graphic",
           "finance": {
-            "reason": "Net launch proceeds after legal consultation",
+            "reason": "Order after legal costs",
             "kind": "operations"
           }
         }
@@ -4519,32 +4519,32 @@ export const story = {
       "id": "access-rope",
       "role": "street",
       "year": 2020,
-      "title": "A first introduction",
-      "location": "Shared showroom",
-      "setup": "",
+      "title": "Lina’s first collection",
+      "location": "Your studio",
+      "setup": "Lina is back at your studio with samples from her first collection.",
       "dialogue": [
         [
-          "YOUNG DESIGNER",
-          "I can’t get a buyer to call me back."
+          "LINA",
+          "I’ve finished my first collection. I can’t get a buyer to call me back."
         ],
         [
           "YOU",
           "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
         ],
         [
-          "YOUNG DESIGNER",
+          "LINA",
           "One meeting would help. So would a place to hang the samples."
         ]
       ],
       "choices": [
         {
           "id": "access-rope.1",
-          "l": "Introduce her to Camille and explain how buyers choose",
+          "l": "Introduce Lina to Camille and explain how buyers choose",
           "tg": "auto",
           "e": {
             "cr": 1
           },
-          "o": "You explain how buyers choose their collections and introduce the designer to Camille.",
+          "o": "You explain how buyers choose their collections and introduce Lina to Camille.",
           "f": "individual_access",
           "finance": {
             "reason": "No incremental cash movement is modeled for this decision.",
@@ -4559,7 +4559,7 @@ export const story = {
             "$": -1,
             "cr": 1
           },
-          "o": "You and several designers split the rent on a space where the young designer can show her first collection.",
+          "o": "You split the rent with several designers so Lina can show her first collection.",
           "f": "collective_access",
           "finance": {
             "reason": "Shared space contribution",
@@ -4573,7 +4573,7 @@ export const story = {
           "e": {
             "$": 1
           },
-          "o": "You finish a paying client’s drawings. The young designer leaves without an introduction.",
+          "o": "You finish the drawings for your client. Lina leaves without an introduction.",
           "f": "own_focus",
           "finance": {
             "reason": "Funds from retained paid work",
@@ -4586,43 +4586,139 @@ export const story = {
       "variants": [
         {
           "when": {
+            "picked": [
+              "forward.1"
+            ],
             "flags": [
               "paused_label"
             ]
           },
           "replace": [
             [
-              "YOUNG DESIGNER",
-              "A buyer won’t return my email. Do you still know anyone from those years?"
+              "LINA",
+              "Remember those Friday mornings? I made the jacket we sketched together. I know your label’s on hold. Would a buyer still take your call?"
             ],
             [
               "YOU",
-              "I could call Camille or help rent a room for a show. I’d have to turn down a paying job."
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
             ],
             [
-              "YOUNG DESIGNER",
-              "Would you make an introduction, or help me find another route?"
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
             ]
           ]
         },
         {
           "when": {
+            "picked": [
+              "forward.1"
+            ],
             "max": {
               "cm": 3
             }
           },
           "replace": [
             [
-              "YOUNG DESIGNER",
-              "I’ve sent samples to six buyers. Nothing."
+              "LINA",
+              "Remember those Friday mornings? I made the jacket we sketched together. Six buyers have seen my samples. Nobody’s called back."
             ],
             [
               "YOU",
-              "I could call Camille or help rent a room for a show. I’d have to turn down a paying job."
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
             ],
             [
-              "YOUNG DESIGNER",
-              "That would be a start. What else can we do?"
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "forward.1"
+            ]
+          },
+          "replace": [
+            [
+              "LINA",
+              "Remember those Friday mornings? I made the jacket we sketched together. Now I need a buyer. I can’t get anyone to call me back."
+            ],
+            [
+              "YOU",
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
+            ],
+            [
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "forward.2"
+            ],
+            "flags": [
+              "paused_label"
+            ]
+          },
+          "replace": [
+            [
+              "LINA",
+              "You had that commission, so I found another mentor. Look, I finished the jacket. I know your label’s on hold. Would a buyer still take your call?"
+            ],
+            [
+              "YOU",
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
+            ],
+            [
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "forward.2"
+            ],
+            "max": {
+              "cm": 3
+            }
+          },
+          "replace": [
+            [
+              "LINA",
+              "You had that commission, so I found another mentor. Look, I finished the jacket. Six buyers have seen my samples. Nobody’s called back."
+            ],
+            [
+              "YOU",
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
+            ],
+            [
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
+            ]
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "forward.2"
+            ]
+          },
+          "replace": [
+            [
+              "LINA",
+              "You had that commission, so I found another mentor. Look, I finished the jacket. Now I need a buyer. I can’t get anyone to call me back."
+            ],
+            [
+              "YOU",
+              "I can call Camille or split the rent on a room with you. Either way, I’d have to pass up a paying job."
+            ],
+            [
+              "LINA",
+              "One meeting would help. So would a place to hang the samples."
             ]
           ]
         }

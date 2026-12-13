@@ -35,7 +35,7 @@ export function houseChallenge(s){
  const changes={
   'h-collab':f.joint_mandate?'The board cleared a permanent deal. How long do you want to work together?':f.board_veto?'You kept final approval at Vauclair. Will you offer a single collection on those terms?':f.review_commissioned?'You can negotiate one season. Are the founder’s terms worth signing?':'The board rejected shared control. Is a one-season deal still worth making?',
   'h-bomber':f.shared_outlet_identity?(has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Discount stores sell your logo and the workshop is stretched. Can a $30,000 jacket still feel exclusive?':'Two retailers are ordering less because your logo appears on discount clothes. Can a $30,000 jacket restore their confidence?'):has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Two collections use the same machines. Can the workshop still give a $30,000 jacket the finish clients expect?':'',
-  'h-board-review':'The workshop wants training and a seat at design reviews before it backs the streetwear designer. Will Marketing back him too?',
+  'h-board-review':'Nora’s vote is essential to interview the streetwear designer. André worries about regular clients. Colette wants time to train her team.',
   'h-coalition':'You can offer one season yourself. Should both labels have an equal say if the partnership lasts?',
   'h-workshop':f.codes_lock?'You promised the workshop a say over the cut. Should the cutters decide alone or with the director?':'',
   'h-codes':has(s,'h-sweatshirt.3')?'Your new apprentices can reproduce the old shoulder in a different cut. How much freedom will you give the director?':'',
@@ -142,17 +142,17 @@ export function streetMemory(s){
   case 'stake':
    if(f.rafi_partner&&f.rights_ringfenced)return ['Keep the tour line separate','Rafi kept his half of the tour designs. You can sell a stake in the label without selling his work.'];
    if(f.rights_ringfenced)return ['An exception in writing','You kept the shared designs out of the sale. How much of the business would you sell?'];break;
-  case 'forward':if(f.sold)return ['A promise you can keep','The new board controls hiring. Can you pay for training or do you need the commission?'];if(f.advance&&s.finance.advanceDue)return ['A deadline set by the distributor','The distributor has first claim on future sales and wants a release date. How much time can you set aside for someone else?'];if(f.self_funded)return ['Working from sales','You turned down the investors. How much can you spare for a new designer while you fund your own collection?'];break;
-  case 'access-rope':if(f.showroom_gatekeeping)return ['No space in the showroom','You gave priority to labels that brought buyers. This designer has no buyers yet. What can you offer now?'];break;
+  case 'forward':if(f.sold)return ['A promise you can keep','The new board controls hiring. Can you pay for training or do you need the commission?'];if(f.advance&&s.finance.advanceDue)return ['A deadline set by the distributor','The distributor has first claim on future sales and wants a release date. How much time can you set aside for someone else?'];if(f.self_funded)return ['Working from sales','You turned down the investors. Can you help Lina while you fund your next collection?'];break;
+  case 'access-rope':if(f.showroom_gatekeeping)return ['No space in the showroom','You gave priority to labels that brought buyers. Lina has no buyers yet. What can you offer her now?'];break;
  }
  return null;
 }
 
 
 const last={
- 'access-rope.1':['doors','A buyer calls back','The young designer shows a visitor the jacket she made.','Camille calls after the fitting. “Does she make anything else in that cut?” You give her the designer’s number so they can discuss the collection directly.'],
- 'access-rope.2':['doors','A place to show her collection','Designers pin sketches to the wall above a shared cutting table.','You help the young designer rent a space for a group show. By Friday, more designers have applied than the room can fit. She asks you, “How do we decide who gets to show their work?”'],
- 'access-rope.3':['doors','A show across town','The designer leaves with her portfolio as you return to a commission.','You finish the drawings for your paying client. A month later, you spot the young designer’s jacket in a photo from a local show. She found another way to get her work seen.'],
+ 'access-rope.1':['doors','A buyer calls back','Lina shows a visitor the jacket she made.','Camille calls after the fitting. “Does Lina make anything else in that cut?” You give her Lina’s number.'],
+ 'access-rope.2':['doors','A place to show her collection','Designers pin sketches to the wall above a shared cutting table.','You help Lina rent a space for a group show. By Friday, more designers have applied than the room can fit. She asks you, “How do we decide who gets to show their work?”'],
+ 'access-rope.3':['doors','A show across town','Lina leaves with her portfolio as you return to a commission.','You finish the drawings for your paying client. A month later, you spot Lina’s jacket in a photo from a local show. She found another way to get her work seen.'],
  'reverse-rope.1':['portrait','The illustrator’s name on every shirt','You and the artist check a new tag beside the screen press.','The illustrator checks the spelling of their name on the first tag. A shop owner sees the credit and calls the illustrator to commission a new drawing.'],
  'reverse-rope.2':['portrait','A fee without a credit','An agreement changes hands across a desk beside the disputed portrait.','You pay the illustrator on Friday. On Saturday a customer asks who drew the face on the shirt. The shop assistant turns the tag over twice. Only your label’s name is there.'],
  'reverse-rope.3':['portrait','The illustrator goes public','The illustrator watches people photograph the display of printed shirts.','The illustrator posts a photo of the original sketch beside your shirt. A shop that stocks the shirt calls you. “Who did you hire to draw this?”'],
@@ -174,7 +174,7 @@ export function coda(s,mode){
  const opening=mode?'':'<img class="then-print" src="'+OPENING_ART[first]+'" alt="'+caption+'">';
  const closing=picture(group,Number(id.split('.')[1])-1,alt,mode);
  const frame=(year,img,copy)=>'<figure>'+img+'<figcaption><b>'+year+'</b> '+copy+'</figcaption></figure>';
- return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,(s.flags.cd?line.replace('your label’s name','Vauclair’s name'):line)+(after?' '+after:''))+'</section>';
+ return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,(s.flags.cd?line.replace('your label’s name','Vauclair’s name').replace('You pay the illustrator','Vauclair pays the illustrator'):line)+(after?' '+after:''))+'</section>';
 }
 export function people(s){
  const f=s.flags,r=s.resources,did=k=>has(s,k);
@@ -320,7 +320,7 @@ export function bothSides(s,other){
 function followUp(s,id){
  const f=s.flags;
  if(id==='access-rope.1'){
-  if(f.local_invest)return 'The apprentice Luc trained helps the young designer make a sample for the meeting.';
+  if(f.local_invest)return 'Luc’s apprentice helps Lina finish the next sample.';
   if(f.rafi_partner)return 'Rafi asks to try on her jacket for his next tour.';
   if(f.maya_departed)return 'You almost call Maya for help. Since she left the label, you’ve had to find other contacts.';
   if(has(s,'paris.1'))return 'You remember getting a runway slot in Paris because another label dropped out.';
@@ -332,7 +332,7 @@ function followUp(s,id){
   if(f.local_invest)return 'Luc’s apprentice offers to help the designers get ready for the show.';
  }
  if(id==='access-rope.3'&&f.maya_departed)return 'Maya shares the photo of the jacket with her followers.';
- if(id==='access-rope.3'&&has(s,'forward.1'))return 'One of the designers whose training you paid for organized the show.';
+ if(id==='access-rope.3'&&has(s,'forward.1'))return 'The other designer you mentored organized the show.';
  if(f.shared_showroom)return 'You remember how many designers had to wait for a place in your own showroom.';
  return '';
 }

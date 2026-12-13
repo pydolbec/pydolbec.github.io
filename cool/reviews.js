@@ -60,12 +60,12 @@ export function finalDecision(s){
  const where=f.cd?'Vauclair’s':'your label’s';
  const first=did('copy.1')?'In 2010 you posted two photos to defend your print.':did('copy.2')?'In 2010 you paid a lawyer to defend your print.':'In 2010 you answered Vauclair with a new print.';
  const action={
-  'reverse-rope.1':first+' Ten years later you delayed '+where+' launch to pay and credit the illustrator.',
-  'reverse-rope.2':first+' This time you paid privately. Only '+where+' name went on the shirts.',
+  'reverse-rope.1':first+(f.cd?' You delayed Vauclair’s launch to credit the illustrator and gave up your bonus.':' You paid the illustrator. The delay to print their name cost you an order.'),
+  'reverse-rope.2':first+(f.cd?' Vauclair settled privately. You kept the bonus. Only Vauclair’s name went on the shirts.':' The order covered the private settlement. Only your label’s name went on the shirts.'),
   'reverse-rope.3':first+' You launched '+where+' shirt without settling. This time the illustrator’s supporters shared the pictures.',
-  'access-rope.1':f.showroom_gatekeeping?'You reserved the racks for established labels, then introduced a newcomer to Camille.':'You once needed a buyer to take your call. This time you introduced a new designer to Camille.',
-  'access-rope.2':f.showroom_gatekeeping?'Your sales rule kept newcomers off the racks. You helped pay for a show of their own.':'Once you needed a place to show your clothes. You split the rent so a new designer could show hers.',
-  'access-rope.3':f.showroom_gatekeeping?'You reserved the racks for proven sellers. When a newcomer asked for help, you chose a paying job.':'Years ago you waited for a buyer to call. You took the commission and left another designer waiting.'
+  'access-rope.1':f.showroom_gatekeeping?'You reserved the racks for established labels, then introduced Lina to Camille.':'You once needed a buyer to take your call. This time you introduced Lina to Camille.',
+  'access-rope.2':f.showroom_gatekeeping?'Your sales rule kept newcomers off the racks. You helped Lina rent a room for a show.':'Once you needed a place to show your clothes. You split the rent so Lina could show hers.',
+  'access-rope.3':f.showroom_gatekeeping?'You reserved the racks for proven sellers. When Lina asked for help, you chose a paying job.':'Years ago you waited for a buyer to call. You took the commission and left Lina waiting.'
  }[id];
  if(f.cd){
   const kept=did('heritage.1'),tried=s.history.some(h=>h.scene==='heritage'&&h.effects.au>0);

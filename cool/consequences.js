@@ -148,7 +148,7 @@ couture:[
 'You left the decision with the people who issue invitations.|The Paris committee still decides when you can show.'],
 collab:[
 'The deal covers six pieces for a single season.|Vauclair decides whether to invite you back.',
-'The house trusts that your audience will buy a permanent line.|Both names will stay on the clothes after the first season.',
+'Your street following is strong enough for Vauclair to count on repeat orders.|Both names will stay on the clothes after the first season.',
 'You kept the collection out of the house.|Vauclair’s customers will see the other label’s work in its shops.',
 'Your distributor controls outside sales under the production agreement.|You’ll need fresh permission to sell through Vauclair next season.'],
 'outside-deal':[
@@ -202,7 +202,7 @@ forward:[
 'Choosing by sales makes the rent easier to cover.|New designers need a sales record before they can get a rack.',
 'A draw takes the choice out of the founders’ hands.|Lesser-known labels have the same chance of getting a rack as the best sellers.'],
 'reverse-rope':[
-'Changing the print takes time and gives the artist a public credit.|A customer who likes the drawing can now find the artist and commission work directly.',
+'The retailer needed the shirts before the new print run could be ready.|A customer who likes the drawing can now find the artist and commission work directly.',
 'The private payment settles the fee alone.|The launch stays on schedule and the illustrator remains unnamed.',
 'The legal review allowed the launch without an agreement.|Customers can now compare the artist’s drawing with your print.'],
 'access-rope':[
@@ -248,6 +248,7 @@ export function consequence(s,h){
   };
   why=h.carry.items.map(item=>reasons[item.label]||item.text).join(' ');
  }
+ if(h.scene==='reverse-rope'&&f.cd)why=h.choice==='reverse-rope.1'?'Vauclair covers the reprint and the fee. Your bonus depended on meeting the delivery date.':'Vauclair keeps the sales revenue and covers its own costs. Your studio receives your bonus for meeting the deadline.';
  return {why,impact};
 }
 

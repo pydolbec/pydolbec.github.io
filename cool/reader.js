@@ -11,7 +11,7 @@ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 
 export function background(s,other,text){
  const sc=story.scenes[s.current],market=s.market.at(-1);
- const setup=sc.id==='reverse-rope'?(s.flags.cd?'As Vauclair’s menswear director, you approved the shirt the illustrator is challenging.':'The illustrator’s claim concerns a shirt from your own label.'):
+ const setup=sc.id==='reverse-rope'?(s.flags.cd?'As Vauclair’s menswear director, you approved the disputed shirt. Vauclair pays any settlement and keeps the sales revenue. Only your on-time bonus goes to your studio.':'The retailer expects a delivery from your own label today. A new print run means losing the order. The illustrator will accept a $1,000 fee with or without a public credit.'):
   sc.id==='post'&&s.history.some(h=>h.choice==='night.2')?'Rafi posted a photo of your hoodie. Orders are pouring in.':sc.setup;
  const previous=echo(s,other,text).replace('<details>','<details open>');
  return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. Vauclair’s board must approve adding the streetwear designer to the shortlist. The final appointment is yours.':setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';

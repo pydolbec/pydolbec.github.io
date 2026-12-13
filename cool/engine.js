@@ -32,6 +32,14 @@ const OTS = (() => {
  function choices(story,s){
   const cs=story.scenes[s.current].choices;
   return cs.filter(c=>!c.fallback&&(!c.visibleWhen||matches(s,c.visibleWhen))).map(c=>{
+   // The house pays expenses and keeps the orders. Only pay earned by the director enters the studio.
+   if(s.current==='reverse-rope'&&s.flags.cd){
+    const delay=c.id==='reverse-rope.1';
+    const o=delay?'The illustrator’s name goes on Vauclair’s shirts. The house pays the fee. The delay costs Vauclair the order and you the bonus.':
+     c.id==='reverse-rope.2'?'Vauclair settles privately. The artist’s name stays off Vauclair’s shirts. You ship on time and put your $1,000 bonus into the studio.':
+     'Vauclair’s shirts ship on time without a settlement. You earn the $1,000 bonus. Supporters share the original drawing online.';
+    c={...c,o,e:{...c.e,$:delay?0:1},finance:{kind:'contribution',reason:'On-time launch bonus'}};
+   }
    const reasons=[];if(s.role==='street'&&s.resources.$+(c.e.$||0)<0)reasons.push('You don’t have enough money for this.');
    if(c.requires&&!matches(s,c.requires))reasons.push((s.role==='house'&&lockReason(s,c.id))||c.reason||'You need their agreement first.');
    return {...c,...(s.role==='house'?terms(s,c.id):null),available:!reasons.length,unavailableReason:reasons.join(' ')};
@@ -110,7 +118,9 @@ const OTS = (() => {
    if(carry)carry.after=Math.max(0,Math.min(story.max,carry.before+e[carry.key]));
    if(reaction&&(sc.id==='h-coalition'||sc.id==='h-board-review')){
     const v=boardVotes(s);
-    outcome+=(v.marketing?' Marketing voted yes, but it needed a second vote from Strategy or the Workshop.':' Marketing voted no. Its support was required even if the other two directors agreed.');
+    if(!v.marketing&&v.strategy&&v.atelier){
+     outcome='André and Colette voted yes. Nora voted no. Without Marketing’s support, the proposal fails. '+(sc.id==='h-board-review'?'Only the workshop veteran and couture designer remain.':'You can still offer one season. Nora won’t conduct a study.');
+    }else outcome+=v.marketing?' Marketing voted yes, but neither André nor Colette backed Nora.':' Marketing voted no. Nora’s support was required.';
    }
   }
   if(s.role==='house'&&c.memory){for(const group of c.memory){const v=group.find(v=>matches(s,v.when));if(v)outcome+=' '+v.text;}}
@@ -211,6 +221,8 @@ const OTS = (() => {
   "A beautiful museum": "Visitors queue to see a retrospective of Vauclair’s extraordinary coats. In the workroom, the next collection is beautifully made. Across the city, young shoppers wait for a different label. Marketing brings another weak demand forecast to the board. The craft survives, but its audience has narrowed.",
   "Faded house": "The flagship opens to a quiet morning. The archive remains full of remarkable work, but the next collection struggles to find buyers. Finance and the workshop meet to decide what can be sustained. The house must find a reason for customers to return."
 };
+  if(title==='Inside the house'&&s.history.some(h=>h.choice==='heritage.1'))
+   epilogues[title]='You kept the signature shoulder for your first collection. When you ask to try a new cut next season, the workshop director hands you the same pattern. “Our clients will expect this one.”';
   const result={title,position,epilogue:epilogues[title],changes,resources:{...r},market:s.market.at(-1).event};
   return s.role==='house'?houseEnding(result,s):result;
  }
