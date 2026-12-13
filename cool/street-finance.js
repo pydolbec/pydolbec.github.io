@@ -217,9 +217,40 @@ export function turnText(s,h){
 }
 
 // Keep the underlying point totals for the debrief. The labels reflect current audiences.
-export function audience(s){
- const {cr,cm}=s.resources;
- const street=cr>=9?'Influential':cr>=6?'Established':cr>=5?'Growing':'Emerging';
- const fashion=cm>=9?'In demand':cm>=6?'Recognized':cm>=4?'Getting noticed':'Overlooked';
- return '<span class="following"><b>Street</b> <em>'+street+'</em></span><span class="following"><b>Fashion</b> <em>'+fashion+'</em></span>';
+
+const audiences=[['cr','Streetwear','Skaters, musicians and the shops that stock your clothes.'],['cm','Fashion','The buyers, critics and fashion houses who notice your work.']];
+const standing=(key,n)=>key==='cr'
+ ? n>=9?'Influential':n>=6?'Established':n>=5?'Growing':'Emerging'
+ : n>=9?'In demand':n>=6?'Recognized':n>=4?'Getting noticed':'Overlooked';
+
+// Measure the net shift, including delayed consequences and caps, by replaying each choice.
+export function audienceHistory(s){
+ const then=OTS.init(story,'street',s.name);
+ return s.history.map(h=>{
+  const {cr,cm}=then.resources;
+  OTS.choose(story,then,h.choice);
+  return {year:h.year,label:recordedAction(s,h),cr:then.resources.cr-cr,cm:then.resources.cm-cm};
+ });
+}
+function fanBar(key,label,n,d){
+ const status=standing(key,n),arrow=d>0?'↑':d<0?'↓':'';
+ const movement=d>0?'rose':d<0?'fell':'held steady';
+ return '<span class="gauge fan-gauge" title="'+label+' · '+status+'. Open to see what changed." aria-label="'+label+' · '+status+' · recognition '+movement+'"><span><b>'+label+(arrow?' <span class="shift '+(d>0?'up':'down')+'">'+arrow+'</span>':'')+'</b><em>'+status+'</em></span><i aria-hidden="true"><i style="width:'+n/story.max*100+'%"></i></i></span>';
+}
+export function audience(s,interactive=false){
+ const last=audienceHistory(s).at(-1);
+ const bars=audiences.map(([key,label])=>fanBar(key,label,s.resources[key],last?.[key])).join('');
+ return interactive?'<button type="button" class="fan-button" aria-haspopup="dialog">'+bars+'<span class="fan-open" aria-hidden="true">›</span></button>':bars;
+}
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+export function audienceDetail(s){
+ const history=audienceHistory(s).reverse();
+ return '<div class="audience-view"><p>At the gold mark, that audience recognizes your label. You can earn recognition in either world or both. Arrows show the latest changes, including delayed effects of earlier decisions.</p>'+
+ audiences.map(([key,label,who])=>{
+  const steps=history.filter(h=>h[key]);
+  const line=h=>'<li><span class="'+(h[key]>0?'rising':'falling')+'">'+(h[key]>0?'↑ Grew':'↓ Fell')+'</span> <b>'+h.year+'</b> · '+safe(h.label)+'</li>';
+  return '<section><div class="audience-level">'+fanBar(key,label,s.resources[key],history[0]?.[key])+'</div><p>'+who+'</p>'+
+   (steps.length?'<ol>'+steps.slice(0,2).map(line).join('')+'</ol>':'<p>No change since you started.</p>')+
+   (steps.length>2?'<details><summary>Earlier changes</summary><ol>'+steps.slice(2).map(line).join('')+'</ol></details>':'')+'</section>';
+ }).join('')+'</div>';
 }

@@ -231,3 +231,205 @@ body[data-role=street]:has(.more-page:not([hidden])) #house-pulse{display:none}
  #main .last-page .decade-pair figcaption{font-size:1rem;line-height:1.18}
  #main .last-page .decade-pair h2{font-size:1.35rem}
 }
+
+/* A director's bar describes opinions, without the target marker used for the house goals. */
+body[data-role=house] .mast {gap:10px}
+body[data-role=house] .mast nav.toolbar{gap:5px}
+body[data-role=house] .mast .toolbar button{padding-inline:7px;white-space:nowrap}
+body[data-role=house] .mast .toolbar #board:not([hidden]){
+ order:-1;gap:clamp(10px,1vw,18px);padding:5px 10px;min-height:40px;
+ border-color:#9b8257;color:#fff2d8;background:#102b27;line-height:1.1;text-align:left
+}
+body[data-role=house] .mast .toolbar #board:is(:hover,:focus-visible){background:#254b42;border-color:#ffd28b}
+.board-label,.board-open,.fan-open{color:#ffdb9f}
+.board-label{font:700 15px/1.02 system-ui}
+.board-label span{display:block;font-weight:500;font-size:14px}
+.board-open,.fan-open{font:650 22px/1 system-ui}
+.director-meter{display:flex;align-items:center;gap:7px}
+#board .portrait{width:32px;box-shadow:0 0 0 1px #edc085}
+.director-track{display:grid;gap:5px;min-width:clamp(94px,7.4vw,123px)}
+.director-track>span:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font:600 15px/1 system-ui}
+.director-track b{font-weight:650}
+.support-count{font:550 14px/1 system-ui;font-variant-numeric:tabular-nums;color:#ffdda6}
+.sentiment{height:6px;display:flex;gap:1px;overflow:hidden;background:#ffffff33;border-radius:2px}
+[data-voice=Supportive]{--tone:#8ddac0}
+[data-voice=Neutral]{--tone:#adb6bc}
+[data-voice=Concerned]{--tone:#f9bf5b}
+[data-voice=Opposed]{--tone:#ec806d}
+.sentiment i{display:block;background:var(--tone)}
+#dialog .support-view h3{font:700 1.55rem/1.13 Georgia,serif;margin:8px 0}
+#dialog .director-notes{display:flex;align-items:flex-start;gap:18px;border-top:1px solid #b99866;padding:14px 0 12px}
+#dialog .director-notes>div{min-width:0;flex:1}
+#dialog .director-notes h4{font:750 1.12rem/1.2 system-ui;color:#154639;margin:0}
+#dialog .director-notes .sentiment{background:#173b34;gap:2px;height:9px;margin:9px 0;box-shadow:0 0 0 1px #183b3152}
+#dialog .voice-key{display:flex;gap:5px 18px;flex-wrap:wrap}
+#dialog [data-voice]:not(i){font:550 1rem/1.25 system-ui}
+#dialog [data-voice]:not(i)::before{content:'';display:inline-block;width:.68em;height:.68em;margin-right:5px;border:1px solid #4a381e60;border-radius:2px;background:var(--tone)}
+#dialog .director-notes p{font-size:1.08rem;line-height:1.27}
+#dialog .director-notes p b{display:block;font:650 .98rem/1.35 system-ui;color:#74410f}
+#dialog :is(.director-notes,.audience-view) details{padding:0;margin:5px 0;border:none;background:none}
+#dialog :is(.director-notes,.audience-view) summary{color:#164b40;font:700 1rem/1.3 system-ui;cursor:pointer}
+#dialog :is(.director-notes,.audience-view) ol{list-style:none;padding:0;margin:6px 0}
+#dialog :is(.director-notes,.audience-view) li{font:1.08rem/1.35 Georgia,serif;margin:8px 0}
+#dialog .director-notes li>b{font:650 1rem/1.2 system-ui}
+#dialog .director-notes li{border-top:1px solid #bda581;padding:8px 0 0}
+/* The Streetwear tracks share the scales and gold markers of Vauclair. */
+body[data-role=street] .mast #house-pulse:not([hidden]){padding:0}
+.mast #house-pulse .fan-button{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#102b27;color:#fff2d8;padding:6px 11px 8px;border:1px solid #9b8257;border-radius:4px;box-shadow:none;text-align:left;min-height:39px;transform:none;text-transform:none;letter-spacing:0}
+.mast #house-pulse .fan-button:after{display:none}
+.mast #house-pulse .fan-button:is(:hover,:focus-visible){background:#254b42;border-color:#ffd28b}
+.fan-gauge{width:clamp(206px,16vw,248px);gap:6px}
+.fan-gauge b{white-space:nowrap}
+.shift{font:850 1em/1 system-ui}
+.shift.up{color:#95e8c9}
+.shift.down{color:#ffad91}
+.fan-gauge em{display:inline;white-space:nowrap}
+#dialog .street-audiences,#dialog .audience-level{display:flex;gap:14px;flex-wrap:wrap;padding:12px;background:#173e36;color:#fff2d8;border-radius:3px}
+#dialog .fan-gauge{flex:1 1 205px;gap:7px;font-size:1.06rem}
+#dialog .fan-gauge em{color:#ffda9e}
+#dialog .audience-view p{font:1.12rem/1.3 Georgia,serif;margin:8px 0}
+#dialog .audience-view section{margin:18px 0}
+#dialog .audience-view :is(.rising,.falling){font:700 .98rem/1.2 system-ui;color:#165841;margin-right:5px}
+#dialog .audience-view .falling{color:#893c27}
+#dialog .audience-view .audience-level .fan-gauge{max-width:none;width:100%}
+@media(max-width:1630px){
+ body[data-role=house] .mast header>strong{font-size:1.48rem;padding-inline:7px}
+ body[data-role=house] .mast #house-pulse{gap:14px;padding-inline:9px}
+ body[data-role=house] .mast .gauge{width:clamp(152px,12.5vw,184px)}
+ body[data-role=house] .mast .toolbar #board:not([hidden]){gap:10px;padding-inline:7px}
+ body[data-role=house] .mast .toolbar button{padding-inline:5px}
+}
+@media(max-width:1430px){
+ body[data-role=house] .mast header>strong{display:none}
+ body[data-role=house] .mast #house-pulse{flex:1;justify-content:space-evenly}
+ body[data-role=house] .mast .gauge{flex:1}
+ body[data-role=street] .mast header>strong{font-size:1.45rem}
+}
+@media(max-width:1230px){
+ body[data-role=house] .mast .gauge em{display:none}
+ body[data-role=house] .mast .gauge{width:102px}
+ body[data-role=street] .mast header>strong{display:none}
+ body[data-role=street] .mast header{gap:12px}
+}
+@media(max-width:1055px){
+ #board .portrait{display:none}
+ body[data-role=house] .mast{gap:6px}
+ body[data-role=house] .mast nav.toolbar{gap:2px}
+ body[data-role=house] .mast .toolbar #board:not([hidden]){gap:9px;padding:4px 6px}
+ .director-track{min-width:89px}
+ .director-track>span:first-child{font-size:14px}
+ .support-count{font-size:13px}
+ .board-open{display:none}
+ body[data-role=house] .mast #house-pulse{gap:10px;padding-inline:0}
+}
+@media(max-width:910px){
+ body[data-role=house] .mast .toolbar button{font-size:14px;padding-inline:4px}
+ body[data-role=house] .mast .gauge{width:95px;font-size:14px}
+ .director-track{min-width:82px}
+ .director-track>span:first-child{gap:3px}
+ .mast #house-pulse .fan-button{gap:11px;padding:3px 8px 6px}
+ .fan-gauge{width:186px;font-size:15px}
+ .fan-gauge em{font-size:14px}
+}
+@media(max-width:801px){
+ .director-track{min-width:54px}
+ .support-count{display:none}
+ .mast .fan-gauge{width:135px}
+ .mast .fan-gauge em{display:none}
+ body[data-role=house] .mast .toolbar #board:not([hidden]){gap:7px}
+}
+@media(max-width:700px) and (orientation:landscape){
+ body[data-role=house] .mast{flex-wrap:nowrap;gap:4px}
+ body[data-role=house] .mast header{flex:1}
+ body[data-role=house] .mast .toolbar button{padding-inline:3px}
+ .board-label,.board-label span{font-size:13px}
+ body[data-role=house] .mast .gauge{width:83px}
+ .director-track{min-width:48px}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:540px){
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast{display:grid;grid-template-columns:1fr auto auto auto;gap:1px 4px;padding:2px 7px}
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast nav.toolbar{display:contents}
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast header{grid-row:1;min-width:0}
+ body[data-role=house]:not(:has(.more-page:not([hidden]))) .mast #board{grid-column:1/-1;grid-row:2;min-height:37px;justify-content:space-between;padding:2px 6px}
+ body[data-role=house] .mast .gauge{width:auto;gap:3px;font-size:13px}
+ body[data-role=house] .mast .toolbar button{font-size:13px;padding-inline:1px;min-height:34px}
+ .director-track{min-width:0;flex:1}
+ .director-meter{flex:1}
+ .support-count{display:inline}
+ .board-label span{font-size:13px}
+ .mast .fan-gauge{width:clamp(100px,29vw,158px);font-size:14px}
+ body[data-role=street] .mast .budget-head strong{font-size:1.06rem}
+ .mast #house-pulse .fan-button{gap:10px;padding:2px 6px 5px;min-height:35px}
+ #dialog .director-notes{gap:9px}
+ #dialog .director-notes .portrait{width:38px}
+ #dialog .voice-key{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #dialog [data-voice]:not(i){font-size:.91rem}
+}
+@media(max-width:365px){
+ .support-count,.fan-open{display:none}
+ body[data-role=house] .mast .gauge{font-size:12px}
+ body[data-role=house] .mast #house-pulse{gap:5px}
+ body[data-role=house] .mast .toolbar button{font-size:12px}
+}
+body:has(.more-page:not([hidden])) #board :is(.director-meter,.board-label span,.board-open){display:none}
+body:has(.more-page:not([hidden])) #board{order:initial!important}
+@media(max-width:1200px){
+ body[data-role=house]:has(.more-page:not([hidden])) .mast header{display:none}
+ body[data-role=house]:has(.more-page:not([hidden])) .mast nav.toolbar{display:flex;width:100%;justify-content:space-between}
+}
+
+@media(min-width:761px) and (max-width:960px){
+ body:is([data-role=house],[data-role=street]):not(:has(.more-page:not([hidden]))) .mast{flex-wrap:nowrap;gap:6px;padding-block:2px}
+ body:is([data-role=house],[data-role=street]) .mast header{flex:1}
+ body:is([data-role=house],[data-role=street]) .mast nav.toolbar{width:auto}
+}
+@media(max-width:760px){
+ body[data-role=street] .mast header{flex-wrap:nowrap;gap:5px}
+ body[data-role=street] .mast .budget-head strong{white-space:nowrap}
+}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-role=street] .mast #house-pulse:not([hidden]){flex:1;min-width:0}
+ .mast #house-pulse .fan-button{width:100%;gap:8px}
+ .mast .fan-gauge{flex:1;min-width:0}
+ body[data-role=street] .mast nav.toolbar{width:100%;justify-content:space-around}
+}
+@media(max-width:362px){
+ .mast .fan-gauge{font-size:13px}
+ body[data-role=street] .mast .budget-head strong{font-size:.95rem}
+}
+@media (max-height:540px) and (orientation:landscape){
+ .mast #house-pulse .fan-button{min-height:37px;padding:2px 6px 5px}
+ body[data-role=house] .mast .toolbar #board:not([hidden]){min-height:38px;padding-block:2px}
+}
+@media (max-width:635px) and (orientation:landscape){
+ body[data-role=house] .mast .toolbar button{font-size:13px;padding-inline:2px}
+ body[data-role=house] .mast .gauge{width:73px;font-size:13px}
+ body[data-role=house] .mast #house-pulse{gap:6px}
+ body[data-role=house] .mast .toolbar #board:not([hidden]){gap:6px;padding-inline:3px}
+ .director-track{min-width:39px}
+ .director-track>span:first-child{font-size:13px}
+ .board-label span{display:none}
+ .mast .fan-gauge{width:106px}
+}
+
+#dialog .director-notes h4{display:flex;align-items:center;gap:10px;margin-bottom:13px;line-height:1.25}
+#dialog .director-notes h4 small{display:block;font:600 .96rem/1.3 system-ui;color:#513620}
+#dialog .director-notes h4 .portrait{width:44px}
+#dialog .director-notes>div{min-width:0}
+#dialog .director-notes p{margin:12px 0}
+#dialog .director-notes .voice-key{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:325px}
+@media(min-width:900px){
+ #dialog:has(.support-view){width:min(1050px,94vw);max-width:94vw}
+ #dialog .director-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+ #dialog .director-notes h4{font-size:1.07rem}
+ #dialog .director-notes h4 .portrait{width:46px}
+ #dialog .director-notes p{margin:17px 0 12px}
+ #dialog .director-notes .voice-key{margin-top:15px}
+}
+@media(max-width:1000px){
+ #dialog .director-notes .voice-key [data-voice]{font-size:.9rem}
+}
+@media(max-width:360px){
+ #dialog .director-notes .voice-key{gap:5px;grid-template-columns:auto auto}
+ #dialog .director-notes .voice-key [data-voice]{font-size:.85rem}
+}

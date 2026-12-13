@@ -1,10 +1,10 @@
 import {boardCard} from './presence.js';
-import {boardBook} from './board.js';
+import {boardBook,boardHeader} from './board.js';
 import {feedback,receiptDetail} from './aftermath.js';
 import {review,period,completed,pastReview} from './reviews.js';
-import {audience} from './street-finance.js';
+import {audience,audienceDetail} from './street-finance.js';
 import {gauges,mandate} from './chair.js';
-import {head,hearing} from './directors.js';
+import {hearing} from './directors.js';
 import {page,background,fitScene,readingPosition,restorePosition} from './reader.js';
 import {houseChallenge,houseReceipt,interlude,streetAfter,bothSides,echo,coda,relationships,rewind,compare,closingStory} from './voices.js';
 import {money,signedMoney,streetChoices,receipt,retrospective,obligations,lines,recordedAction,outcome,turnText} from './street-finance.js';
@@ -75,8 +75,8 @@ function sync(){
  document.getElementById('budget-head').hidden=!state||house;
  const pulse=document.getElementById('house-pulse');
  pulse.hidden=!state;
- pulse.innerHTML=house?gauges(state):state?audience(state):'';
- document.getElementById('board').innerHTML=house&&!textMode?'<span class="board-faces">'+[0,1,2].map(head).join('')+'</span>Board':'Board';
+ pulse.innerHTML=house?gauges(state):state?audience(state,true):'';
+ document.getElementById('board').innerHTML=house?boardHeader(state,textMode):'Board';
  document.getElementById('home').hidden=!state;document.getElementById('home').textContent=branch?'Leave replay':'Menu';document.getElementById('journal').hidden=!state;
  document.getElementById('reading').setAttribute('aria-pressed',String(textMode));document.getElementById('reading').textContent=textMode?'Comic view':'Text view';document.getElementById('save-status').hidden=!storage.sessionOnly;document.getElementById('journal').textContent='Journal';
  if(state){document.getElementById('budget-label').textContent=state.role==='house'?'Cultural relevance':'Budget';document.getElementById('budget-value').textContent=state.role==='house'?(phase==='ending'?(state.resources.co<6?'No longer cool':'Culturally relevant'):houseStanding(state.resources).label):money(state.resources.$)}
@@ -121,7 +121,10 @@ document.getElementById('map-recap').addEventListener('click',()=>recap(main.que
 document.getElementById('map-back').addEventListener('click',()=>main.querySelector('.ending-lead [data-section=last]').click());
 function boardState(){return state?.role==='house'?state:saved('house')?.state}
 function openBoard(view){openDialog('Vauclair board',boardBook(boardState(),textMode,view))}
-document.getElementById('board').addEventListener('click',()=>openBoard());
+document.getElementById('house-pulse').addEventListener('click',e=>{
+ if(state?.role==='street'&&e.target.closest('.fan-button'))openDialog('Your audiences',audienceDetail(state));
+});
+document.getElementById('board').addEventListener('click',()=>openBoard(state.history.length?'support':'guide'));
 function journal(){const canFork=state.finished&&!branch;openDialog('Decision journal',`<p>${esc(state.name)} · ${state.history.length} scene${state.history.length===1?'':'s'} · ${state.role==='house'?'<span class="journal-gauges">'+gauges(state)+'</span>':money(state.resources.$)+' available</p><p class="street-audiences">'+audience(state)}</p>${canFork?'<p>Choose a starting point. The original stays saved. Your replay lasts until you leave it or reload.</p>':''}${state.role==='house'?'<button class="journal-board" data-board-record="1">View board</button>':''}${obligations(state)}${completed(state).length?'<div class="journal-buttons">Reviews '+completed(state).map((name,i)=>'<button data-archive="'+i+'">'+name+'</button>').join('')+'</div><div class="journal-reviews" aria-live="polite"></div>':''}${state.history.length?state.history.map(h=>`<article class="journal-entry"><div class="eyebrow">${h.year} · ${esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)}</div><h3>${h.transition?"Story event":"Decision"} · ${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.finance?`<p class="journal-balance">${signedMoney(h.finance.after-h.finance.before)} · ${money(h.finance.after)} remaining</p>${lines(h)}`:''}${canFork&&!h.transition?'<button data-fork="'+state.history.indexOf(h)+'">Replay from here</button>':''}</article>`).join(''):'<p>Your first decision is still ahead of you.</p>'}`)}
 function start(role,name,snapshot){expectedSave=snapshot;branch=null;state=OTS.init(story,role,name||'Night Shift');phase='scene';scene()}
 function requestStart(role){pendingStart=storage.getItem(saveKey(role));const name=document.getElementById('name').value.trim().slice(0,24)||'Night Shift';if(inspectSave(storage,role).exists){openDialog('Start a new story?',`<p>This replaces the saved ${role==='street'?'streetwear':'house'} story in this browser. The other role’s story stays saved.</p><div class="dialog-actions"><button data-confirm-start="${role}" data-name="${esc(name)}">Start a new story</button><button data-close>Keep my saved story</button></div>`)}else start(role,name,pendingStart)}
