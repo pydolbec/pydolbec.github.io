@@ -169,3 +169,65 @@ body #main .paper.chair-effect.paired{
  #main .last-page .decade-pair h2{font-size:1.35rem}
  #main .last-page .end-nav{margin-top:6px}
 }
+
+/* Two audiences and the budget share the existing header. */
+.following{display:flex;gap:.4em;align-items:baseline;font:1rem/1.15 system-ui}
+.following em{font-style:normal;color:#f6d398}
+.street-audiences{display:flex;gap:18px;flex-wrap:wrap}
+.street-audiences em{color:#275949}
+body[data-role=street] #house-pulse:not([hidden]){gap:clamp(12px,2vw,30px);padding:8px 12px}
+body[data-role=street]:has(.more-page:not([hidden])) #house-pulse{display:none}
+@media(max-width:1160px){
+ .following{flex-direction:column;gap:1px;font-size:15px}
+ body[data-role=street] #house-pulse:not([hidden]){padding:3px 6px}
+}
+@media(max-width:960px){
+ body[data-role=street] .mast header>strong{display:none}
+ body[data-role=street] #house-pulse:not([hidden]){padding:1px 0;gap:14px}
+ body[data-role=street] .mast .budget-head span{display:none}
+}
+@media(max-width:690px),(max-height:540px){
+ body[data-role=street] #house-pulse:not([hidden]){gap:10px}
+ body[data-role=street] .mast .following{font-size:14px;line-height:1.06}
+}
+@media(max-width:690px) and (orientation:landscape){
+ body[data-role=street] .mast nav.toolbar{gap:4px}
+ body[data-role=street] .toolbar button{padding-inline:5px}
+}
+
+@media (orientation:portrait) and (max-width:600px) and (max-height:770px){
+ body #main .paper.close-review.with-art,body #main .paper.chair-effect.paired{padding:9px 12px;gap:5px}
+ #main .close-review h1,#main .chair-effect h1{font-size:1.4rem;line-height:1.08;margin:1px 0}
+ #main .close-review .closing-art{display:flex;align-items:center;gap:11px}
+ #main .close-review .closing-art .plate{width:33%;flex-shrink:0}
+ #main .close-review .closing-art p,#main .close-review .judgement p{font-size:1rem;line-height:1.16;margin:0}
+ #main .close-review .judgement{padding:4px 0;gap:9px}
+ #main .close-review .judgement b{font-size:.94rem}
+ #main .close-review .judgement .portrait{width:36px}
+ #main .close-review [data-continue-review]{margin:1px 0 0;padding:7px 10px;min-height:40px}
+ #main .chair-effect .effect-item p,#main .chair-effect .echo-line{line-height:1.14;font-size:1rem;margin:0}
+ #main .chair-effect .responses h2{padding:4px 9px;font-size:1.05rem}
+ #main .chair-effect .responses .opinion{padding-block:4px}
+ #main .chair-effect .opinion p{margin:0;line-height:1.12;font-size:1rem}
+ #main .chair-effect .effect-controls button{min-height:38px;padding:6px 8px}
+ #main .chair-effect .movement span{padding-block:2px}
+ #main .chair-effect.mini .house-still{width:min(34%,14dvh)}
+}
+
+@media (orientation:portrait) and (max-width:600px) and (max-height:770px){
+ body #main .paper.chair-effect.paired.mini h1{font-size:1.24rem;line-height:1.06;margin:0}
+ body #main .paper.chair-effect.paired.mini{gap:4px;padding:6px 12px}
+ #main .chair-effect.mini .echo-line,#main .chair-effect.mini .effect-item p{margin:0}
+ #main .chair-effect.mini .opinion{padding-block:3px}
+ #main .chair-effect.mini .roll-call{padding:5px}
+ #main .chair-effect.mini .roster{gap:4px}
+ #main .chair-effect.mini .roster p{line-height:1.12}
+}
+
+@media (orientation:portrait) and (max-width:600px) and (max-height:770px){
+ #main .last-page .end-nav{margin-top:6px}
+ #main .last-page .coda.decade-pair{gap:7px}
+ #main .last-page .decade-pair figure img{width:min(100%,30dvh);margin-bottom:5px}
+ #main .last-page .decade-pair figcaption{font-size:1rem;line-height:1.18}
+ #main .last-page .decade-pair h2{font-size:1.35rem}
+}

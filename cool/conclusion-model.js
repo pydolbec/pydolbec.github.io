@@ -84,6 +84,5 @@ export function endingReason(s){
  if(f.joint_council)return scores+'You gave the workshop and the new director a joint vote on designs.';
  if(f.director_mandate)return scores+'You gave the new menswear director final approval over designs.';
  if(f.atelier_veto)return scores+'You gave the workshop the right to block the director’s designs.';
- const control=r.ct-(s.history.find(h=>h.scene==='h-final-rope')?.effects.ct||0);
- return scores+'You chose an established designer. Before the final campaign, the house had '+control+' control points. At 3 or more, the existing leadership keeps the final say. Below 3, the new head of menswear has more room to lead.';
+ return scores+(f.board_veto?'In 2017 you reserved final approval for the board. Your menswear director still needs its consent.':'You appointed an established designer without reserving final approval for the board. The director approves the designs.');
 }

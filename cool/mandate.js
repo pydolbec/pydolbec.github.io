@@ -26,6 +26,16 @@ export function terms(s,id){
  return rivalWeek(s)?investment[id]:meetingOptions[id];
 }
 export function houseLines(s,lines){
+ const veteran=picked(s,'h-hire.2');
+ if(s.current==='h-drops')return [
+  lines[0],
+  ['YOU',veteran?'Our new director trained half the cutters here. What does she think?':'The couture designer wants us to make people dream again. What did he say?'],
+  [veteran?'WORKSHOP VETERAN':'COUTURE DIRECTOR',veteran?'Every Friday I teach apprentices to embroider these coats. Which lesson do I cancel?':'You hired me to create a collection people dream about. Now you want it gone in twelve minutes?'],
+  ['YOU',veteran?'Could we release small pieces early and protect the training days?':'What if we release small pieces early and save the coats for Paris?'],...lines.slice(4)
+ ];
+ if(s.current==='h-stake'&&!rivalWeek(s))return [...lines.slice(0,3),
+  [veteran?'WORKSHOP VETERAN':'COUTURE DIRECTOR',veteran?'If we take over, will our cutters have to fill their orders too?':'Their customers know the founders by name. How many will stay if we take over?']
+ ];
  if(rivalWeek(s))return [
   ['INVESTMENT DIRECTOR','Three buyers cancelled. The showcase we funded now runs a fashion week on the same dates as ours.'],
   ['YOU','The founders want our investment. Could they bring those buyers to see us too?'],
@@ -40,3 +50,43 @@ export function houseLines(s,lines){
  return lines;
 }
 
+
+// Headlines report events already present in this story. They never predict a later choice.
+export function headline(s){
+ const f=s.flags,has=id=>picked(s,id);
+ if(s.role==='house'){
+  if(f.house_redress)return 'Vauclair reprints the poppy campaign with the illustrator’s name';
+  if(f.house_private)return 'Vauclair launches on time. The artist behind the poppy goes unnamed';
+  if(f.house_defend)return 'Illustrator challenges Vauclair as private preview sells out';
+  if(has('h-stake.1'))return 'Vauclair takes control of an independent label. Founders report to a new board';
+  if(has('h-stake.2'))return 'Independent label secures Vauclair funding and keeps creative control';
+  if(f.joint_council)return 'Vauclair gives cutters and director an equal vote on designs';
+  if(f.director_mandate)return 'New menswear director wins final say over Vauclair designs';
+  if(f.atelier_veto)return 'Vauclair workshop wins power to reject new designs';
+  if(f.hired)return 'Streetwear founder takes the top menswear job at Vauclair';
+  if(has('h-hire.2'))return 'Vauclair promotes a workshop veteran to lead menswear';
+  if(has('h-hire.3'))return 'Couture star takes charge of Vauclair menswear';
+  if(has('h-collab.2'))return 'Vauclair gives an independent label a permanent place on its main line';
+  if(has('h-collab.1'))return 'Two names on one collection as Vauclair opens pop-ups';
+  if(f.open_criteria)return 'Streetwear designers win a vote on the Paris show calendar';
+  if(f.separate_showcase)return s.year>=2018?'Vauclair-backed showcase launches a rival fashion week':'Independent labels plan their own fashion week with Vauclair backing';
+  if(f.closed_criteria)return 'Paris committee keeps its seats as buyers head to independent shows';
+  if(f.archive_dialogue)return 'Skateboard makers tell their own story at Vauclair';
+  if(has('h-outlets.2'))return 'Vauclair closes its outlets and retires its discount line';
+ }else{
+  if(f.shared_redress)return 'Illustrator gets a credit on every shirt after launch delay';
+  if(f.defend_graphic)return 'Illustrator posts original sketch beside the disputed shirt';
+  if(f.sold)return 'A new majority owner takes control of the label';
+  if(f.cd)return 'A designer who started with forty shirts now leads Vauclair menswear';
+  if(f.paused_label)return 'Independent label pauses production as studio takes on commissions';
+  if(f.shared_showroom)return 'Independent labels pool their money to meet buyers on their own terms';
+  if(f.collab)return 'Vauclair puts an independent label’s name alongside its own';
+  if(f.local_invest)return 'Local print shop takes on an apprentice to fill larger orders';
+  if(f.credible_runway)return 'Two Paris buyers request a closer look after an independent runway show';
+  if(has('paris.2'))return 'Three boutiques order from an independent Paris showroom';
+  if(has('shelf.2'))return 'A queue outside a pop-up catches a retailer’s eye';
+  if(f.rafi_partner)return 'Rafi and a local label agree to share rights to their next collection';
+  if(has('copy.1'))return 'Basement print appears on a Paris runway. Vauclair declines to comment';
+ }
+ return '';
+}

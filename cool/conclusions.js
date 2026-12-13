@@ -10,7 +10,7 @@ export function explanationHTML(state){
  const e=OTS.ending(story,state),guide=explanations[e.title],evidence=evidenceFor(state);
  return `<section class="ending-explanation" aria-label="Why you reached this ending"><div class="eyebrow">What your choices changed</div><h2>Why you ended up here</h2><p>${esc(guide.text)}</p><p>${esc(endingReason(state))}</p>${evidence.length?`<details><summary>Two examples from your ${state.history.length} scenes</summary><p>The game uses your whole story to determine the ending. Here are two examples. Open “All your decisions and their effects” below to see the rest.</p>${evidence.map(h=>`<article><h3>${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.changes.length?`<p><strong>${esc(h.changes.join(" · "))}</strong></p>`:""}</article>`).join('')}</details>`:''}</section>`;
 }
-import {nearby,summaryStats,effect,reason} from './ending-comparison.js';
+import {comparisons,summaryStats,effect,reason} from './ending-comparison.js';
 const icons={next:'M4 12h16m-7-7 7 7-7 7',down:'M6 9l6 6 6-6',again:'M3 10a9 9 0 1 1 1 7M3 4v6h6',book:'M12 6Q8 3 2 5v14Q7 17 12 20Q17 17 22 19V5Q16 3 12 6v14',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
 const icon=k=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="${icons[k]}"/></svg>`;
 const pt=(i,r)=>[295+Math.sin(i*Math.PI/3)*r,147-Math.cos(i*Math.PI/3)*r];
@@ -55,7 +55,8 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
  const original=hasActual?actual:replayPath(role,initial.choices);
  const max=maxima[role].map((n,i)=>Math.max(n,initial.counts[i]));
  const base=hasActual?'Your ending':'Starting example';
- let current=played?pathForState(played):nearby(initial),alternative,active=Math.max(0,current.counts.findIndex((n,i)=>n!==initial.counts[i])),edits=[],drag=null,warning='';
+ const options=comparisons(initial),both=options.earlier&&options.final;
+ let current=played?pathForState(played):options.preferred,alternative,active=Math.max(0,current.counts.findIndex((n,i)=>n!==initial.counts[i])),edits=[],drag=null,warning='';
  const q=sel=>root.querySelector(sel);
  root.innerHTML=`<section class="strategy-board hybrid" aria-label="Compare endings">
  <div class="hy-duo" aria-live="polite">${hero(original,base,false)}<div data-right></div><span class="hy-move">${icon('next')}</span></div>
@@ -66,7 +67,7 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
  <div class="hy-legend"><span>${hasActual?'Your story':'Starting example'}</span><span data-legend>Alternative</span></div>
  </div>
  <section class="hy-result" aria-label="What changed">
- <div class="hy-row"><div data-delta class="hy-tag" role="status"></div>
+ <div class="hy-row comparison-row"><div class="compare-steps" role="group" aria-label="Change one decision" ${both?'':'hidden'}><button data-compare-step="earlier" aria-label="Change an earlier decision">Earlier decision</button><button data-compare-step="final" aria-label="Change the final decision">Final decision</button></div><div data-delta class="hy-tag" role="status"></div>
  <label class="hy-browse">${icon('grid')} Browse ${ends.length} endings ${icon('down')}<select id="strategy-ending" aria-label="Explore an ending">${ends.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label></div>
  <div data-pair></div><div class="hy-why" data-why></div>
  <div class="hy-row hy-bottom"><button data-open="history">${icon('book')} All decisions</button><span data-replay-action></span></div>
@@ -144,6 +145,10 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
   q('[data-legend]').textContent=label==='Your replay'?'Your replay':'Alternative';
   q('[data-page="result"]').textContent='Changes ('+edits.length+')';
   selector.value=current.title;
+  for(const button of root.querySelectorAll('[data-compare-step]')){
+   button.setAttribute('aria-pressed',String(current===options[button.dataset.compareStep]));
+  }
+  q('.comparison-row').classList.toggle('with-steps',!!both);
   q('[data-delta]').textContent=!first?'Original choices':multi?edits.length+' scenes changed':story.scenes[first.scene].year+'  /  One decision changed';
   q('[data-pair]').innerHTML=first?(multi?`<div class="hy-row hy-first">First change · ${story.scenes[first.scene].year}<button data-open="history">See all ${edits.length} changes</button></div>`:'')+pair(first):`<h3>${esc(initial.title)}</h3>${esc(explanations[initial.title].text)}`;
   q('.hy-info span').textContent=edits.length&&current.counts.every((n,i)=>n===initial.counts[i])?'The dots overlap. These choices have the same strategy counts.':'Drag a numbered dot to try a different mix of choices.';
@@ -174,7 +179,9 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
   }
   if(b.dataset.open){open(b.dataset.open);return}
   if(b.hasAttribute('data-dismiss')){modal.close();return}
-  if(b.hasAttribute('data-profile-reset'))current=initial;
+  if(b.dataset.compareStep){
+   current=options[b.dataset.compareStep];active=Math.max(0,current.counts.findIndex((v,i)=>v!==initial.counts[i]));
+  }else if(b.hasAttribute('data-profile-reset'))current=initial;
   else if(b.hasAttribute('data-another')){
    const examples=library[role].filter(p=>p.title===current.title);
    const index=examples.findIndex(p=>p.choices.join()===current.choices.join());

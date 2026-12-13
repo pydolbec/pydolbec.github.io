@@ -131,7 +131,7 @@ export function creativeRole(s){
 export function arrangementFor(s){
  if(s.role==='street')return labelOwnership(s)+' '+creativeRole(s);
  if(s.flags.hired)return s.flags.joint_council?'The new designer and workshop team decide together.':s.flags.director_mandate?'The new designer has the final say on the clothes.':s.flags.atelier_veto?'The workshop team has the final say on the new designer’s work.':'The new designer joins the house, but its existing leaders still set the rules.';
- const leader=s.history.some(h=>h.choice==='h-hire.2')?'A longtime workshop designer leads menswear.':'A designer from established high fashion leads menswear.';
+ const leader=(s.history.some(h=>h.choice==='h-hire.2')?'A longtime workshop designer leads menswear.':'A designer from established high fashion leads menswear.')+(s.flags.board_veto?' The board approves designs.':' The director approves designs.');
  if(s.history.some(h=>h.choice==='h-stake.1'))return leader+' The house also owns most of another label and controls its business.';
  if(s.history.some(h=>h.choice==='h-stake.2'))return leader+' The house also buys a smaller stake in another label; its founders keep creative control.';
  return leader+' The house does not buy into another label.';

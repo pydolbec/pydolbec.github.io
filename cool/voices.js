@@ -46,6 +46,11 @@ export function houseChallenge(s){
  if(s.current==='h-hire'&&f.separate_showcase&&!has(s,'h-collab.2')){
   changes['h-hire']=f.restricted_mandate?(has(s,'h-board-review.2')?'You limited the shortlist.':'The board blocked the streetwear candidate.')+' The showcase you funded now competes for buyers. Who can win them back?':'Your separate showcase now competes for buyers. The streetwear designer could draw some back this season. Who should lead?';
  }
+ if(s.current==='h-final-rope'){
+  const risk=has(s,'h-bomber.1')?'Your private clients will go to a rival if the launch slips.':'The retailer will cancel tonight’s preview if you settle.';
+  changes['h-final-rope']=risk+' Do you delay for public credit, pay privately or proceed without settling?';
+ }
+ if(s.current==='h-drops')changes['h-drops']=has(s,'h-hire.2')?'Can you reach customers between seasons without taking time from the apprentices?':'The new director wants one Paris debut. Would early releases spoil the surprise?';
  if(s.current==='h-stake'&&f.separate_showcase&&!has(s,'h-collab.2'))changes['h-stake']='The rival fashion week has drawn buyers away. Would you settle for a minority stake to get those buyers back?';
  return '<aside class="culture-context" aria-label="Cultural relevance"><div class="eyebrow">The house’s central challenge</div><h2>'+title+'</h2><p>'+(changes[s.current]||detail)+'</p></aside>';
 }
@@ -117,15 +122,23 @@ export function streetMemory(s){
  const f=s.flags, did=k=>has(s,k);
  switch(s.current){
   case 'post':return did('make.1')?['No rush order','When you moved production to Italy, Luc gave another label your Friday slot. Who gets the last twelve hoodies?']:did('make.3')?['The regulars still remember','Two of your first customers balked at the new prices. Will the next hoodies go to the shop or the press?']:['A box for Friday','Luc can set up the press again on Friday. Which orders should he fill first?'];
-  case 'paris':if(f.rafi_partner)return ['Two names on the ticket','Rafi wants both your names in the programme. Can you afford to show the tour collection in Paris?'];break;
+  case 'paris':
+   if(s.resources.$>=5&&s.resources.cr<5)return ['An empty front row','Maya asks, “If we spend $5,000 on the show, who’s going to fill the room? Our local crowd is still small.”'];
+   if(f.rafi_partner)return ['Two names on the ticket','Rafi wants both your names in the programme. Can you afford to show the tour collection in Paris?'];break;
+  case 'local-capacity':
+   if(s.resources.cr<=4)return ['A quiet month','Maya wants room to grow. Luc needs enough orders to pay his printers. How much work can you promise him?'];
+   return f.rafi_partner?['One press, three promises','Maya wants to fill the order. Rafi needs tour shirts. Luc can print only 300 pieces. Whose work stays here?']:['A thousand orders','Maya wants to ship all thousand. Luc wants to keep his printers working. Can you do both?'];
   case 'collab':if(f.exclusive_distribution&&s.resources.$<1)return ['An exclusive contract','You can’t cover the distributor’s fee. How will you keep your label visible after you turn Vauclair down?'];
    if(f.exclusive_distribution)return ['A call before you sign','The distributor controls sales. Will a single season pay enough to cover the fee for an exception?'];
    if(f.rafi_partner)return ['Rafi wants a seat','“You can offer them a season. You can’t give them my half of the tour line forever.” What can you sign?'];
-   if(f.shared_credit)return ['Two signatures','Maya agreed to share the work. She hasn’t signed off on a permanent deal. What can you offer Vauclair?'];break;
+   if(f.shared_credit)return ['Two signatures','Maya agreed to share the work. She hasn’t signed off on a permanent deal. What can you offer Vauclair?'];
+   if(!f.collective_credit&&s.resources.cr<8)return ['One season or more?','Vauclair doubts your customers will come back every season. Will you risk the one-season offer by asking for more?'];break;
   case 'outside-deal':if(did('off-calendar.1'))return ['A bigger showroom','You rented a showroom together last year. Should you pay for more space or use the money for your own label?'];if(f.local_invest)return ['A second pair of hands','Luc’s apprentice can now fill a repeat order. Where will the next one come from?'];break;
   case 'bomber':if(did('make.3'))return ['Another price rise','Some regulars walked the first time you raised prices. Can the crowd that stayed still afford your jacket?'];break;
   case 'partner-terms':if(f.rafi_partner)return ['Rafi’s half','Rafi wants the tour designs to stay with both of you. Can you make a deal without them?'];break;
-  case 'stake':if(f.rights_ringfenced)return ['An exception in writing','The shared pieces stay outside the agreement. Would you sell any of the rest?'];break;
+  case 'stake':
+   if(f.rafi_partner&&f.rights_ringfenced)return ['Keep the tour line separate','Rafi kept his half of the tour designs. You can sell a stake in the label without selling his work.'];
+   if(f.rights_ringfenced)return ['An exception in writing','The shared pieces stay outside the agreement. Would you sell any of the rest?'];break;
   case 'forward':if(f.advance&&s.finance.advanceDue)return ['A deadline set by the distributor','The distributor has first claim on future sales and wants a release date. How much time can you set aside for someone else?'];if(f.self_funded)return ['Working from sales','You turned down the investors. How much can you spare for a new designer while you fund your own collection?'];break;
   case 'access-rope':if(f.showroom_gatekeeping)return ['No space in the showroom','You gave priority to labels that brought buyers. This designer has no buyers yet. What can you offer now?'];break;
  }
@@ -141,8 +154,8 @@ const last={
  'reverse-rope.2':['portrait','A fee without a credit','An agreement changes hands across a desk beside the disputed portrait.','You pay the illustrator on Friday. On Saturday a customer asks who drew the face on the shirt. The shop assistant turns the tag over twice. Only your label’s name is there.'],
  'reverse-rope.3':['portrait','The illustrator goes public','The illustrator watches people photograph the display of printed shirts.','The illustrator posts a photo of the original sketch beside your shirt. A shop that stocks the shirt calls you. “Who did you hire to draw this?”'],
  'h-final-rope.1':['poppy','A credit on the campaign','The illustrator checks the poppy artwork beside the stopped press.','You delay the launch by a weekend to add the illustrator’s name to the posters. A week later, a Vauclair client calls to ask if the illustrator takes commissions.'],
- 'h-final-rope.2':['poppy','Who gets credit in the archive?','The executive passes a settlement envelope across the desk.','The retailer opens on schedule. A student asks who drew the poppy. The archivist checks the campaign records. Only Vauclair is listed.'],
- 'h-final-rope.3':['poppy','The disputed poppy','An artist holds the poppy sketch up to a full-size campaign poster.','At the sold-out preview, a guest holds up the artist’s sketch beside your poster. A director asks, “What did we tell the press when that small label accused us of copying in 2010?”']
+ 'h-final-rope.2':['poppy','Who gets credit in the archive?','The executive passes a settlement envelope across the desk.','The fee comes through. When a student asks who drew the poppy, the archivist finds only Vauclair’s name. The illustrator has no public credit to show the next client.'],
+ 'h-final-rope.3':['poppy','The disputed poppy','An artist holds the poppy sketch up to a full-size campaign poster.','At the preview, a guest holds the sketch beside your poster. The illustrator sends both pictures to the press. Vauclair has paid no fee and printed no credit.']
 };
 export function coda(s,mode){
  const id=s.history.at(-1).choice,[group,title,alt,line]=last[id];

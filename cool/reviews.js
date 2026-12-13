@@ -41,24 +41,24 @@ export function reviewCopy(s){
  const take=(id,...options)=>options[Number(s.history.find(h=>h.scene===id)?.choice.split('.')[1])-1];
  if(s.role==='house'){
   if(index===0)return [
-   'Who walks into Vauclair?',
+   f.archive_dialogue?'Skaters open Vauclair exhibition':pick('h-outlets.2')?'Vauclair closes its outlets':f.segmented_outlets?'New name for Vauclair outlets':'One logo, two price tags',
    pick('h-outlets.2')?'You closed the outlets. Private clients came back for fittings, and Colette could concentrate on the main collection.':f.segmented_outlets?'Giving the outlets a different name helped boutique clients tell the two lines apart. Colette can commit her team to the main collection.':'You kept the same initials on both lines. Now a retailer can point to a discount bag when you ask for a premium price.',
    take('h-generation-gap','Your film about craftsmanship filled the appointment book with familiar names. Nora still needs a way to reach their children.','The rapper’s fans shared the campaign. Nora needs to find out how many will buy the clothes.','Nora collected names at the pop-ups. Now she can track who returns.'),
    'Paris is debating who deserves a runway slot. Should the people setting the trends get to show alongside you?'];
   if(index===1){
    const [n,a,c]=positions(s);
-   return ['Should you share creative control?',
+   return [f.open_criteria?'Street designers win a vote':f.separate_showcase?'Labels plan a rival fashion week':'Paris keeps its committee closed',
     take('h-sweatshirt','You put hoodies in the boutiques. Younger shoppers came in, but some longtime clients questioned the change.','You set aside handbag and perfume profits. Nora can afford a slow launch.','Your new machines and apprentices give Colette room for another collection.'),
     take('h-committee','Independent labels now help choose who shows in Paris. They can introduce you to designers your recruiters miss.','Your separate show protects your slot. As its designers plan their own fashion week, a partnership could keep buyers close.','You kept the committee closed. Buyers began finding designers outside the official shows.'),
     'Tomorrow the board meets. '+(n.yes?'Nora sees demand. ':'Nora doubts enough buyers will come. ')+(a.yes?'André trusts the house’s reputation. ':'André fears losing exclusivity. ')+(c.yes?'Colette can take on the work.':'Colette’s workshop is full.')];
   }
   return ['How you led Vauclair',...assessments(s).map(item=>item.line)];
  }
- if(index===0)return ['Who knows your label?',
+ if(index===0)return [pick('shelf.2')?'Pop-up draws a crowd':pick('shelf.1')?'Small batches sell out online':'Department store stocks the label',
   take('night','Your club nights put the shirts on a dance floor every week.','Rafi’s fans took the tour shirts home. '+(f.rafi_partner?'You and Rafi now share rights to the next collection.':'The fee left you in control of the designs.'),'Working with Ines brought people from the tattoo studio to the label.')+' '+take('shelf','You sold small runs directly online.','The crowd at your pop-up caught a retailer’s eye.','The store put you in casualwear, one floor away from the buyers you wanted.'),
   take('post','The last twelve hoodies went to customers. The fashion desk still hasn’t seen a sample.','You gave up immediate sales to send samples to critics. One wants to see the next collection.','You paid for more hoodies so you could serve customers and send samples to the press.'),
   'You have '+money(s.resources.$)+'. '+(s.resources.$>=5?'A runway slot costs $5,000. A showroom costs $2,000. How much will you risk in Paris?':s.resources.$>=2?'The runway costs $5,000. You can still meet buyers in a $2,000 showroom or sell from home.':'Even the $2,000 showroom is out of reach. You’ll sell from home during Fashion Week.')];
- if(index===1)return ['Who takes you seriously?',
+ if(index===1)return [f.credible_runway?'Paris show brings in orders':pick('paris.2')?'Three boutiques place orders':f.maya_departed?'Maya leaves the label':'Who takes you seriously?',
   pick('paris.1')?(f.credible_runway?'Your following helped the Paris show turn into orders. You collected $3,000 after costs.':'The Paris show cost $5,000. A bad review reached your original crowd, and no orders followed.'):pick('paris.2')?'Three boutiques ordered at the Paris showroom. Their orders brought in $2,000 after costs.':'You stayed home and sold online. You kept your regulars close, but missed the Paris buyers.',
   f.maya_departed?'You paid Maya for her work. She left the label and you kept the designs.':f.shared_credit?'Maya stayed because you agreed to choose designs together. That promise matters if another company makes an offer.':f.collective_credit?'The crew now shares the design rights. You’ll need their agreement to include that work in a deal.':pick('italian-terms.2')?'The distributor funded production. It can now charge for permission to sell through another company.':take('name','Your picture ran beside the clothes. Editors now know whom to call.','The gallery show got an editor to answer your emails.','You kept the crew’s signature on the collection even when editors asked for one name.'),
   s.current==='collab'?'Your work reached fashion buyers without losing its street following. Vauclair wants six pieces. What rights would you share?':s.resources.cr<7?'Vauclair wanted a label with a larger street following. You’ll have to finance the next collection without its deal.':'You have a street following. Vauclair still wants more evidence from the fashion industry before offering a deal.'];
@@ -100,6 +100,22 @@ export function assessments(s){
   ['h-hire.2','Promoting one of our own showed every apprentice where a lifetime at the cutting table could lead.'],
   ['h-final-rope.1','You delayed a launch to credit the illustrator. That told my team you value the people behind the work.']
  ]);
+ // Give the last event that crossed a goal priority over a retrospective guess.
+ const last=s.history.at(-1);
+ const crossed=(k)=>(s.resources[k]>=6)!==(s.resources[k]-last.change[k]>=6);
+ if(crossed('ex')){
+  andre.choice=last.choice;andre.line='Our private clients went to the rival preview when we delayed. We lost their bookings.';
+ }
+ if(crossed('co')&&!crossed('ex')){
+  nora.choice=last.choice;
+  nora.line=young?'The makers we worked with shared the corrected poster. That brought young buyers back.':
+   choices.has('h-monogram.1')?'We defended our initials and ignored the artist’s claim. The skaters called us out and buyers walked.':
+   choices.has('h-street-look.1')?'First the hoodie, then the poster. Young buyers saw a pattern and left.':'Young buyers walked away when we ran the poster over the artist’s objection.';
+ }
+ if(colette.choice===nora.choice||colette.choice===andre.choice){
+  colette.choice=choices.has('h-hire.2')?'h-hire.2':'h-hire.3';
+  colette.line=choices.has('h-hire.2')?'The apprentices saw one of our own take the top job. They talk about staying now.':'The couture director came to the cutting table to see how we finish a coat. I appreciated that.';
+ }
  return [nora,andre,colette];
 }
 function closingReview(s,copy,text,inJournal){

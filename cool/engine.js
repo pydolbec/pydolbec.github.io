@@ -1,4 +1,4 @@
-import {houseLines,lockReason,terms,hireOutcome,rivalWeek} from './mandate.js';
+import {houseLines,lockReason,terms,hireOutcome,rivalWeek,headline} from './mandate.js';
 /* Off the Street next: deterministic authored-scene engine, prototype 0.4. */
 import {houseEnding} from './house.js';
 const OTS = (() => {
@@ -18,7 +18,9 @@ const OTS = (() => {
  function matches(s,c={}) {
   return (c.voteFails===undefined||c.voteFails===!boardVotes(s).passed)&&(!c.picked||c.picked.every(id=>s.history.some(x=>x.choice===id)))&&(!c.flags||c.flags.every(f=>s.flags[f]))&&(!c.notFlags||c.notFlags.every(f=>!s.flags[f]))&&(!c.min||Object.entries(c.min).every(([k,n])=>(s.resources[k]??0)>=n))&&(!c.max||Object.entries(c.max).every(([k,n])=>(s.resources[k]??0)<=n))&&(!c.any||c.any.some(x=>matches(s,x)));
  }
- function tick(story,s,y){ for(const [yr,event] of Object.entries(story.market)) if(+yr<=y&&!s.market.some(x=>x.year===+yr))s.market.push({year:+yr,event});s.year=y; }
+ function tick(story,s,y){ for(const [yr,event] of Object.entries(story.market)) if(+yr<=y&&!s.market.some(x=>x.year===+yr))s.market.push({year:+yr,event,original:event});s.year=y;
+  const current=s.market.at(-1);
+  if(current){const news=headline(s);s.market[s.market.length-1]={...current,event:news||current.original};} }
  function next(story,s){
   const slots=story.slots[s.role];
   for(let i=s.cursor+1;i<slots.length;i++) {
@@ -62,6 +64,8 @@ const OTS = (() => {
   let carry;
   if(s.role==='house'){
    const did=k=>s.history.some(h=>h.choice===k);
+   // Creative decisions follow explicit agreements. Ownership of a second business stays separate.
+   delete e.ct;
    function earlier(key,points,label,text){
     carry??={key,base:e[key]||0,before:s.resources[key],now:outcome,items:[]};
     carry.items.push({points,label,text});e[key]=(e[key]||0)+points;
@@ -74,6 +78,15 @@ const OTS = (() => {
    }
    if(rivalWeek(s)){
     earlier('co',id==='h-stake.2'?-1:-3,'Rival calendar',id==='h-stake.2'?'Two of the three buyers come to the preview. Only one stays at the rival fashion week all day.':'All three buyers spend the day at the rival fashion week. None sees Vauclair’s collection.');
+   }
+   // An invitation can be lost. Keeping one cannot rebuild an entire client base.
+   if(sc.id==='h-final-rope'){
+    e.ex=id==='h-final-rope.1'&&did('h-bomber.1')?-1:0;
+    if(id==='h-final-rope.1'){
+     e.co=0;
+     outcome=did('h-bomber.1')?'You pay and credit the illustrator. Clients who booked private bomber fittings go to a rival’s preview instead.':'You pay and credit the illustrator. A rival takes the preview, but your regular clients keep their fittings.';
+    }
+    if(id==='h-final-rope.3')outcome='The preview sells out. Your regulars stay, but young buyers share the illustrator’s sketch beside your poster.';
    }
    if(id==='h-final-rope.1'&&(s.flags.archive_dialogue||did('h-street-look.2')))
     earlier('co',1,'Public credit',s.flags.archive_dialogue?'The skateboard makers you credited share the corrected poster.':'The skate designer you paid speaks up for you.');
@@ -143,8 +156,8 @@ const OTS = (() => {
    else{title='Lost in between';position='Your own label, with few fans in either audience';}
   }else{
    if(r.co>=6&&r.ex>=6){
-    const authority=r.ct-(s.history.find(h=>h.scene==='h-final-rope')?.effects.ct||0);
-    title=f.joint_council||f.director_mandate?'Transformed from within':f.atelier_veto||authority>=3?'Subsumed, and stronger':'Renewed';
+    const boardDecides=!f.hired&&f.board_veto;
+    title=f.joint_council||f.director_mandate?'Transformed from within':f.atelier_veto||boardDecides?'Subsumed, and stronger':'Renewed';
    }
    else if(r.co>=6)title='Lost luster';else if(r.ex>=6)title='A beautiful museum';else title='Faded house';position='Maison Vauclair';
   }

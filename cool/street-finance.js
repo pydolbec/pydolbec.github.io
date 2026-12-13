@@ -41,7 +41,7 @@ function parisPayment(s){
 }
 function terms(s,c){
  switch(c.id){
- case 'paris.1':return 'Orders could pay +$3,000 next turn.';
+ case 'paris.1':return s.resources.cr<5?'Too few local buyers to secure orders.':'Orders could pay +$3,000 next turn.';
  case 'paris.2':return 'Orders pay +$2,000 next turn.';
  case 'funding-crisis.1':return 'Due at the final decision.';
  case 'funding-crisis.2':return 'Repaid from future sales.';
@@ -214,4 +214,12 @@ export function turnText(s,h){
   text+='<span class="turn-effect"><b>This choice</b> '+signedMoney(now)+' · <b>From earlier decisions</b> '+earlier.map(e=>escape(entryName(e,h.choice))+' '+signedMoney(e.amount)).join(' · ')+'</span>';
  }
  return text;
+}
+
+// Keep the underlying point totals for the debrief. The labels reflect current audiences.
+export function audience(s){
+ const {cr,cm}=s.resources;
+ const street=cr>=9?'Influential':cr>=6?'Established':cr>=5?'Growing':'Emerging';
+ const fashion=cm>=9?'In demand':cm>=6?'Recognized':cm>=4?'Getting noticed':'Overlooked';
+ return '<span class="following"><b>Street</b> <em>'+street+'</em></span><span class="following"><b>Fashion</b> <em>'+fashion+'</em></span>';
 }

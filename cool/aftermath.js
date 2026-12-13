@@ -15,10 +15,8 @@ const reactions={
  'post.1':[3,'The studio crew wraps the last hoodie in brown paper.','Studio assistant','That’s the last parcel. What do we send the critic?','You','A photo. We’ve sold the one in their size.']
 };
 const existing={
- 'paris.1':['Show producer','You have six minutes. Who do you want in the front row?'],
  'paris.2':['A buyer','I’ll take a small run. Payment on delivery.'],
  'h-bomber.1':['Client adviser','She wants a private fitting. She asked who else has seen the jacket.'],
- 'crew-credit.3':'Maya passes the proof around. “Check your names before we print the tags.”',
  'offer.1':['The chair','The keys are yours. I need to see the first sketches on Monday.'],
  'offer.2':['You','I’d rather sign the next collection with my own label.'],
  'h-hire.1':['The new director','Where do I pick up the keys to the workshop?'],
@@ -34,7 +32,7 @@ function illustration(s,h,text){
   return image?'<figure class="house-still">'+image+'</figure>':'';
  }
  if(shot)return '<figure class="reaction">'+(text?'':plate(shot[0],shot[1],true))+'<figcaption>'+quote(shot.slice(2,4))+quote(shot.slice(4))+'</figcaption></figure>';
- const img=interlude(s,h,text),speech=existing[h.choice];
+ const img=interlude(s,h,text),speech=h.choice==='paris.1'?(s.flags.credible_runway?['A buyer','Can you bring the collection to my shop tomorrow?']:['Show producer','The critics left before I could introduce you. No one placed an order.']):existing[h.choice];
  if(!img&&!speech)return '';
  return '<figure class="reaction">'+img+(speech?'<figcaption>'+quote(speech)+'</figcaption>':'')+'</figure>';
 }
@@ -97,8 +95,11 @@ export function feedback(s,text){
   const key=h.scene==='h-hire'||h.scene==='h-codes';
   let impact=h.carry?why:key?what:'';
   if(h.scene==='h-hire'&&s.flags.separate_showcase&&(s.flags.hired||s.history.some(x=>x.choice==='h-collab.2')))impact='';
-  if(h.choice==='h-drops.1')happened='More pieces sell at full price. The coats stay on schedule.';
+  const veteran=s.history.some(x=>x.choice==='h-hire.2');
+  if(h.choice==='h-drops.1')happened=veteran?'Small pieces sell. Friday training continues.':'Small pieces sell. The coats debut in Paris.';
+  if(h.choice==='h-drops.2')happened=veteran?'The apprentices finish their first coats. Shops wait until next season for new pieces.':'The couture director unveils the full collection in Paris. Shops waited all season for it.';
   if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
+  if(h.scene==='h-hire'&&!s.flags.hired)impact=s.flags.board_veto?'Under your 2017 rule, the board must approve the new director’s designs.':'You left final design approval with the new director.';
   if(h.carry && ['h-story','h-drops'].includes(h.scene)){
    const notes={
     '2016 trial':'Buyers from the 2016 trial came back.',

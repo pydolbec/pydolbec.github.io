@@ -6,19 +6,20 @@ import {money} from './street-finance.js';
 
 // Prefer legal one-step variations. If none changes the ending, compare
 // complete routes, with the fewest added, changed or missed scenes first.
-export function nearby(original){
+export function nearby(original){return comparisons(original).preferred}
+export function comparisons(original){
+ const options=singleChanges(original);
+ return {...options,preferred:options.earlier||options.final||fallback(original)};
+}
+function singleChanges(original){
+
+ const earlier=[],last=[];
+
  const role=original.role;
- let best,score=Infinity;
- function consider(p){
-  if(p.title===original.title)return;
-  const distance=p.counts.reduce((n,v,i)=>n+Math.abs(v-original.counts[i]),0);
-  const cost=differences(original,p).length*100+distance;
-  if(cost<score){score=cost;best=p}
- }
  // A decision can change the ending without changing a strategy count.
  // Try each legal substitution, keeping every subsequent action identical.
  const state=OTS.init(story,role);
- let single,rank=Infinity;
+
  for(const [i,id] of original.choices.entries()){
   for(const o of OTS.choices(story,state)){
    if(!o.available||o.id===id)continue;
@@ -33,13 +34,26 @@ export function nearby(original){
    if(!fork.finished||j!==original.choices.length||OTS.ending(story,fork).title===original.title)continue;
    const p=pathForState(fork);
    const distance=p.counts.reduce((n,v,k)=>n+Math.abs(v-original.counts[k]),0);
-   // Show a decisive illustrator dispute first. Otherwise favour one visible step.
-   const priority=['h-final-rope','reverse-rope'].includes(state.current)?0:distance===1?1:distance===0?2:3;
-   if(priority<rank){single=p;rank=priority}
+   const hit=role==='house'&&fork.resources.co>=6&&fork.resources.ex>=6;
+   const priority=(distance===0?20:distance)+(role==='house'&&!hit?50:0);
+   (i===original.choices.length-1?last:earlier).push({p,priority});
   }
   OTS.choose(story,state,id);
  }
- if(single)return single;
+ const final=last.sort((a,b)=>a.priority-b.priority)[0]?.p;
+ // Prefer a route to the same ending that preserves the player's last choice.
+ const rank=c=>c.priority-(final&&c.p.title===final.title?8:0);
+ return {earlier:earlier.sort((a,b)=>rank(a)-rank(b))[0]?.p,final};
+}
+function fallback(original){
+ const role=original.role;
+ let best,score=Infinity;
+ function consider(p){
+  if(p.title===original.title)return;
+  const distance=p.counts.reduce((n,v,i)=>n+Math.abs(v-original.counts[i]),0);
+  const cost=differences(original,p).length*100+distance;
+  if(cost<score){score=cost;best=p}
+ }
  for(let i=0;i<6;i++){
   for(const d of [1,-1]){
    const target=original.counts[i]+d;
@@ -100,7 +114,8 @@ export function effect(s,h){
  for(const [key,name] of [['co','Relevance'],['ex','Exclusivity']]){
   if(h.change[key])parts.push(name+' '+signed(h.change[key]));
  }
- if(h.effects.ct&&h.scene!=='h-final-rope')parts.push('Control '+signed(h.effects.ct));
+ const terms={'h-stake.1':'Vauclair controls the label','h-stake.2':'Founders keep control','h-stake.3':'No investment','h-workshop.1':'Shared approval','h-workshop.2':'Workshop veto','h-workshop.3':'Director approves','h-coalition.3':'Board approves designs','h-coalition.1':'One-season trial'};
+ if(terms[h.choice])parts.push(terms[h.choice]);
  if(h.carry){
   if(!h.change[h.carry.key])parts.push(h.carry.key==='co'?'Relevance unchanged':'Exclusivity unchanged');
   parts.push(...h.carry.items.map(x=>callbacks[x.label]||x.text));
@@ -124,8 +139,7 @@ export function reason(a,b,edits){
   if(f.joint_council)return prefix+rule+'The director and workshop now share the final vote on designs.';
   if(f.director_mandate)return prefix+rule+'You give the new director final approval over the clothes.';
   if(f.atelier_veto)return prefix+rule+'The workshop can still block the new director’s designs.';
-  const control=r.ct-(b.history.find(h=>h.scene==='h-final-rope')?.effects.ct||0);
-  return prefix+rule+'With '+control+' control points before the final campaign, '+(control>=3?'Vauclair’s leadership keeps the final say.':'the new head of menswear has room to lead.');
+  return prefix+rule+(f.board_veto?'You kept design approval with the board in 2017.':'You left the new menswear director free to approve designs.');
  }
  if(f.cd&&a.flags.cd&&!same)return 'Your creative freedom changes from '+old.au+' to '+r.au+'. You need 2 to change how Vauclair works.';
  if(f.cd)return prefix+'You take the menswear job at Vauclair. '+(r.au>=2?'You have enough creative freedom to change how the house works.':'With fewer than 2 creative freedom points, you have to work within the house’s rules.');
