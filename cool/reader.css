@@ -1,5 +1,5 @@
 /* A single reading surface for the story, its illustrations and the decision. */
-body[data-phase]{--gutter:clamp(14px,2.2vw,44px);--spread:min(1660px,100% - 2 * var(--gutter));--jade:#174a40;--ink:#271e16;--cream:#f7ead1;--accent:#884223;--type:clamp(1.25rem,1.48vw,1.55rem);margin:0;padding:0;min-height:100dvh;color:var(--ink);font:1.25rem/1.38 Georgia,serif}
+body[data-phase]{--paper-width:1320px;--gutter:clamp(14px,2.2vw,44px);--spread:min(1660px,100% - 2 * var(--gutter));--jade:#174a40;--ink:#271e16;--cream:#f7ead1;--accent:#884223;--type:clamp(1.25rem,1.48vw,1.55rem);margin:0;padding:0;min-height:100dvh;color:var(--ink);font:1.25rem/1.38 Georgia,serif}
 body[data-phase] footer,.mast header>strong::before,.mast header>strong::after,.mast .budget-head:before,.mast #stamp,body[data-phase] .paper::after,body[data-phase] .paper::before,body[data-phase] button:before,body[data-phase] button:after{display:none}
 .mast{display:flex;align-items:center;width:var(--spread);margin:auto;gap:20px;min-height:clamp(54px,7.6vh,78px);color:#fff3da}
 .mast header,.mast nav.toolbar{display:flex;position:static;align-items:center;justify-content:space-between;padding:0;gap:10px;margin:0;border:0;box-shadow:none;background:transparent;max-width:none;width:auto}
@@ -74,7 +74,8 @@ body #main .play.short{--space:9px}
 #main .compact.paged .street-page{max-width:clamp(840px,208dvh,100%)}
 #main .replay-note{margin:0 0 6px;padding:5px 12px;gap:10px;font:1rem/1.2 system-ui}
 #main .replay-note p{display:inline;margin-left:10px}#main .replay-note button{min-height:36px;padding:6px 10px}
-#main .paper.result,#main .paper.finale,#main .paper:has(.intro-layout){width:min(100%,1320px);padding:clamp(20px,3vw,56px)}
+body[data-phase=intro] .mast{max-width:var(--paper-width)}
+#main .paper.result,#main .paper.finale,#main .paper:has(.intro-layout){width:min(100%,var(--paper-width));padding:clamp(20px,3vw,56px)}
 #main .paper.result:not(.illustrated){max-width:900px}
 .result.illustrated,.ending-lead,.last-page .coda{display:grid;grid-template-columns:1fr 1fr;gap:14px 4%;align-items:center}
 .last-page .coda{grid-template-rows:auto auto auto 1fr;margin:0;padding:0;border:none}
@@ -114,7 +115,7 @@ body #main .play.short{--space:9px}
  #main .result .cash-receipt{margin:10px 0;padding:9px 12px}
 }
 @media(max-width:939px){
- body[data-phase]{--gutter:10px;--type:1.2rem}
+ body[data-phase]{--paper-width:1320px;--gutter:10px;--type:1.2rem}
  .mast{flex-wrap:wrap;gap:0;padding:5px 0}.mast header{flex:1 1 100%}.mast header>strong{font-size:1.5rem}
  .mast .budget-head span{display:none}.mast .budget-head strong,body[data-role=street] .mast .budget-head strong{font-size:1.12rem;text-align:right}
  .mast .toolbar{gap:6px;justify-content:space-between;width:100%}
@@ -364,7 +365,7 @@ body[data-role=house] .mast .budget-head strong{font-size:1.3rem}
  .phone-tip svg{flex:none}
 }
 @media (orientation:landscape) and (max-height:540px) and (max-width:1060px){
- body[data-phase]{--gutter:8px;--type:1.13rem}
+ body[data-phase]{--paper-width:1320px;--gutter:8px;--type:1.13rem}
  body[data-phase] .mast{flex-wrap:nowrap;min-height:44px;gap:12px;padding:2px 9px;background:#102322ed}
  body[data-phase] .mast header{flex:1;gap:6px}
  body[data-phase] .mast .toolbar{width:auto;gap:4px}
