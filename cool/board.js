@@ -14,7 +14,7 @@ export function meetingsFor(state){
    const votes=OTS.boardVotes(then);
    const status=!entry?'Current proposal':!proposed?'No vote called':votes.passed?'Approved':'Rejected';
    let outcome;
-   if(!entry)outcome=votes.passed?'You have the votes if you put this proposal forward.':votes.marketing?'Nora needs a second director to back the proposal.':'The proposal needs Nora’s support to pass.';
+   if(!entry)outcome='You haven’t called a vote. These are the directors’ concerns.';
    else if(entry.choice==='h-coalition.1')outcome='You authorized talks for one season and asked for a study of demand. The directors gave their views on shared control, but you didn’t put it to a vote.';
    else if(entry.choice==='h-coalition.3')outcome='You reserved final approval for the board. You didn’t ask the directors to share control with the label.';
    else if(entry.choice==='h-board-review.2')outcome='You limited the search to established designers. The board didn’t need to vote on an outsider.';
@@ -29,7 +29,7 @@ export function meetingsFor(state){
 function minutes(m,text){
  const rows=m.positions.map(({name,job,yes,why},i)=>
   '<div>'+(text?'':'<span class="portrait portrait-'+i+'" aria-hidden="true"><img src="'+HOUSE_ART['h-coalition'].src+'" alt=""></span>')+
-  '<p><b>'+name+' · '+job+' <span class="stance '+(yes?'for':'against')+'">'+(m.proposed?(yes?'Yes':'No'):(yes?'In favour':'Against'))+'</span></b>“'+why+'”</p></div>').join('');
+  '<p><b>'+name+' · '+job+(m.proposed?' <span class="stance '+(yes?'for':'against')+'">'+(yes?'Yes':'No')+'</span>':'')+'</b>“'+why+'”</p></div>').join('');
  return '<section class="minutes"><h3>'+m.year+' · '+m.subject+'</h3><p class="board-outcome"><b>'+m.status+'</b> '+m.outcome+'</p>'+
  '<p class="rule">Approval requires Nora (Marketing) plus André (Strategy) or Colette (Workshop).</p><div class="roster">'+rows+'</div></section>';
 }

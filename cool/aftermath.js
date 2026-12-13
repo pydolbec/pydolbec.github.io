@@ -2,13 +2,14 @@ import {OTS} from './engine.js';
 import {story} from './content.js';
 import {consequence} from './consequences.js';
 import {interlude,houseReceipt,streetAfter} from './voices.js';
-import {directors,positions} from './directors.js';
+import {movement,reply,boardResult} from './chair.js';
+import {directors} from './directors.js';
 import {period,plate} from './reviews.js';
 import {money,signedMoney,outcome,turnText,receipt,recordedAction} from './street-finance.js';
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const reactions={
- 'h-sweatshirt.1':[0,'A young shopper holds up a hoodie as a couture client watches.','Nora · Marketing','She came in for the hoodie. It’s her first time in this shop.','Colette · Workshop','Which table do we use for the coats now?'],
+ 'h-sweatshirt.1':[0,'A young shopper holds up a hoodie as a couture client watches.','Nora · Marketing','She came in for the hoodie. It’s her first time in this shop.','André · Strategy','Our best client asked if she’ll see our logo on every street corner.'],
  'shelf.2':[1,'A queue stretches down the street outside the pop-up.','A customer','We came for the DJ. Where do we buy those shirts?','A retail buyer','Could your team do this in our store next spring?'],
  'h-sweatshirt.3':[2,'The head cutter guides an apprentice at a new sewing machine.','Apprentice','Can I try the shoulder on the next one?','Colette · Workshop','Yes. I finally have time to show you how I do it.'],
  'post.1':[3,'The studio crew wraps the last hoodie in brown paper.','Studio assistant','That’s the last parcel. What do we send the critic?','You','A photo. We’ve sold the one in their size.']
@@ -37,17 +38,9 @@ export function receiptDetail(s){
 }
 export function feedback(s,text){
  const h=s.history.at(-1),home=s.role==='house',first=h.scene==='h-outlets';
- const side=first?'<aside class="meet-first"><h2>Your three directors</h2><p>You usually decide. To share control or consider an outside hire, you need Nora’s vote and one other.</p>'+directors(s,text,true)+'</aside>':illustration(s,h,text);
+ let side=first?'<aside class="meet-first"><h2>Your three directors</h2><p>Your choices today will shape what these directors support in 2017.</p>'+directors(s,text,true)+'</aside>':illustration(s,h,text);
  const parts=consequence(s,h);
  let happened=h.carry?.now||outcome(s,h);
- // The vote must be read before the decision changes demand, prestige or the mandate.
- if(h.choice==='h-coalition.2'||h.choice==='h-board-review.1'){
-  const before=OTS.init(story,'house');
-  for(const step of s.history.slice(0,-1))OTS.choose(story,before,step.choice);
-  const [n,a,c]=positions(before),v=OTS.boardVotes(before);
-  const vote=v.passed?(c.yes?c:a):!n.yes?n:null;
-  parts.why=vote?vote.name+' · '+vote.job+' “'+vote.why+'”'+(v.passed?' Nora backed the proposal too.':' Marketing’s vote was required.'):'Nora backed the proposal. André and Colette both opposed it, leaving her one vote short.';
- }
  if(h.choice==='h-sweatshirt.1')happened='The new line makes a profit. A private client asks why there’s a hoodie next to a handmade gown.';
  if(h.choice==='h-sweatshirt.3')happened='The workshop takes delivery of two machines. The first apprentices start on Monday.';
  
@@ -83,13 +76,24 @@ export function feedback(s,text){
  'offer.1':'You sign on as menswear director. Only the agreed designs go to the house.',
  'funding-crisis.1':'You cut the collection and keep $2,000 in the business for now.'
  };
- if(concise[h.choice]&&!h.carry)happened=concise[h.choice];
+ if(concise[h.choice]&&!h.carry&&!['h-board-review','h-coalition'].includes(h.scene))happened=concise[h.choice];
+ if(home){
+  const vote=h.choice==='h-coalition.2'||h.choice==='h-board-review.1';
+  if(vote)side=boardResult(s,text);
+  else if(!side)side=reply(h,text);
+  const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
+  const key=h.scene==='h-hire'||h.scene==='h-codes';
+  const impact=h.carry?why:key?what:'';
+  return '<section class="paper effect chair-effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
+   '<div class="effect-item"><p>'+esc(happened)+'</p></div>'+ (impact?'<p class="echo-line">'+esc(impact)+'</p>':'')+movement(h)+
+   '<div class="effect-controls"><button data-receipt="1">'+(h.carry?'See the earlier decisions':'Decision details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
+ }
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
  const scope=h.carry?'How earlier choices mattered':'Why it happened';
  const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
- return '<section class="paper effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
+ return '<section class="paper effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
  '<div class="effect-item"><h2>What happened</h2><p>'+esc(happened)+'</p></div>'+
  '<div class="effect-item"><h2>'+scope+'</h2><p>'+esc(why)+'</p></div>'+
  '<aside class="effect-impact"><h2>What this means for '+(home?'Vauclair':'your label')+'</h2><p>'+esc(what)+'</p>'+cash+'</aside>'+

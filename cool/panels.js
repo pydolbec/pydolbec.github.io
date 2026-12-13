@@ -9,7 +9,7 @@ export function panels(sc,state,textMode=false,compact=false){
  if(state.role==='house'){
   if(isMeeting(sc.id)&&!compact){
    const [n,a,c]=positions(state);
-   lines=lines.slice(0,-4).concat([n,a,c].map(v=>[v.job.toUpperCase()+' DIRECTOR',v.why+' I vote '+(v.yes?'yes.':'no.')]),[['YOU','We need Marketing and one more vote from Strategy or the Workshop.']]);
+   lines=lines.slice(0,-4).concat([n,a,c].map(v=>[v.job.toUpperCase()+' DIRECTOR',v.why]),[['YOU','If I call a vote, I need Nora and one other director.']]);
   }
   lines=lines.map(([w,t])=>[speaker(w),t]);
  }

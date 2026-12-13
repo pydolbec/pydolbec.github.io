@@ -33,14 +33,14 @@ export function houseChallenge(s){
  if(s.role!=='house')return '';
  const f=s.flags,[title,detail]=problems[s.current];
  const changes={
-  'h-collab':f.joint_mandate?'':f.board_veto?'The board keeps the final say. Is a one-season offer worth making on those terms?':'The board will allow one season. Is that enough to build a relationship worth pursuing?',
+  'h-collab':f.joint_mandate?'The board cleared a permanent deal. How long do you want to work together?':f.board_veto?'You kept final approval at Vauclair. Will you offer a single collection on those terms?':f.review_commissioned?'You chose a trial. What can you offer the founder for one season?':'The board rejected shared control. Is a one-season deal still worth making?',
   'h-bomber':f.shared_outlet_identity?(has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Discount stores sell your logo and the workshop is stretched. Can a $30,000 jacket still feel exclusive?':'Two retailers are ordering less because your logo appears on discount clothes. Can a $30,000 jacket restore their confidence?'):has(s,'h-sweatshirt.1')&&has(s,'h-collab.2')?'Two collections use the same machines. Can the workshop still give a $30,000 jacket the finish clients expect?':'',
-  'h-board-review':!OTS.boardVotes(s).marketing?'Marketing voted no. You need the board’s permission to interview someone from outside high fashion.':!OTS.boardVotes(s).passed?'Marketing supports an open search. Neither Strategy nor the Workshop will give it the second vote it needs.':'The board can add the streetwear designer to your shortlist. Do you want to interview him?',
-  'h-coalition':!OTS.boardVotes(s).marketing?'Marketing doubts the collection will sell. You can offer one season, but a permanent partnership needs board approval.':OTS.boardVotes(s).passed?'You can authorize one season yourself. Will you ask the board to let both teams approve designs every season?':'Marketing backs the deal, but neither director will join it. Joint control needs a second vote. What can you offer instead?',
+  'h-board-review':'You can hire a veteran or a couture designer. Should you ask the board to let you interview the streetwear designer too?',
+  'h-coalition':'The label wants an equal say in every collection. You can offer one season yourself. Will you ask the board to go further?',
   'h-workshop':f.codes_lock?'You protected the signature cuts. Who shares approval with the workshop?':'',
   'h-codes':has(s,'h-sweatshirt.3')?'Your new apprentices can reproduce the old shoulder in a different cut. How much freedom will you give the director?':'',
   'h-drops':has(s,'h-official.2')?'The buyers from your trial left their numbers. What can you offer them between shows?':'',
-  'h-hire':f.joint_mandate?'The 2017 vote already authorized an outside hire. Who should lead menswear?':f.restricted_mandate?'The search was limited to established designers. Should you promote the veteran or recruit the couture star?':'',
+  'h-hire':f.joint_mandate?'The 2017 vote let you interview an outsider. Who should lead menswear?':has(s,'h-board-review.2')?'You limited the search to established designers. Who gets the job?':f.restricted_mandate?'The board refused the outside interview. Which of the two remaining candidates can bring in new buyers?':'The board approved the interview. Who should lead menswear?',
   'h-story':f.open_criteria?'Street designers now sit on the committee. Who could they reach with a scholarship call?':''
  };
  return '<aside class="culture-context" aria-label="Cultural relevance"><div class="eyebrow">The house’s central challenge</div><h2>'+title+'</h2><p>'+(changes[s.current]||detail)+'</p></aside>';

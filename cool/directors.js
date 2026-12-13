@@ -40,13 +40,11 @@ export function positions(s){
  return team.map(([name,job],i)=>({name,job,yes:[v.marketing,v.strategy,v.atelier][i],why:[sales,strategy,craft][i]}));
 }
 export function votePanel(s,text){
- const v=OTS.boardVotes(s),hire=s.current==='h-board-review';
- const subject=hire?'Interview the streetwear designer':'Share creative control';
- const verdict=v.passed?'You have the votes':v.marketing?'One more vote needed':'Marketing’s vote is required';
- return '<section class="tally vote-panel" aria-label="Board vote"><div class="vote-heading"><b>Vote · '+subject+'</b><button data-board="votes">Hear the directors</button></div><p class="vote-rule">You need Marketing and either Strategy or the Workshop.</p><div class="ballots">'+positions(s).map(({name,job,yes,why},i)=>
-  '<div class="ballot '+(yes?'supports':'opposes')+'">'+(text?'':head(i))+'<div><span><span class="vote-name">'+name+' · </span>'+job+' <b>'+(yes?'Yes':'No')+'</b></span><small>'+why+'</small></div></div>').join('')+'</div><div class="verdict">'+verdict+'</div></section>';
+ const hire=s.current==='h-board-review';
+ const rule=hire?'An interview also commits you to training and workshop reviews.':'Approval would also let you interview an outsider for menswear.';
+ return '<section class="tally vote-panel" aria-label="Before the vote"><div class="vote-heading"><b>Before you decide</b><button data-board="votes">Hear the directors →</button></div><p class="vote-rule">A vote needs Nora and one other director. '+rule+'</p><div class="ballots">'+positions(s).map(({name,job,why},i)=>
+  '<div class="ballot">'+(text?'':head(i))+'<div><span>'+name+' · '+job+'</span><small>'+why+'</small></div></div>').join('')+'</div></section>';
 }
 export function hearing(s,text){
- return '<p>'+(s.current==='h-coalition'?'Only the proposal to share creative control requires a vote. You can authorize one season yourself.':'You need permission to interview a candidate from outside high fashion. Choosing the director comes later.')+'</p><div class="roster">'+positions(s).map(({name,job,yes,why},i)=>'<div>'+(text?'':head(i))+'<p><b>'+name+' · '+job+' · '+(yes?'Yes':'No')+'</b>“'+why+'”</p></div>').join('')+'</div><p>Marketing must support the proposal, along with Strategy or the Workshop.</p>';
+ return '<p>'+(s.current==='h-coalition'?'Only sharing control requires a vote. You can negotiate one season yourself.':'An interview requires a vote. You still choose who gets the job.')+'</p><div class="roster">'+positions(s).map(({name,job,why},i)=>'<div>'+(text?'':head(i))+'<p><b>'+name+' · '+job+'</b>“'+why+'”</p></div>').join('')+'</div><p>A proposal needs Nora and either André or Colette.</p>';
 }
-

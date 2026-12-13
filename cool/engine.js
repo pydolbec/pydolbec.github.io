@@ -1,3 +1,4 @@
+import {houseLines,lockReason,meetingOptions} from './mandate.js';
 /* Off the Street next: deterministic authored-scene engine, prototype 0.4. */
 import {houseEnding} from './house.js';
 const OTS = (() => {
@@ -30,8 +31,8 @@ const OTS = (() => {
   const cs=story.scenes[s.current].choices;
   return cs.filter(c=>!c.fallback&&(!c.visibleWhen||matches(s,c.visibleWhen))).map(c=>{
    const reasons=[];if(s.role==='street'&&s.resources.$+(c.e.$||0)<0)reasons.push('You don’t have enough money for this.');
-   if(c.requires&&!matches(s,c.requires))reasons.push(c.reason||'You need their agreement first.');
-   return {...c,available:!reasons.length,unavailableReason:reasons.join(' ')};
+   if(c.requires&&!matches(s,c.requires))reasons.push((s.role==='house'&&lockReason(s,c.id))||c.reason||'You need their agreement first.');
+   return {...c,...(s.role==='house'?meetingOptions[c.id]:null),available:!reasons.length,unavailableReason:reasons.join(' ')};
   });
  }
  function dialogue(story,s){
@@ -48,7 +49,7 @@ const OTS = (() => {
     ['WORKSHOP DIRECTOR',v.atelier?'My team will have what it needs to make the clothes. I vote yes.':'My cutters have no time for the extra work. I vote no.'],
     ['YOU','We need Marketing and one more vote, from Strategy or the Workshop.']];
   }
-  return lines;
+  return s.role==='house'?houseLines(s,lines):lines;
  }
  function choose(story,s,id){
   if(s.finished)throw Error('Game is over'); const sc=story.scenes[s.current];const available=choices(story,s).filter(x=>x.available),c=available.find(x=>x.id===id); if(!c)throw Error('Choice unavailable: '+id);
@@ -111,9 +112,10 @@ const OTS = (() => {
   }
   finance={before,after:before+(e.$||0),entries};
   }
+  const {co,ex}=s.resources;
   for(const [k,n] of Object.entries(e)){let v=(s.resources[k]??0)+n;s.resources[k]=['cr','cm','ex','co'].includes(k)?Math.max(0,Math.min(story.max,v)):v;}
   if(s.resources.$<0)throw Error('Negative cash');
-  s.history.push({year:sc.year,scene:sc.id,choice:id,label:c.l,tag:c.tg,outcome,effects:e,...(available.length===1?{transition:true}:{}),...(carry?{carry}:{}),...(finance?{finance}:{})});
+  s.history.push({year:sc.year,scene:sc.id,choice:id,label:c.l,tag:c.tg,outcome,effects:e,...(s.role==="house"?{change:{co:s.resources.co-co,ex:s.resources.ex-ex}}:{}),...(available.length===1?{transition:true}:{}),...(carry?{carry}:{}),...(finance?{finance}:{})});
   return next(story,s);
  }
  function ending(story,s){const r=s.resources,f=s.flags;let title,position;

@@ -43,18 +43,17 @@ export function reviewCopy(s){
   if(index===0)return [
    'Who walks into Vauclair?',
    pick('h-outlets.2')?'You closed the outlets. Private clients came back for fittings, and Colette could concentrate on the main collection.':f.segmented_outlets?'Giving the outlets a different name helped boutique clients tell the two lines apart. Colette can commit her team to the main collection.':'You kept the same initials on both lines. Now a retailer can point to a discount bag when you ask for a premium price.',
-   take('h-generation-gap','Your film about craftsmanship filled the appointment book with familiar names. Nora still needs a way to reach their children.','The rapper’s fans shared the campaign. Nora needs to find out how many will buy the clothes.','Nora left the pop-ups with a list of people she can invite back. She can now check which shoppers come back.'),
+   take('h-generation-gap','Your film about craftsmanship filled the appointment book with familiar names. Nora still needs a way to reach their children.','The rapper’s fans shared the campaign. Nora needs to find out how many will buy the clothes.','Nora collected names at the pop-ups. Now she can track who returns.'),
    'Paris is debating who deserves a runway slot. Should the people setting the trends get to show alongside you?'];
   if(index===1){
-   const team=positions(s),v=OTS.boardVotes(s);
-   const ally=team[2].yes?'Colette':'André';
-   return ['Can you share the collection?',
-    take('h-sweatshirt','Hoodies brought younger buyers into the boutiques. A permanent second line would put more work on the same machines.','You kept the perfume and handbag profits in reserve. Nora can accept more risk, but she still needs evidence of demand.','You bought machines and trained apprentices. Colette says her team can take on a second collection.'),
-    take('h-committee','Independent designers now vote on admissions. They can also help you find new talent.','The new showcase gave buyers a way to see streetwear labels without changing who runs the official calendar.','You kept the committee closed. Buyers started looking for new labels outside the official shows.'),
-    !v.marketing?'Nora still doubts the collection will sell. Even two other directors together cannot authorize shared control.':v.passed?'Nora and '+ally+' are ready to back a permanent partnership. You decide how much authority to offer.':'Nora sees buyers for the collection. She needs André or Colette to approve shared control.'];
+   const [n,a,c]=positions(s);
+   return ['Should you share creative control?',
+    take('h-sweatshirt','You put hoodies in the boutiques. Younger shoppers came in, but some longtime clients questioned the change.','You set aside handbag and perfume profits. Nora can afford a slow launch.','Your new machines and apprentices give Colette room for another collection.'),
+    take('h-committee','Independent labels now help choose who shows in Paris. They can introduce you to designers your recruiters miss.','The separate showcase brings buyers to new labels while the old committee keeps control of the calendar.','You kept the committee closed. Buyers began finding designers outside the official shows.'),
+    'Tomorrow the board meets. '+(n.yes?'Nora sees demand. ':'Nora doubts enough buyers will come. ')+(a.yes?'André trusts the house’s reputation. ':'André fears losing exclusivity. ')+(c.yes?'Colette can take on the work.':'Colette’s workshop is full.')];
   }
   return ['Who decides what Vauclair makes?',
-   f.joint_mandate?'The 2017 vote gave you authority to interview an outsider. You didn’t need another vote when the menswear job opened.':f.renewed_mandate?'The first meeting left you with a one-season limit. A second vote let you interview an independent designer for menswear.':pick('h-board-review.2')?'You kept the search inside established fashion. The independent designer never reached the interview table.':'The board blocked the open search. The veteran and the couture designer were the only candidates left.',
+   f.joint_mandate?'The 2017 vote gave you authority to interview an outsider. You didn’t need another vote when the menswear job opened.':f.renewed_mandate?'The first meeting left you with a one-season limit. The board later approved an outside interview for menswear.':pick('h-board-review.2')?'You kept the search inside established fashion. The independent designer never reached the interview table.':'The board blocked the open search. The veteran and the couture designer were the only candidates left.',
    f.hired?take('h-workshop','You hired the independent designer and gave the workshop an equal vote. Both sides have to approve the clothes.','You hired the independent designer. Colette can still reject a pattern before it goes into production.','You hired the independent designer and gave him the last word at fittings. The workshop received training to make his designs.'):
     (pick('h-hire.2')?'The workshop veteran took over menswear. ':'The couture designer took over menswear. ')+take('h-stake','You also bought control of a younger label. Its founders now answer to you.','You financed another label while its founders kept control of their designs.','You left the independent label to seek another investor.'),
    take('h-final-rope','You delayed the campaign so the illustrator could approve the credit. Customers can see whose work they’re looking at.','You paid the illustrator privately. The posters name only Vauclair.','You kept the launch date. The illustrator published the original drawing for customers to compare.')];
@@ -76,7 +75,11 @@ export function reviewCopy(s){
 }
 export function review(s,text,inJournal=false){
  const i=period(s),[title,a,b,c]=reviewCopy(s);
+ const home=s.role==='house',r=s.resources;
+ const assessment=home?(r.co>=6?(r.ex>=6?'You’re reaching younger buyers and keeping the house exclusive.':'You’re reaching younger buyers, but the house feels less exclusive.'):(r.ex>=6?'The house remains exclusive. Younger buyers are still looking elsewhere.':'You’re losing the appeal of exclusivity without securing a younger audience.')):'';
+ const line=(label,value)=>'<p><strong>'+label+'</strong> '+value+'</p>';
+ const body=home?line('Your decisions',a+' '+b)+line('Where you stand',assessment):'<p>'+a+'</p><p>'+b+'</p>';
  const art=text?'':plate(i*2+(s.role==='house'?1:0));
- return '<section class="'+(inJournal?'archived':'paper')+' period-page'+(art?' with-art':'')+'">'+art+'<div class="report-copy"><div class="eyebrow">'+years[i]+' · '+(s.role==='house'?'Chair’s review':'Label review')+' · '+(i+1)+' of 3</div><h1>'+title+'</h1><p>'+a+'</p><p>'+b+'</p><aside><b>'+(i===2?'At the close of 2020':'Looking ahead')+'</b>'+c+'</aside>'+(inJournal?'':'<button data-continue-review>'+(s.finished?'See your ending':'Continue to '+s.year)+' →</button>')+'</div></section>';
+ return '<section class="'+(inJournal?'archived':'paper')+' period-page'+(art?' with-art':'')+'">'+art+'<div class="report-copy"><div class="eyebrow">'+years[i]+' · '+(s.role==='house'?'Chair’s review':'Label review')+' · '+(i+1)+' of 3</div><h1>'+title+'</h1>'+body+'<aside><b>'+(i===2?'At the close of 2020':home?'Your next decision':'Looking ahead')+'</b>'+c+'</aside>'+(inJournal?'':'<button data-continue-review>'+(s.finished?'See your ending':'Continue to '+s.year)+' →</button>')+'</div></section>';
 }
 

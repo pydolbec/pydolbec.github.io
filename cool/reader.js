@@ -1,6 +1,5 @@
 import {consequence} from './consequences.js';
 import {period} from './reviews.js';
-import {boardCard} from './presence.js';
 import {votePanel,isMeeting} from './directors.js';
 import {story} from './content.js';
 import {OTS} from './engine.js';
@@ -13,7 +12,7 @@ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 export function background(s,other,text){
  const sc=story.scenes[s.current],market=s.market.at(-1);
  const previous=echo(s,other,text).replace('<details>','<details open>');
- return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(sc.setup?'<p>'+esc(sc.setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
+ return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(sc.setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. To interview an outsider, you need the board’s approval. The final appointment is yours.':sc.setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
 }
 export function page(s,other,text){
  const sc=story.scenes[s.current],choices=OTS.choices(story,s);
@@ -24,7 +23,7 @@ export function page(s,other,text){
  const tally=isMeeting(sc.id)?votePanel(s,text):'';
  const options=s.role==='street'?streetChoices(s,choices):'<div class="choices">'+choices.map(c=>'<button data-choice="'+c.id+'" '+(c.available?'':'disabled')+'><span>'+esc(c.l)+'</span>'+(c.available?'':'<small>'+esc(c.unavailableReason)+'</small>')+'</button>').join('')+'</div>';
  return '<section class="paper play'+(tally?' meeting':'')+'"><div class="scene-heading"><div class="scene-title"><time>'+sc.year+'</time><h1>'+esc(tally?(sc.id==='h-coalition'?'Sharing control':'Opening the search'):sc.title)+'</h1></div><div class="scene-meta"><span>'+(tally?'Board meeting':esc(s.name))+' · Decision '+(s.history.filter(h=>!h.transition).length+1)+'</span><button data-context="1">'+(past?'Other story & context':'Context')+'</button></div></div>'+
- houseChallenge(s)+streetChallenge(s)+'<div class="sequence">'+stage+'</div><section class="decisions" aria-label="Your decision">'+(tally||boardCard(s,text,'decision'))+options+'</section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next</button></nav></section>';
+ houseChallenge(s)+streetChallenge(s)+'<div class="sequence">'+stage+'</div><section class="decisions" aria-label="Your decision">'+tally+(sc.id==='h-outlets'?'<aside class="briefing"><b>Your 2020 goals</b> Win younger buyers and keep Vauclair exclusive. Bring both bars to the gold mark or higher.</aside>':'')+options+'</section><nav class="turn" aria-label="Scene pages" hidden><button data-step="-1">Back</button><span aria-live="polite"></span><button data-step="1">Next</button></nav></section>';
 }
 // Match dialogue in reading order, including extra lines before or after the art.
 // A panel without dialogue can share a text page, so keep its exact return page.

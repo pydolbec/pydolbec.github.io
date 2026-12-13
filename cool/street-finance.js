@@ -197,6 +197,10 @@ export function turnText(s,h){
  const signed=n=>n>0?'+'+n:n===0?'0':'−'+Math.abs(n);
  if(carry){
   const stat=carry.key==='co'?'Cultural relevance':'Exclusivity';
+  if(s.role==='house'&&!s.finished){
+   const direction=n=>n>0?'rose':n<0?'fell':'held steady';
+   return escape(carry.now)+'<span class="turn-effect"><b>Earlier decisions</b></span>'+carry.items.map(i=>'<span class="turn-effect"><b>'+escape(i.label)+'</b> · '+escape(i.text)+'</span>').join('')+'<span class="turn-effect"><b>'+stat+' '+direction(carry.after-carry.before)+' overall.</b></span>';
+  }
   const projected=carry.before+h.effects[carry.key];
   const detail=carry.items.map(i=>escape(i.label)+' '+signed(i.points)).join(' · ');
   return escape(carry.now)+'<span class="turn-effect"><b>'+stat+' from this choice '+signed(carry.base)+'</b></span><span class="turn-effect"><b>Earlier decisions</b> · '+detail+'<br>'+carry.items.map(i=>escape(i.text)).join(' ')+'</span><span class="turn-effect"><b>'+stat+' overall '+carry.before+' → '+carry.after+'</b>'+(projected===carry.after?'':carry.after===0?' (minimum 0)':' (maximum '+story.max+')')+'</span>';
