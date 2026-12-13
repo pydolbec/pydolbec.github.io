@@ -110,9 +110,35 @@ function closingReview(s,copy,text,inJournal){
  const voices=lines.map((line,i)=>'<div class="judgement">'+(text?'':head(i))+'<div><b>'+team[i][0]+' · '+team[i][1]+'</b><p>“'+line+'”</p></div></div>').join('');
  return '<section class="'+(inJournal?'archived':'paper')+' period-page close-review'+(art?' with-art':'')+'"><div class="closing-art">'+art+'<p>'+chair+' '+hire+'</p></div><div class="report-copy"><div class="eyebrow">2017–2020 · Board review · 3 of 3</div><h1>'+title+'</h1>'+voices+(inJournal?'':'<button data-continue-review>See your ending →</button>')+'</div></section>';
 }
+export function crewMemories(s){
+ const f=s.flags,did=id=>s.history.some(h=>h.choice===id);
+ const rows=[
+  ['Maya',f.maya_departed?'Maya left after you paid her for the designs. You kept the rights.':
+    f.shared_credit?(f.partner_consent?'I sold my rights to the prints. You kept my name on them.':'You asked me which designs to print. I could finally say no.'):
+    f.collective_credit?'I kept the first tag with all our names on it.':
+    f.crew_credit?'I still have the article that named the whole crew.':'Remember hanging those first forty shirts up to dry? We ran out of room.'],
+  ['Luc',did('make.1')?'When you moved production to Italy, I gave your Friday slot to another label.':
+    f.local_invest?'The apprentice you paid to train runs my second shift now.':
+    f.split_production?'Other shops took the extra orders. I still got to make the pieces people knew you for.':
+    f.limited_capacity?'I had to tell shops they’d get fewer shirts. You kept every order here.':'I remember fitting your orders in between the bigger jobs.']
+ ];
+ if(did('night.2'))rows.push(['Rafi',f.rafi_fee?'You paid me up front. Every shirt we sold earned me a little more.':
+   f.partner_consent?'I sold you my share of the designs. My name stayed on the shirts.':
+   f.rafi_partner?'We split the designs fifty-fifty. Even a big buyer had to ask us both.':'We sold the last shirt before I even got onstage.']);
+ return rows;
+}
+function crewReview(s,a,c,text,inJournal){
+ const art=text?'':plate(4);
+ const notes=crewMemories(s).map(([who,line])=>{
+  const left=who==='Maya'&&s.flags.maya_departed;
+  return '<div class="judgement"><div><b>'+who+'</b><p>'+(left?line:'“'+line+'”')+'</p></div></div>';
+ }).join('');
+ return '<section class="'+(inJournal?'archived':'paper')+' period-page close-review crew-review'+(art?' with-art':'')+'"><div class="closing-art">'+art+'<p>'+a+' '+c+'</p></div><div class="report-copy"><div class="eyebrow">2017–2020 · Label review · 3 of 3</div><h1>The people behind the label</h1>'+notes+(inJournal?'':'<button data-continue-review>See your ending →</button>')+'</div></section>';
+}
 export function review(s,text,inJournal=false){
  const i=period(s),[title,a,b,c]=reviewCopy(s);
  const home=s.role==='house',r=s.resources;
+ if(!home&&i===2)return crewReview(s,a,c,text,inJournal);
  if(home&&i===2)return closingReview(s,[title,a,b,c],text,inJournal);
  const assessment=home?(r.co>=6?(r.ex>=6?'You’re reaching younger buyers and keeping the house exclusive.':'You’re reaching younger buyers, but the house feels less exclusive.'):(r.ex>=6?'The house remains exclusive. Younger buyers are still looking elsewhere.':'You’re losing the appeal of exclusivity without securing a younger audience.')):'';
  const line=(label,value)=>'<p><strong>'+label+'</strong> '+value+'</p>';

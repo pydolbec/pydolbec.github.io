@@ -1,4 +1,4 @@
-import {houseLines,lockReason,meetingOptions,hireOutcome} from './mandate.js';
+import {houseLines,lockReason,terms,hireOutcome,rivalWeek} from './mandate.js';
 /* Off the Street next: deterministic authored-scene engine, prototype 0.4. */
 import {houseEnding} from './house.js';
 const OTS = (() => {
@@ -32,7 +32,7 @@ const OTS = (() => {
   return cs.filter(c=>!c.fallback&&(!c.visibleWhen||matches(s,c.visibleWhen))).map(c=>{
    const reasons=[];if(s.role==='street'&&s.resources.$+(c.e.$||0)<0)reasons.push('You don’t have enough money for this.');
    if(c.requires&&!matches(s,c.requires))reasons.push((s.role==='house'&&lockReason(s,c.id))||c.reason||'You need their agreement first.');
-   return {...c,...(s.role==='house'?meetingOptions[c.id]:null),available:!reasons.length,unavailableReason:reasons.join(' ')};
+   return {...c,...(s.role==='house'?terms(s,c.id):null),available:!reasons.length,unavailableReason:reasons.join(' ')};
   });
  }
  function dialogue(story,s){
@@ -72,8 +72,8 @@ const OTS = (() => {
    if(sc.id==='h-hire'&&s.flags.separate_showcase&&(id==='h-hire.1'||did('h-collab.2'))){
     outcome+=id==='h-hire.1'?' The streetwear director brings buyers from the separate showcase to your show.':' Your permanent partner brings buyers from the separate showcase to your show.';
    }
-   if(sc.id==='h-stake'&&s.flags.separate_showcase&&!did('h-collab.2')){
-    earlier('co',-3,'Rival calendar','The showcase you funded now runs its own fashion week. Young buyers skip your show for theirs.');
+   if(rivalWeek(s)){
+    earlier('co',id==='h-stake.2'?-1:-3,'Rival calendar',id==='h-stake.2'?'Two of the three buyers come to the preview. Only one stays at the rival fashion week all day.':'All three buyers spend the day at the rival fashion week. None sees Vauclair’s collection.');
    }
    if(id==='h-final-rope.1'&&(s.flags.archive_dialogue||did('h-street-look.2')))
     earlier('co',1,'Public credit',s.flags.archive_dialogue?'The skateboard makers you credited share the corrected poster.':'The skate designer you paid speaks up for you.');

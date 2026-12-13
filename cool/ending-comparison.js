@@ -1,3 +1,4 @@
+import {pathForState} from './strategy-profile.js';
 import {library,moveStrategy,differences,maxima} from './strategy-explorer.js';
 import {story} from './content.js';
 import {OTS} from './engine.js';
@@ -14,6 +15,31 @@ export function nearby(original){
   const cost=differences(original,p).length*100+distance;
   if(cost<score){score=cost;best=p}
  }
+ // A decision can change the ending without changing a strategy count.
+ // Try each legal substitution, keeping every subsequent action identical.
+ const state=OTS.init(story,role);
+ let single,rank=Infinity;
+ for(const [i,id] of original.choices.entries()){
+  for(const o of OTS.choices(story,state)){
+   if(!o.available||o.id===id)continue;
+   const fork=structuredClone(state);
+   OTS.choose(story,fork,o.id);
+   let j=i+1;
+   for(;j<original.choices.length;j++){
+    const next=original.choices[j];
+    if(fork.finished||fork.current!==next.split('.')[0]||!OTS.choices(story,fork).some(c=>c.id===next&&c.available))break;
+    OTS.choose(story,fork,next);
+   }
+   if(!fork.finished||j!==original.choices.length||OTS.ending(story,fork).title===original.title)continue;
+   const p=pathForState(fork);
+   const distance=p.counts.reduce((n,v,k)=>n+Math.abs(v-original.counts[k]),0);
+   // Show a decisive illustrator dispute first. Otherwise favour one visible step.
+   const priority=['h-final-rope','reverse-rope'].includes(state.current)?0:distance===1?1:distance===0?2:3;
+   if(priority<rank){single=p;rank=priority}
+  }
+  OTS.choose(story,state,id);
+ }
+ if(single)return single;
  for(let i=0;i<6;i++){
   for(const d of [1,-1]){
    const target=original.counts[i]+d;
@@ -29,24 +55,57 @@ export function summaryStats(s){
  const r=s.resources;
  return s.role==='street'?[[r.cr+r.cm,'recognition points'],[money(r.$),'left']]:[[r.co,'cultural relevance'],[r.ex,'exclusivity']];
 }
+const callbacks={
+ 'Double standard':'Skaters recall your legal threat',
+ 'Hoodie dispute':'Skaters recall the copied hoodie',
+ 'Public credit':'Past collaborators speak up for you',
+ 'Rival calendar':'Buyers attend the rival show',
+ 'Guest designers':'Designers bring their own buyers',
+ 'Outlet logo':'Retailers cut orders over the logo',
+ 'Workshop capacity':'The workshop rushes the finish',
+ '2016 trial':'Trial customers return',
+ '2017 pop-ups':'Buyers follow your former partner',
+ '2017 partnership':'Your partner brings buyers back',
+ 'Apprentice training':'Apprentices preserve the cut',
+ 'Committee seats':'The committee recruits new applicants'
+};
+const signed=n=>(n>0?'+':'')+n;
 export function effect(s,h){
  if(!h)return '';
+ const parts=[];
  if(s.role==='street'){
-  if(!h.finance)return '';
-  const value=h.finance.after-h.finance.before;
-  const entries=h.finance.entries;
-  if(entries.length>1||entries.some(e=>e.kind==='repayment'||e.reason.startsWith('Payment after costs from'))){
-   const parts=entries.filter(e=>e.amount).map(e=>(e.kind==='repayment'?'Repay ':e.reason.startsWith('Payment after costs from')?'Prior orders +':e.amount<0?'Spend ':'Receive ')+money(e.amount));
-   if(parts.length)return parts.join(' · ');
+  for(const [key,name] of [['cr','Streetwear'],['cm','Fashion']]){
+   let before=story.initial.street[key];
+   for(const row of s.history){
+    const after=Math.max(0,Math.min(story.max,before+(row.effects[key]||0)));
+    if(row.choice===h.choice){
+     if(after!==before)parts.push(name+' '+signed(after-before));
+     break;
+    }
+    before=after;
+   }
   }
-  return value===0?'No budget change':(h.choice==='shelf.1'?'Earn ':value>0?'Gain ':'Spend ')+money(value);
+  if(h.effects.au)parts.push('Creative freedom '+signed(h.effects.au));
+  const ownership={'stake.1':'Buyer owns 51%','stake.2':'You keep a majority','stake.3':'Shared ownership','stake.4':'You keep 100%'};
+  if(ownership[h.choice])parts.push(ownership[h.choice]);
+  const cash=h.finance?.after-h.finance?.before;
+  if(cash)parts.push((cash>0?'+':'−')+money(Math.abs(cash))+' net');
+  else if(h.finance?.entries.some(e=>e.amount))parts.push('$0 net');
+  if(h.finance?.entries.some(e=>e.reason.startsWith('Payment after costs from')))parts.push('Includes earlier orders');
+  if(h.finance?.entries.some(e=>e.kind==='repayment'))parts.push('After repayment');
+  if(h.choice==='funding-crisis.1')parts.push('$2,000 due later');
+  if(h.choice==='funding-crisis.2')parts.push('$4,000 to repay');
+  return parts.join(' · ')||'No immediate point or cash change';
  }
- const labels={co:'Relevance',ex:'Exclusivity',ct:'Control'};
- const delta={...h.effects};
- if(h.carry)delta[h.carry.key]=h.carry.base;
- const parts=Object.keys(labels).filter(k=>delta[k]).map(k=>labels[k]+' '+(delta[k]>0?'+':'')+delta[k]);
- if(h.carry)for(const item of h.carry.items)parts.push(item.label+' '+(item.points>0?'+':'')+item.points);
- return parts.join(' · ')||'No score change';
+ for(const [key,name] of [['co','Relevance'],['ex','Exclusivity']]){
+  if(h.change[key])parts.push(name+' '+signed(h.change[key]));
+ }
+ if(h.effects.ct&&h.scene!=='h-final-rope')parts.push('Control '+signed(h.effects.ct));
+ if(h.carry){
+  if(!h.change[h.carry.key])parts.push(h.carry.key==='co'?'Relevance unchanged':'Exclusivity unchanged');
+  parts.push(...h.carry.items.map(x=>callbacks[x.label]||x.text));
+ }
+ return parts.join(' · ')||'No immediate score change';
 }
 export function reason(a,b,edits){
  const r=b.resources,f=b.flags,old=a.resources;
@@ -55,6 +114,11 @@ export function reason(a,b,edits){
  if(!edits.length)return 'You’re looking at the original decisions. Drag a dot or browse the endings to compare another path.';
  const prefix=same?'Same ending. ':'';
  if(b.role==='house'){
+  if(!same&&edits.length===1&&edits[0].scene==='h-final-rope'){
+   const action={'h-final-rope.1':'Paying and crediting the illustrator','h-final-rope.2':'Settling privately','h-final-rope.3':'Launching without a settlement'}[edits[0].to];
+   const delta=[['co','relevance'],['ex','exclusivity']].filter(([k])=>r[k]!==old[k]).map(([k,label])=>label+' from '+old[k]+' to '+r[k]).join(' and ');
+   return action+' changes '+delta+'. Vauclair needs at least 6 in each.';
+  }
   if(r.co<6||r.ex<6)return prefix+'Vauclair needs 6 points each in cultural relevance and exclusivity. '+(r.co<6&&r.ex<6?'Both fall short.':r.co<6?'The house keeps its prestige but loses younger buyers.':'Younger buyers come back, but the house loses some of its exclusivity.');
   const rule='Both scores reach at least 6. ';
   if(f.joint_council)return prefix+rule+'The director and workshop now share the final vote on designs.';
@@ -63,6 +127,7 @@ export function reason(a,b,edits){
   const control=r.ct-(b.history.find(h=>h.scene==='h-final-rope')?.effects.ct||0);
   return prefix+rule+'With '+control+' control points before the final campaign, '+(control>=3?'Vauclair’s leadership keeps the final say.':'the new head of menswear has room to lead.');
  }
+ if(f.cd&&a.flags.cd&&!same)return 'Your creative freedom changes from '+old.au+' to '+r.au+'. You need 2 to change how Vauclair works.';
  if(f.cd)return prefix+'You take the menswear job at Vauclair. '+(r.au>=2?'You have enough creative freedom to change how the house works.':'With fewer than 2 creative freedom points, you have to work within the house’s rules.');
  if(f.sold)return prefix+'You sell 51% of your label. The buyer gains control, regardless of how many recognition points you earn.';
  if(f.paused_label)return prefix+'You put production on hold to pay the bills. Your income now comes from design commissions.';
@@ -70,6 +135,10 @@ export function reason(a,b,edits){
  const total=r.cr+r.cm;
  if(edits.length===1&&edits[0].to==='shelf.2'&&old.cr+1===r.cr&&old.cm+1===r.cm&&total>=18&&old.cr+old.cm<18)
   return 'The pop-up draws a crowd and catches a luxury buyer’s eye. You gain a point in streetwear and another in high fashion. That brings you from '+(total-2)+' to '+total+' points, enough for this ending.';
+ if(!same&&!a.flags.cd&&!a.flags.paused_label&&!a.flags.sold){
+  const diff=[['cr','Streetwear'],['cm','High fashion']].filter(([k])=>r[k]!==old[k]).map(([k,label])=>label+' recognition goes from '+old[k]+' to '+r[k]+'. ').join('');
+  return diff+'Your total goes from '+(old.cr+old.cm)+' to '+total+'. You need 6 in each audience and 18 overall for your own house.';
+ }
  return prefix+'You keep control and earn '+r.cr+' points in streetwear and '+r.cm+' in high fashion. '+(total>=18?'That meets both requirements for your own house, 6 in each and 18 in total.':'You reach 6 in each audience but fall short of the 18 total needed for your own house.');
 }
 

@@ -44,9 +44,9 @@ export function houseChallenge(s){
   'h-story':f.open_criteria?'Street designers now sit on the committee. Who could they reach with a scholarship call?':''
  };
  if(s.current==='h-hire'&&f.separate_showcase&&!has(s,'h-collab.2')){
-  changes['h-hire']=f.restricted_mandate?(has(s,'h-board-review.2')?'You limited the shortlist.':'The board blocked the streetwear candidate.')+' The showcase you funded now competes for buyers. Who can win them back?':'Your separate showcase now competes for buyers. The streetwear designer could bring them back. Who should lead?';
+  changes['h-hire']=f.restricted_mandate?(has(s,'h-board-review.2')?'You limited the shortlist.':'The board blocked the streetwear candidate.')+' The showcase you funded now competes for buyers. Who can win them back?':'Your separate showcase now competes for buyers. The streetwear designer could draw some back this season. Who should lead?';
  }
- if(s.current==='h-stake'&&f.separate_showcase&&!has(s,'h-collab.2'))changes['h-stake']='Your showcase has become a rival fashion week. The label wants investment. How much control do you want in return?';
+ if(s.current==='h-stake'&&f.separate_showcase&&!has(s,'h-collab.2'))changes['h-stake']='The rival fashion week has drawn buyers away. Would you settle for a minority stake to get those buyers back?';
  return '<aside class="culture-context" aria-label="Cultural relevance"><div class="eyebrow">The house’s central challenge</div><h2>'+title+'</h2><p>'+(changes[s.current]||detail)+'</p></aside>';
 }
 const voices={
@@ -146,8 +146,19 @@ const last={
 };
 export function coda(s,mode){
  const id=s.history.at(-1).choice,[group,title,alt,line]=last[id];
- const tie=s.role==='house'?(has(s,'h-monogram.1')?'Years earlier, you sent a skate label a letter demanding it stop using Vauclair’s initials.':s.flags.archive_dialogue?'The skateboard exhibition you hosted years earlier still lists every maker by name.':''):group==='portrait'?(has(s,'copy.1')?'In 2010, you posted the same kind of comparison when you saw your print on Vauclair’s runway.':has(s,'copy.2')?'In 2010, you hired a lawyer when you saw your own print on Vauclair’s runway.':'In 2010, you responded to Vauclair’s use of your print by making a new shirt.'):followUp(s,id);
- return '<section class="coda"><div class="eyebrow">After your last decision</div><h2>'+title+'</h2>'+picture(group,Number(id.split('.')[1])-1,alt,mode)+'<p>'+line+'</p>'+(tie?'<p>'+tie+'</p>':'')+'</section>';
+ const access=group==='doors';
+ const first=access?0:2;
+ const then=access?'You and Maya printed forty shirts in a basement. You needed someone to introduce you to buyers.':
+  s.role==='house'?'Two designers in a basement saw their print on Vauclair’s runway. Neither had been asked.':
+  has(s,'copy.1')?'You posted your shirt beside a photo from Vauclair’s runway. People shared the comparison across the forums.':
+  has(s,'copy.2')?'You had a lawyer write to Vauclair about your print. The house denied copying it.':
+  'When Vauclair used your print, you answered with a new shirt. It sold out by Sunday.';
+ const after=access?followUp(s,id):'';
+ const caption=access?'You and Maya print the first shirts in the basement.':'The basement print beside a photograph of the same design on Vauclair’s runway.';
+ const opening=mode?'':'<img class="then-print" src="'+OPENING_ART[first]+'" alt="'+caption+'">';
+ const closing=picture(group,Number(id.split('.')[1])-1,alt,mode);
+ const frame=(year,img,copy)=>'<figure>'+img+'<figcaption><b>'+year+'</b> '+copy+'</figcaption></figure>';
+ return '<section class="coda decade-pair"><h2>'+title+'</h2>'+frame(2010,opening,then)+frame(2020,closing,line+(after?' '+after:''))+'</section>';
 }
 export function people(s){
  const f=s.flags,r=s.resources,did=k=>has(s,k);

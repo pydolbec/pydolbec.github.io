@@ -146,6 +146,7 @@ export function mountEndingMap(root,actual,{hasActual=true,played=null}={}){
   selector.value=current.title;
   q('[data-delta]').textContent=!first?'Original choices':multi?edits.length+' scenes changed':story.scenes[first.scene].year+'  /  One decision changed';
   q('[data-pair]').innerHTML=first?(multi?`<div class="hy-row hy-first">First change · ${story.scenes[first.scene].year}<button data-open="history">See all ${edits.length} changes</button></div>`:'')+pair(first):`<h3>${esc(initial.title)}</h3>${esc(explanations[initial.title].text)}`;
+  q('.hy-info span').textContent=edits.length&&current.counts.every((n,i)=>n===initial.counts[i])?'The dots overlap. These choices have the same strategy counts.':'Drag a numbered dot to try a different mix of choices.';
   q('[data-why]').textContent=warning||reason(original,alternative,edits);
   const replayAt=original.history.findIndex(h=>h.choice===first?.from&&!h.transition);
   q('[data-replay-action]').innerHTML=played?'<button data-return="1">Return to original</button>':!hasActual||!first||replayAt<0?'<button data-another>Try another path</button>':`<button data-fork="${replayAt}">Replay from ${original.history[replayAt].year} ${icon('next')}</button>`;

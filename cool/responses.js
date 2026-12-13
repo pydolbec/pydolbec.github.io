@@ -379,7 +379,7 @@ export function reactions(s){
    else if(has('h-monogram.1'))lines[1]=against('We threatened skaters over our initials. Why ignore this artist’s claim?');
    break;
  }
- if(h.scene==='h-stake'&&s.flags.separate_showcase&&h.carry)lines[1]=wary('We kept our slot in Paris. Now their show is taking our audience.');
+ if(h.scene==='h-stake'&&s.flags.separate_showcase&&h.carry)lines[1]=h.choice==='h-stake.2'?supports('Two buyers came back because the founders invited them.'):wary('Three empty seats. Next year we need to check their dates first.');
  if(h.scene==='h-hire'&&s.flags.separate_showcase&&(s.flags.hired||has('h-collab.2'))){
   lines[0]=supports(h.choice==='h-hire.1'?'He knows the buyers who go to the showcase.':'Our partner can introduce him to the showcase crowd.');
  }

@@ -151,3 +151,21 @@ body #main .paper.chair-effect.paired{
  body[data-role=house]:has(.more-page:not([hidden])) .mast .toolbar button{padding-inline:6px}
  body[data-role=house]:has(.more-page:not([hidden])) .mast .board-faces{display:none}
 }
+
+/* A matched pair of scenes from the same decade. */
+#main .last-page .coda.decade-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-items:start;gap:clamp(8px,2dvh,20px) 3%}
+#main .last-page .decade-pair h2{grid-column:1/-1}
+#main .last-page .decade-pair figure{grid-column:auto;margin:0;min-width:0}
+#main .last-page .decade-pair figure img{display:block;width:min(100%,60dvh);height:auto;aspect-ratio:3/2;object-fit:cover;margin:0 auto clamp(6px,1.5dvh,16px);border:1px solid #463725;box-sizing:border-box}
+#main .last-page .decade-pair figcaption{font-size:clamp(1.05rem,1.4vw,1.3rem);line-height:1.35}
+.decade-pair figcaption b{font:800 .93em/1.2 system-ui;color:#215344;margin-right:5px}
+@media(max-width:680px) and (orientation:portrait){
+ #main .last-page .coda.decade-pair{display:flex;align-items:stretch;gap:14px}
+ #main .last-page .decade-pair figure img{width:min(100%,32dvh)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #main .last-page .decade-pair figure img{width:min(100%,42dvh)}
+ #main .last-page .decade-pair figcaption{font-size:1rem;line-height:1.16}
+ #main .last-page .decade-pair h2{font-size:1.35rem}
+ #main .last-page .end-nav{margin-top:6px}
+}

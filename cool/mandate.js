@@ -14,7 +14,23 @@ export function lockReason(s,id){
  if(id==='h-collab.2')return s.flags.review_commissioned?'You chose to test one season first.':s.flags.board_veto?'You kept final approval at Vauclair. The label wants equal say.':'The board rejected shared control. You can still offer one season.';
  if(id==='h-hire.1')return picked(s,'h-board-review.2')?'You limited the shortlist to established designers.':'The board rejected your request to interview him.';
 }
+export function rivalWeek(s){
+ return s.current==='h-stake'&&s.flags.separate_showcase&&!picked(s,'h-collab.2');
+}
+const investment={
+ 'h-stake.1':{l:'Buy control and keep your own show',o:'You control the budget. The founders sell in your stores and decline the joint preview.'},
+ 'h-stake.2':{l:'Buy a minority stake and hold the joint preview',o:'You buy a minority stake. The founders host a preview of both collections between shows.'},
+ 'h-stake.3':{l:'Pass on the deal and skip the preview',o:'The founders keep the label and look for another investor. They show their collection on their own.'}
+};
+export function terms(s,id){
+ return rivalWeek(s)?investment[id]:meetingOptions[id];
+}
 export function houseLines(s,lines){
+ if(rivalWeek(s))return [
+  ['INVESTMENT DIRECTOR','Three buyers cancelled. The showcase we funded now runs a fashion week on the same dates as ours.'],
+  ['YOU','The founders want our investment. Could they bring those buyers to see us too?'],
+  ['INVESTMENT DIRECTOR','They’ll host a joint preview between shows if we let them keep creative control.']
+ ];
  const chosen=picked(s,'h-board-review.2');
  if(s.current==='h-hire'&&s.flags.restricted_mandate){
   return [['HR DIRECTOR',chosen?'You asked for two candidates from established fashion houses. Here are their portfolios.':'The board turned down your request. We have two candidates left.'],...lines.slice(1,4),['HR DIRECTOR',chosen?'I’ll let the independent designer know you decided against an interview.':'I’ll tell the independent designer why the board declined the interview.']];

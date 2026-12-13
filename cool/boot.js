@@ -1,5 +1,5 @@
 // Keep a useful, accessible message if an application module cannot be fetched.
-import('./app.js?v=084').catch(error=>{
+import('./app.js?v=085').catch(error=>{
  const main=document.getElementById('main');
  main.replaceChildren();
  const panel=document.createElement('section');panel.className='paper';
