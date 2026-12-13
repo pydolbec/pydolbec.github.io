@@ -20,7 +20,7 @@ const OTS = (() => {
  }
  function tick(story,s,y){ for(const [yr,event] of Object.entries(story.market)) if(+yr<=y&&!s.market.some(x=>x.year===+yr))s.market.push({year:+yr,event,original:event});s.year=y;
   const current=s.market.at(-1);
-  if(current){const news=headline(s);s.market[s.market.length-1]={...current,event:news||current.original};} }
+  if(current){const news=headline(s,s.finished&&s.role==='street'?ending(story,s).title:null);s.market[s.market.length-1]={...current,event:news||current.original};} }
  function next(story,s){
   const slots=story.slots[s.role];
   for(let i=s.cursor+1;i<slots.length;i++) {
@@ -46,7 +46,7 @@ const OTS = (() => {
   });
  }
  function dialogue(story,s){
-  const sc=story.scenes[s.current];const v=(sc.variants||[]).find(v=>matches(s,v.when));let lines=v?.replace||[...(v?.prepend?[v.prepend]:[]),...sc.dialogue];
+  const sc=story.scenes[s.current];const v=(sc.variants||[]).find(v=>matches(s,v.when));let lines=[...(v?.prepend?[v.prepend]:[]),...(v?.replace||sc.dialogue)];
   if(s.flags.maya_departed&&sc.year>=2015&&sc.id!=='crew-credit')lines=lines.map(([who,say])=>[who==='MAYA'?'STUDIO MANAGER':who,say]);
   if(s.role==='house'&&sc.memory){
    const remembered=sc.memory.filter(group=>group.some(v=>matches(s,v.when))).map(group=>group.find(v=>matches(s,v.when)).line);

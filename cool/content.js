@@ -1569,7 +1569,7 @@ export const story = {
             }
           },
           "reason": "You need some cash to ask your distributor to change the deal.",
-          "o": "You pay the distributor for permission to sell these six pieces through Vauclair. Your partners keep their rights to the shared designs.",
+          "o": "You pay the distributor $1,000 for permission to sell these six pieces through Vauclair.",
           "visibleWhen": {
             "flags": [
               "exclusive_distribution"
@@ -1960,7 +1960,7 @@ export const story = {
             "au": -3
           },
           "f": "sold",
-          "o": "The buyer owns 51% of the label and controls the business. Any designs you excluded from the sale stay with your partners.",
+          "o": "The buyer owns 51% of the label and controls the business.",
           "id": "stake.1",
           "requires": {
             "any": [
@@ -1995,7 +1995,7 @@ export const story = {
           "e": {
             "$": 4
           },
-          "o": "The investor owns a smaller share. You keep the final say on designs, subject to your promises to partners.",
+          "o": "The investor owns a smaller share. You keep the final say on your own designs.",
           "id": "stake.2",
           "finance": {
             "reason": "Minority investment proceeds available for the business",
@@ -2145,7 +2145,7 @@ export const story = {
           "e": {
             "$": -2
           },
-          "o": "Three designers join your team, including Lina. You select two prints for the next collection.",
+          "o": "Three designers join your team, including Lina. You choose two prints and promise to put each designer’s name on their work.",
           "f": "commissioning_authority",
           "requires": {
             "min": {
@@ -2589,7 +2589,7 @@ export const story = {
             "co": 1,
             "ex": -2
           },
-          "o": "The hoodies and sneakers earn a good profit. A private client asks why the sneakers are next to the handmade gowns.",
+          "o": "The hoodies and sneakers earn a good profit. A private client asks why there’s a hoodie next to a handmade gown.",
           "id": "h-sweatshirt.1"
         },
         {
@@ -2957,7 +2957,7 @@ export const story = {
             "co": 3
           },
           "f": "hired",
-          "o": "The press wants the first interview. The new director asks for the keys to the workroom.",
+          "o": "The press wants the first interview.",
           "id": "h-hire.1",
           "requires": {
             "any": [
@@ -4480,6 +4480,123 @@ export const story = {
       "source": "new fictional episode",
       "act": 4,
       "variants": [
+        {
+          "when": {
+            "flags": [
+              "artist_agreement"
+            ],
+            "picked": [
+              "forward.3"
+            ]
+          },
+          "replace": [
+            [
+              "ASSISTANT",
+              "Lina sent me these. She follows the illustrator who posted this drawing last spring. Look at our shirt."
+            ],
+            [
+              "YOU",
+              "Did anyone ask the illustrator?"
+            ],
+            [
+              "ASSISTANT",
+              "They say we didn’t. Here’s what Lina wrote. “When you hired me, you said we’d all get credit for our work.”"
+            ],
+            [
+              "YOU",
+              "We can pay the illustrator today. If we reprint the shirts with their name, we lose the order."
+            ]
+          ],
+          "prepend": [
+            "YOU",
+            "Ines made us sign a credit agreement years ago. Do we have anything like that with this illustrator?"
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "copy.2",
+              "forward.3"
+            ]
+          },
+          "replace": [
+            [
+              "ASSISTANT",
+              "Lina sent me these. She follows the illustrator who posted this drawing last spring. Look at our shirt."
+            ],
+            [
+              "YOU",
+              "Did anyone ask the illustrator?"
+            ],
+            [
+              "ASSISTANT",
+              "They say we didn’t. Here’s what Lina wrote. “When you hired me, you said we’d all get credit for our work.”"
+            ],
+            [
+              "YOU",
+              "We can pay the illustrator today. If we reprint the shirts with their name, we lose the order."
+            ]
+          ],
+          "prepend": [
+            "YOU",
+            "I remember what it cost me just to get a lawyer to read my letter."
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "copy.1",
+              "forward.3"
+            ]
+          },
+          "replace": [
+            [
+              "ASSISTANT",
+              "Lina sent me these. She follows the illustrator who posted this drawing last spring. Look at our shirt."
+            ],
+            [
+              "YOU",
+              "Did anyone ask the illustrator?"
+            ],
+            [
+              "ASSISTANT",
+              "They say we didn’t. Here’s what Lina wrote. “When you hired me, you said we’d all get credit for our work.”"
+            ],
+            [
+              "YOU",
+              "We can pay the illustrator today. If we reprint the shirts with their name, we lose the order."
+            ]
+          ],
+          "prepend": [
+            "YOU",
+            "My phone hasn’t stopped buzzing. Who put those two pictures up?"
+          ]
+        },
+        {
+          "when": {
+            "picked": [
+              "forward.3"
+            ]
+          },
+          "replace": [
+            [
+              "ASSISTANT",
+              "Lina sent me these. She follows the illustrator who posted this drawing last spring. Look at our shirt."
+            ],
+            [
+              "YOU",
+              "Did anyone ask the illustrator?"
+            ],
+            [
+              "ASSISTANT",
+              "They say we didn’t. Here’s what Lina wrote. “When you hired me, you said we’d all get credit for our work.”"
+            ],
+            [
+              "YOU",
+              "We can pay the illustrator today. If we reprint the shirts with their name, we lose the order."
+            ]
+          ]
+        },
         {
           "when": {
             "flags": [

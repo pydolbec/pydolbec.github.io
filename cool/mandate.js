@@ -53,7 +53,21 @@ export function houseLines(s,lines){
 
 
 // Headlines report events already present in this story. They never predict a later choice.
-export function headline(s){
+const closingNews={
+ 'A house of your own':'Ten years on, the label draws fashion buyers and longtime fans to its latest collection',
+ 'Luxury streetwear, on your terms':'Independent label wins orders from fashion buyers and keeps its original following',
+ 'Still streetwear':'Ten years after the first run, regulars still turn up for new releases',
+ 'Fashion without a home':'Critics praise the latest collection as early fans drift away',
+ 'Lost in between':'Independent label struggles to find steady demand for its next collection',
+ 'Cashed out':'Majority owner now has the deciding vote on the label’s future',
+ 'A different kind of career':'Designer takes on paid commissions as the label stays on hold',
+ 'Inside the house':'Vauclair keeps a tight rein on its menswear director’s next collection',
+ 'You changed the house':'Vauclair gives its menswear team more room to experiment with the house style'
+};
+export function headline(s,endingTitle){
+ if(endingTitle)return closingNews[endingTitle];
+ if(s.current==='reverse-rope')return s.flags.cd?'Illustrator challenges Vauclair over a print on its new shirt':'Illustrator questions the use of a drawing on an independent label’s shirt';
+ if(s.current==='access-rope')return 'A new generation of designers looks for a first meeting with fashion buyers';
  const f=s.flags,has=id=>picked(s,id);
  if(s.role==='house'){
   if(f.house_redress)return 'Vauclair reprints the poppy campaign with the illustrator’s name';

@@ -102,7 +102,7 @@ const responses={
  'h-committee.2':[
   wary('What if buyers start choosing their show over ours?'),
   supports('We keep our place on the calendar.'),
-  supports('Separate dates give us breathing room.')],
+  supports('With the shows on different days, we have time for a final fitting.')],
  'h-committee.3':[
   against('Buyers keep asking about designers we excluded.'),
   supports('The established houses still set the standards.'),
@@ -130,7 +130,7 @@ const responses={
  'h-collab.1':[
   supports('Let’s invite their customers back for our collection.'),
   supports('We can test both names together.'),
-  wary('Two approvals for every sample?')],
+  wary('How many samples can we remake before the pop-up opens?')],
  'h-collab.2':[
   supports('Now I can tell shoppers when they’ll be back.'),
   wary('Where can clients find a jacket signed only by us?'),
@@ -296,6 +296,7 @@ export function reactions(s){
    if(s.flags.review_commissioned)lines[0]=supports('I’ll track who returns for the study you requested.');
    if(s.flags.board_veto)lines[1]=supports('Both names are on the tag. We still decide.');
    if(has('h-sweatshirt.3'))lines[2]=supports('Our new apprentices can help with the samples.');
+   else if(s.flags.board_veto)lines[2]=wary('If the board rejects a sample, who tells the designer?');
    break;
   case 'h-collab.2':
    if(has('h-sweatshirt.1'))lines[2]=wary('The hoodies already tie up our machines.');

@@ -22,7 +22,7 @@ export function panels(sc,state,textMode=false,compact=false){
  if(textMode)return `<section class="text-dialogue" aria-label="Scene dialogue">${lines.map(([w,t])=>`<p class="line"><b>${esc(w)}</b><span>${esc(t)}</span></p>`).join('')}</section>`;
  const sheet=HOUSE_ART[sc.id]||STREET_ART.scenes[sc.id];
  const variant=(sc.variants||[]).find(v=>OTS.matches(state,v.when));
- const lead=variant?.prepend&&!variant.replace?lines.slice(0,1):[];
+ const lead=variant?.prepend?lines.slice(0,1):[];
  const count=variant?.replace?variant.replace.length:sc.dialogue.length;
  const body=lines.slice(lead.length,lead.length+count),tail=lines.slice(lead.length+count);
  let arts;

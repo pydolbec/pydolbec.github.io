@@ -63,14 +63,14 @@ const voices={
  'h-archive':['The makers','One maker brings a younger designer to the opening.','A maker asks for a visitor pass to see their own work.'],
  'h-paris':['The buyers','A buyer pencils an unofficial show into the lunch break.','A new label gets its first order on the walk between shows.','The critic asks to interview designers who have never been invited.'],
  'h-sweatshirt':['Next season','The hoodie order takes up the last free cutting table.','Marketing keeps a seat at the table for a label with a small following.','The workshop director circles two apprentices’ names on the rota.'],
- 'h-committee':['The applicants','A designer asks to see the reasons for a refusal.','Buyers ask if the two shows can run on different days.','Three labels share a cab to an independent venue.'],
+ 'h-committee':['The applicants','A designer asks to see the reasons for a refusal.','A buyer circles both dates on her calendar. “I can make both shows.”','Three labels share a cab to an independent venue.'],
  'h-official':['The shop floor','A regular puts her name down for the autumn preview.','The shop keeps the names of people who came back twice.','A buyer uses the gap between shows to try a rival label.'],
  'h-collab':['The flagship','A shopper asks where to find the guest label once the pop-up closes.','A buyer asks to be called when the next joint collection arrives.','Your buyer shows you the rival’s ads featuring the label you turned down.'],
  'h-bomber':['The fitting room','The fittings sell out.','A group of friends walks in to try the street line together.'],
  'h-hire':['Inside the workshop','The veteran leaves the welcome lunch early. The cutters ask who will approve changes to their patterns.','The cutters pin up the veteran’s first sketch before lunch.','The new hire asks for more time with the sample makers.'],
  'h-codes':['At the cutting table','The director redraws the shoulder to match Vauclair’s original pattern.','The cutters unpick a sample to test the new line.'],
  'h-workshop':['The next fitting','Two signatures appear on the revised pattern.','The head cutter sends the sleeve back for another fitting.','The director signs the sleeve off. Training starts Monday.'],
- 'h-stake':['The founders','The founders send their next budget to your board.','The founders send an invitation to the preview. The design brief stays in their studio.','They take their samples to another meeting.'],
+ 'h-stake':['The founders','The founders send their next budget to your board.','The founders send you the sales figures. They keep next season’s sketches in their studio.','They take their samples to another meeting.'],
  'h-story':['Recruitment','Three magazines want the director on their covers.','The first applicant from a school you’ve never visited sends in her work.'],
  'h-drops':['The workroom','A separate team packs the small release while the cutters finish the coats.','The cutters have the whole season to finish the embroidery.'],
  'h-final-rope':['The illustrator','The artist asks for a copy of the revised proof.','The fee clears. The public credits stay as they were.','The artist posts the date of the original sketch.']
@@ -169,7 +169,11 @@ export function coda(s,mode){
   has(s,'copy.1')?'You posted your shirt beside a photo from Vauclair’s runway. People shared the comparison across the forums.':
   has(s,'copy.2')?'You had a lawyer write to Vauclair about your print. The house denied copying it.':
   'When Vauclair used your print, you answered with a new shirt. It sold out by Sunday.';
- const after=access?followUp(s,id):'';
+ const after=access?followUp(s,id):has(s,'forward.3')?({
+  'reverse-rope.1':'Lina pins the new tag above the drawing table.',
+  'reverse-rope.2':'Lina asks, “How will the next client find the illustrator?”',
+  'reverse-rope.3':'Lina brings you her own prints. “Can we check the credits on mine?”'
+ })[id]:'';
  const caption=access?'You and Maya print the first shirts in the basement.':'The basement print beside a photograph of the same design on Vauclair’s runway.';
  const opening=mode?'':'<img class="then-print" src="'+OPENING_ART[first]+'" alt="'+caption+'">';
  const closing=picture(group,Number(id.split('.')[1])-1,alt,mode);

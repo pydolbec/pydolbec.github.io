@@ -181,6 +181,14 @@ export function action(s,id,base){
 }
 export function recordedAction(s,h){return action(s,h.choice,h.label)}
 export function outcome(s,h){
+ // The distributor deal precedes any buyout. Keep its account accurate in the Journal.
+ const f=s.flags;
+ if(h.choice==='collab.4'&&(f.rafi_partner||f.shared_credit||f.collective_credit))return h.outcome+' Your partners keep their rights to the shared designs.';
+ if(h.choice==='stake.1'||h.choice==='stake.2'){
+  if(f.rights_ringfenced)return h.outcome+' The shared designs stay outside the sale. Your partners keep their rights.';
+  if(f.partner_consent)return h.outcome+' The designers who sold you their rights still get credit for their work.';
+  if(f.rafi_partner||f.shared_credit||f.collective_credit)return h.outcome+' Your partners still have a say in the shared designs.';
+ }
  if(h.choice==='collab.2')return s.flags.collab?'Vauclair agrees. Both names will appear on the main collection every season.':'Vauclair turns down the permanent deal and withdraws the one-season offer.';
  if(h.choice==='heritage.2')return (h.effects.au||0)>0?'The cutters agree to try a looser shoulder.':'The workshop director rejects the looser cut and asks you to keep the original shoulder.';
  if(h.choice==='offer.2'&&s.flags.rights_preserved)return 'The chair puts the contract away. Your partners keep their rights and the label remains independent.';

@@ -51,23 +51,69 @@ export const explanations={
     "text": "Both audiences came back. The house renewed the collection under an established leader."
   }
 };
-export function historyWithScores(s){
+// Replay only alternatives that were available with this player's own agreements and budget.
+function finalChoice(s,before,h){
+ const title=OTS.ending(story,s).title, r=s.resources;
+ const options=OTS.choices(story,before).filter(c=>c.available&&c.id!==h.choice);
+ const keys=s.role==='house'?['co','ex']:['cr','cm'];
+ const names={co:'cultural relevance',ex:'exclusivity',cr:'street recognition',cm:'fashion recognition'};
+ const alternatives=[];
+ for(const option of options){
+  const other=structuredClone(before);
+  OTS.choose(story,other,option.id);
+  const alternative=OTS.ending(story,other).title;
+  if(alternative===title)continue;
+  const a=other.resources;
+  const crossed=keys.filter(k=>(r[k]>=6)!==(a[k]>=6));
+  const difference=crossed.length?crossed.map(k=>names[k]+' would have been '+a[k]+' instead of '+r[k]).join(' and '):
+   'your combined recognition would have been '+(a.cr+a.cm)+' instead of '+(r.cr+r.cm);
+  const distance=keys.reduce((n,k)=>n+Math.abs(r[k]-a[k]),0);
+  const text='You chose “'+h.label+'”. With “'+option.l+'”, '+difference+'. That would have led to “'+alternative+'”.';
+  alternatives.push({choice:option.id,title:alternative,distance,text});
+ }
+ return alternatives.sort((a,b)=>a.distance-b.distance)[0];
+}
+function relevance(s,before,after,h){
+ const f=s.flags,r=s.resources,a=before.resources,b=after.resources;
+ if(s.role==='street'){
+  if(f.cd)return h.choice==='offer.1'||h.scene==='heritage'?100:Math.abs(b.au-a.au);
+  if(f.sold||f.paused_label){
+   const key=f.sold?'sold':'paused_label';
+   if(!before.flags[key]&&after.flags[key])return 100;
+  }
+ }else if(r.co>=6&&r.ex>=6){
+  if(f.hired&&['joint_council','director_mandate','atelier_veto'].some(k=>!before.flags[k]&&after.flags[k]))return 100;
+  if(!f.hired&&f.board_veto&&h.choice==='h-coalition.3')return 100;
+  if(h.scene==='h-hire')return 80;
+ }
+ const keys=s.role==='house'?['co','ex']:['cr','cm'];
+ let score=0;
+ for(const k of keys){
+  const toward=(b[k]-a[k])*(r[k]>=6?1:-1);
+  if(toward>0)score+=toward;
+  if((a[k]>=6)!==(b[k]>=6)&&(b[k]>=6)===(r[k]>=6))score+=10;
+ }
+ if(s.role==='street'&&r.cr>=6&&r.cm>=6&&
+    (a.cr+a.cm>=18)!==(b.cr+b.cm>=18)&&(b.cr+b.cm>=18)===(r.cr+r.cm>=18))score+=15;
+ return score;
+}
+export function historyWithScores(s,examples=false){
  const role=s.role,keys=role==='house'?['co','ex','ct']:['cm','cr','au'];
  const steps=[];const replay=OTS.init(story,role,s.name);
  for(const h of s.history){const before=structuredClone(replay);OTS.choose(story,replay,h.choice);
-  const decisive=['cd','sold','paused_label','joint_council','director_mandate','atelier_veto'].some(k=>!!before.flags[k]!==!!replay.flags[k]);
-  const weight=keys.reduce((sum,k)=>sum+Math.abs((replay.resources[k]||0)-(before.resources[k]||0)),0)+(decisive?20:0);
+  const alternative=examples&&replay.finished&&!h.transition?finalChoice(s,before,h):undefined;
+  const weight=alternative?200:relevance(s,before,replay,h);
   const changes=(role==='house'?keys:[...keys,'st','$']).filter(k=>replay.resources[k]!==before.resources[k]).map(k=>{
    const label={co:'Cultural relevance',ex:'Exclusivity',ct:'Control',cm:'Fashion recognition',cr:'Street recognition',au:'Creative freedom',st:'Status', '$':'Budget'}[k];
    const format=n=>k==='$'?'$'+(n*1000).toLocaleString('en-US'):n;
    return label+' '+format(before.resources[k])+' → '+format(replay.resources[k]);
   });
-  steps.push({...h,changes,weight,index:steps.length});
+  steps.push({...h,changes,weight,alternative,index:steps.length});
  }
  return steps;
 }
 export function evidenceFor(s){
- return historyWithScores(s).filter(h=>!h.transition).toSorted((a,b)=>b.weight-a.weight||b.index-a.index).slice(0,2).toSorted((a,b)=>a.index-b.index);
+ return historyWithScores(s,true).filter(h=>!h.transition).toSorted((a,b)=>b.weight-a.weight||b.index-a.index).slice(0,2).toSorted((a,b)=>a.index-b.index);
 }
 
 export function endingReason(s){
