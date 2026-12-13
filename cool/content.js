@@ -2991,7 +2991,7 @@ export const story = {
           "e": {
             "co": 1
           },
-          "o": "The couture star makes the fashion pages. Younger buyers ask why you hired someone who borrows their style when you could have hired one of their designers.",
+          "o": "The couture star makes the fashion pages.",
           "id": "h-hire.3"
         }
       ],
@@ -4785,7 +4785,7 @@ export const story = {
             "co": 1,
             "ex": 1
           },
-          "o": "Buyers attend the new streetwear show. The main committee still decides who gets onto the official schedule.",
+          "o": "Buyers attend both shows. You keep your place on the Paris calendar. The new labels start planning their own fashion week.",
           "f": "separate_showcase"
         },
         {
@@ -5000,10 +5000,11 @@ export const story = {
           "l": "Fund training and give the director final approval",
           "tg": "cede",
           "e": {
-            "co": 1,
+            "co": 2,
+            "ex": -1,
             "ct": -1
           },
-          "o": "The director decides which designs go into production. You pay for the cutters to learn the new techniques.",
+          "o": "The director approves a bold new cut in one fitting. Young buyers line up. Regulars miss the old silhouette. You fund the training.",
           "f": "director_mandate",
           "requires": {
             "notFlags": [
@@ -5057,7 +5058,7 @@ export const story = {
         ],
         [
           "MARKETING DIRECTOR",
-          "Stop the presses now and we lose launch weekend. Run it and the pictures go with it."
+          "Our retailer promised a private preview tonight. Even a quick settlement means missing it."
         ],
         [
           "YOU",
@@ -5071,9 +5072,10 @@ export const story = {
           "tg": "reciprocity",
           "e": {
             "co": 1,
+            "ex": -1,
             "ct": -1
           },
-          "o": "You pay the illustrator and let them approve the credit on the posters. You miss launch weekend, but younger buyers share the corrected campaign.",
+          "o": "You pay and credit the artist. Young buyers share the new poster. The retailer gives its private preview to a rival.",
           "f": "house_redress"
         },
         {
@@ -5083,7 +5085,7 @@ export const story = {
           "e": {
             "ct": 1
           },
-          "o": "The illustrator accepts a private payment. Vauclair keeps full control of the campaign. Customers still see only the house’s name.",
+          "o": "The artist accepts a fee for the posters. The launch stays on schedule. The retailer cancels the private preview while the paperwork clears.",
           "f": "house_private"
         },
         {
@@ -5091,9 +5093,10 @@ export const story = {
           "l": "Proceed after legal review without settling",
           "tg": "reciprocity",
           "e": {
-            "co": -1
+            "co": -1,
+            "ex": 1
           },
-          "o": "The posters go up on time. The illustrator posts the original sketch. Younger buyers share the comparison and question whether Vauclair credits its artists.",
+          "o": "The private preview sells out. You stand by the design. Young buyers share the artist’s sketch beside your poster.",
           "f": "house_defend"
         }
       ],
@@ -5471,7 +5474,7 @@ export const story = {
       "dialogue": [
         [
           "STRATEGY DIRECTOR",
-          "An outsider could bring new buyers. Who would speak for Vauclair?"
+          "His streetwear label has a following. Can he win over our regulars?"
         ],
         [
           "WORKSHOP DIRECTOR",

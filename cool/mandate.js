@@ -1,11 +1,15 @@
 export const meetingOptions={
  'h-coalition.1':{l:'Try one season and ask Nora to study demand',o:'You chose a one-season trial without a vote. The founder still has to agree. Nora will study demand before the hiring decision.'},
- 'h-coalition.2':{l:'Call a vote to share creative control',o:'The board approved shared control. You can offer a permanent partnership and interview an outside designer for menswear without another vote.'},
+ 'h-coalition.2':{l:'Call a vote to share creative control',o:'The board approved shared control. You can offer a permanent partnership and interview the streetwear designer for menswear without another vote.'},
  'h-coalition.3':{l:'Keep final approval with Vauclair’s board',o:'You chose to give the board final approval over designs. You can offer one season only. No vote was needed.'},
  'h-board-review.1':{l:'Call a vote to interview the streetwear designer'},
  'h-board-review.2':{l:'Keep the shortlist to established designers',o:'You ruled out an outside candidate without calling a vote. The workshop veteran and the couture designer are still in the running.'}
 };
 const picked=(s,id)=>s.history.some(h=>h.choice===id);
+export function hireOutcome(s){
+ if(!s.flags.restricted_mandate)return 'The couture star makes the fashion pages. Young buyers ask why you passed over the streetwear designer.';
+ return picked(s,'h-board-review.2')?'The couture star makes the fashion pages. Young buyers ask why you ruled out the streetwear designer before interviews.':'The couture star makes the fashion pages. Young buyers wanted the streetwear designer, but the board blocked his interview.';
+}
 export function lockReason(s,id){
  if(id==='h-collab.2')return s.flags.review_commissioned?'You chose to test one season first.':s.flags.board_veto?'You kept final approval at Vauclair. The label wants equal say.':'The board rejected shared control. You can still offer one season.';
  if(id==='h-hire.1')return picked(s,'h-board-review.2')?'You limited the shortlist to established designers.':'The board rejected your request to interview him.';

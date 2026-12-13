@@ -17,9 +17,9 @@ export function meetingsFor(state){
    if(!entry)outcome='You haven’t called a vote. These are the directors’ concerns.';
    else if(entry.choice==='h-coalition.1')outcome='You authorized talks for one season and asked for a study of demand. The directors gave their views on shared control, but you didn’t put it to a vote.';
    else if(entry.choice==='h-coalition.3')outcome='You reserved final approval for the board. You didn’t ask the directors to share control with the label.';
-   else if(entry.choice==='h-board-review.2')outcome='You limited the search to established designers. The board didn’t need to vote on an outsider.';
+   else if(entry.choice==='h-board-review.2')outcome='You limited the search to established designers. The board didn’t need to vote on adding the streetwear designer.';
    else if(hiring)outcome=votes.passed?'The board allowed you to interview the independent designer. The appointment was still your decision.':'The board limited the shortlist to the workshop veteran and the couture designer.';
-   else outcome=votes.passed?'Both teams could approve designs. This vote also let you interview an outsider for menswear, so no separate hiring vote was needed.':'The board allowed talks for one season only. An outside hire would require a second meeting.';
+   else outcome=votes.passed?'Both teams could approve designs. This vote also let you interview the streetwear designer, so no separate hiring vote was needed.':'The board allowed talks for one season only. Adding the streetwear designer to the shortlist would require another vote.';
    meetings.push({year:then.year,subject:hiring?'Interview the streetwear designer':'Share creative control',status,outcome,positions:positions(then),proposed});
   }
   if(entry)OTS.choose(story,then,entry.choice);

@@ -24,10 +24,10 @@ export function houseEnding(original,state) {
     },
     'Subsumed, and stronger':{
       title:'New fans, old rules',
-      epilogue:'Young buyers crowd the preview. Private fittings are booked through June. The same people who ran Vauclair a decade ago still decide which designs reach the stores.'
+      epilogue:'Young buyers crowd the preview. Private fittings are booked through June. '+(state.flags.atelier_veto?'The workshop can send a design back, even when the director wants it in the shops.':'Vauclair’s established leadership still decides which designs reach the stores.')
     },
     'Transformed from within':{
-      title:'New fans, shared power',
+      title:state.flags.director_mandate?'A new creative order':'New fans, shared power',
       epilogue:'Your regular clients return for fittings and younger buyers stay for the show. '+(state.flags.director_mandate?'The cutters bring the jacket to the new director for final approval.':'The director and the workshop both have to approve the new jacket.')
     },
     'Renewed':{

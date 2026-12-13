@@ -90,6 +90,7 @@ export function feedback(s,text){
   const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
   const key=h.scene==='h-hire'||h.scene==='h-codes';
   let impact=h.carry?why:key?what:'';
+  if(h.scene==='h-hire'&&s.flags.separate_showcase&&(s.flags.hired||s.history.some(x=>x.choice==='h-collab.2')))impact='';
   if(h.choice==='h-drops.1')happened='More pieces sell at full price. The coats stay on schedule.';
   if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
   if(h.carry && ['h-story','h-drops'].includes(h.scene)){

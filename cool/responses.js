@@ -100,7 +100,7 @@ const responses={
   wary('Can we justify every rejection in public?'),
   supports('A skate designer can judge a skate collection.')],
  'h-committee.2':[
-  wary('Will buyers stay for a separate show?'),
+  wary('What if buyers start choosing their show over ours?'),
   supports('We keep our place on the calendar.'),
   supports('Separate dates give us breathing room.')],
  'h-committee.3':[
@@ -213,15 +213,15 @@ const responses={
   supports('Every coat gets hand-finished.')],
  'h-final-rope.1':[
   supports('The illustrator is sharing the new poster.'),
-  wary('Can retailers give us another launch date?'),
+  wary('Our rival got the preview we spent months arranging.'),
   supports('That signature matters to everyone in my workshop.')],
  'h-final-rope.2':[
   wary('Who do we say drew it?'),
-  supports('We settled in time for launch.'),
+  supports('We kept launch day, even if we lost the preview.'),
   against('My team would want credit too.')],
  'h-final-rope.3':[
   against('Customers want the poster taken down.'),
-  wary('Our lawyers approved it. Our clients have questions.'),
+  wary('The preview sold out. The artist’s claim still worries me.'),
   against('Who’ll trust us with a sketch now?')]
 };
 
@@ -324,7 +324,9 @@ export function reactions(s){
    if(has('h-sweatshirt.3'))lines[2]=supports('Our apprentices already know their new director.');
    break;
   case 'h-hire.3':
-   if(has('h-committee.1'))lines[0]=wary('Street designers help pick our shows. When will one lead a collection?');
+   if(has('h-board-review.2'))lines[0]=wary('You limited the search. Will young buyers give him a chance?');
+   else if(s.flags.restricted_mandate)lines[0]=wary('I wish the board had let us interview the streetwear designer.');
+   else if(has('h-committee.1'))lines[0]=wary('Street designers help pick our shows. When will one lead a collection?');
    break;
   case 'h-codes.1':
    if(has('h-street-look.3'))lines[1]=supports('You kept that classic runway cut alive. So will he.');
@@ -376,6 +378,10 @@ export function reactions(s){
    if(has('h-street-look.1'))lines[1]=against('Another copying dispute. Did we learn nothing from that hoodie?');
    else if(has('h-monogram.1'))lines[1]=against('We threatened skaters over our initials. Why ignore this artist’s claim?');
    break;
+ }
+ if(h.scene==='h-stake'&&s.flags.separate_showcase&&h.carry)lines[1]=wary('We kept our slot in Paris. Now their show is taking our audience.');
+ if(h.scene==='h-hire'&&s.flags.separate_showcase&&(s.flags.hired||has('h-collab.2'))){
+  lines[0]=supports(h.choice==='h-hire.1'?'He knows the buyers who go to the showcase.':'Our partner can introduce him to the showcase crowd.');
  }
  return lines;
 }

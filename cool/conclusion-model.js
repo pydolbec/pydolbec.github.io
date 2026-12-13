@@ -41,8 +41,11 @@ export const explanations={
   "New fans, old rules": {
     "text": "The collection drew younger buyers and kept its prestige. Vauclair’s established leadership kept the final say."
   },
+  "A new creative order": {
+      "text": "You kept both audiences and gave the streetwear designer final approval over menswear. The workshop advises him."
+    },
   "New fans, shared power": {
-    "text": "Existing clients and new buyers both found something to wear. The new menswear director gained a say in which designs reach the shops."
+    "text": "Existing clients and new buyers both found something to wear. The new director and the workshop must both approve every design."
   },
   "Back in fashion": {
     "text": "Both audiences came back. The house renewed the collection under an established leader."

@@ -145,3 +145,9 @@ body #main .paper.chair-effect.paired{
  #main .close-review.mini .judgement{display:flex}
  #main .close-review.mini .closing-art .plate{width:min(100%,62dvh)}
 }
+
+@media (min-width:851px) and (max-width:1300px){
+ body[data-role=house]:has(.more-page:not([hidden])) .mast .toolbar{gap:1px}
+ body[data-role=house]:has(.more-page:not([hidden])) .mast .toolbar button{padding-inline:6px}
+ body[data-role=house]:has(.more-page:not([hidden])) .mast .board-faces{display:none}
+}

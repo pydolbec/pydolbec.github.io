@@ -12,7 +12,7 @@ const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 export function background(s,other,text){
  const sc=story.scenes[s.current],market=s.market.at(-1);
  const previous=echo(s,other,text).replace('<details>','<details open>');
- return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(sc.setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. To interview an outsider, you need the board’s approval. The final appointment is yours.':sc.setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
+ return '<div class="background"><div class="eyebrow">'+s.year+' · '+esc(sc.location)+'</div>'+(sc.setup?'<p>'+esc(sc.id==='h-board-review'?'The menswear director is leaving. Vauclair’s board must approve adding the streetwear designer to the shortlist. The final appointment is yours.':sc.setup)+'</p>':'')+previous+(market?'<h3>The fashion world</h3><p>'+esc(market.event)+'</p>':'')+'<h3>Full conversation</h3>'+panels(sc,s,true)+'</div>';
 }
 export function page(s,other,text){
  const sc=story.scenes[s.current],choices=OTS.choices(story,s);

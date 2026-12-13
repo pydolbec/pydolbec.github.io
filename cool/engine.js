@@ -1,4 +1,4 @@
-import {houseLines,lockReason,meetingOptions} from './mandate.js';
+import {houseLines,lockReason,meetingOptions,hireOutcome} from './mandate.js';
 /* Off the Street next: deterministic authored-scene engine, prototype 0.4. */
 import {houseEnding} from './house.js';
 const OTS = (() => {
@@ -66,6 +66,20 @@ const OTS = (() => {
     carry??={key,base:e[key]||0,before:s.resources[key],now:outcome,items:[]};
     carry.items.push({points,label,text});e[key]=(e[key]||0)+points;
     outcome+=' '+text;
+   }
+   if(id==='h-hire.3')outcome=hireOutcome(s);
+   // The rival calendar affects attendance after the last eligibility check, including the 2019 investment.
+   if(sc.id==='h-hire'&&s.flags.separate_showcase&&(id==='h-hire.1'||did('h-collab.2'))){
+    outcome+=id==='h-hire.1'?' The streetwear director brings buyers from the separate showcase to your show.':' Your permanent partner brings buyers from the separate showcase to your show.';
+   }
+   if(sc.id==='h-stake'&&s.flags.separate_showcase&&!did('h-collab.2')){
+    earlier('co',-3,'Rival calendar','The showcase you funded now runs its own fashion week. Young buyers skip your show for theirs.');
+   }
+   if(id==='h-final-rope.1'&&(s.flags.archive_dialogue||did('h-street-look.2')))
+    earlier('co',1,'Public credit',s.flags.archive_dialogue?'The skateboard makers you credited share the corrected poster.':'The skate designer you paid speaks up for you.');
+   if(id==='h-final-rope.3'){
+    if(did('h-monogram.1'))earlier('co',-1,'Double standard','Skaters repost your demand that they stop using Vauclair’s initials. They ask why the artist deserves less protection.');
+    else if(did('h-street-look.1'))earlier('co',-1,'Hoodie dispute','Skaters post the old hoodie comparison alongside the poppy. A second dispute costs you their trust.');
    }
    if(id==='h-sweatshirt.1'&&(did('h-street-look.2')||s.flags.archive_dialogue))earlier('co',1,'Guest designers','Designers you worked with bring their own customers to the launch.');
    if(id==='h-bomber.1'&&s.flags.shared_outlet_identity)earlier('ex',-1,'Outlet logo','Two retailers cut orders over your discount logo.');
@@ -145,7 +159,7 @@ const OTS = (() => {
   if(f.partner_consent)changes.push('Your partners sold you their rights to the shared designs and kept their credits.');
   if(f.rotating_jury||f.showroom_lottery)changes.push('Your showroom used new selection rules to give more designers a chance to meet buyers.');
   if(f.showroom_gatekeeping)changes.push('Your showroom favored established sellers to cover its costs. Some new designers were left outside.');
-  if(f.restricted_mandate)changes.push('The board kept its old hiring rules.');
+  if(f.restricted_mandate)changes.push(s.history.some(h=>h.choice==='h-board-review.2')?'You limited interviews to established fashion designers.':'The board refused to interview the streetwear designer.');
   if(f.renewed_mandate)changes.push('The board let you consider a streetwear designer for the job. The workshop gained a seat at design reviews.');
   if(f.distributor_exception)changes.push('You paid the distributor for permission to sell one collection through Vauclair.');
   if(f.shared_redress||f.house_redress)changes.push('You delayed the launch to credit and pay the illustrator.');

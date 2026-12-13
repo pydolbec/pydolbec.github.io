@@ -15,19 +15,19 @@ const problems={
  'h-archive':['The names on the wall','You bought the skateboards. Should the people who designed them tell their own story in your exhibition?'],
  'h-paris':['A place on the calendar','If a young label takes the slot before yours, which show will the buyers remember?'],
  'h-sweatshirt':['One investment this year','Should you invest in new products, save for a partnership or pay for machines and training?'],
- 'h-committee':['Who gets a vote?','An invitation lasts a season. A seat on the committee could change every list that follows.'],
+ 'h-committee':['Who gets a vote?','A shared calendar gives street designers a vote. A separate show protects your slot, but could draw buyers away.'],
  'h-official':['A calendar under pressure','Your buyers want something between shows. What can you learn from a short run?'],
  'h-coalition':['Count the votes','Marketing needs one ally. Will the directors trust both teams to approve the work?'],
  'h-collab':['Two names on the label','A pop-up protects the Vauclair name. A permanent line gives new buyers a reason to return. Which matters more?'],
  'h-bomber':['A jacket for whom?','One client wants a private fitting. A queue outside wants a jacket they can take home today.'],
  'h-board-review':['Reopen the search','To open the search, you need Marketing and one other director.'],
- 'h-hire':['The veteran’s desk','Who can attract new customers without losing the trust of your workshop?'],
+ 'h-hire':['The shortlist','Who can attract new customers without losing the trust of your workshop?'],
  'h-codes':['The line of a shoulder','Which details must survive the director’s first collection?'],
  'h-stake':['A stake in another label','The founders want to sell in your shops. How much of their business do you want to own?'],
- 'h-workshop':['The last signature','If the director and the workshop disagree, who decides which clothes get made?'],
+ 'h-workshop':['The last signature','With final approval, the director can move fast. Will regular clients recognize the clothes?'],
  'h-story':['Who follows the director?','A campaign can make one career famous. What would give another designer a way in?'],
  'h-drops':['Two speeds in one workshop','Can the shop have something new next month while the cutters finish winter coats?'],
- 'h-final-rope':['Before the posters go up','The illustrator wants credit and payment. Do you delay the launch to settle the dispute?']
+ 'h-final-rope':['Before the posters go up','Delay to give credit, settle privately to launch on time, or defend the print and keep tonight’s exclusive preview?']
 };
 export function houseChallenge(s){
  if(s.role!=='house')return '';
@@ -40,9 +40,13 @@ export function houseChallenge(s){
   'h-workshop':f.codes_lock?'You protected the signature cuts. Who shares approval with the workshop?':'',
   'h-codes':has(s,'h-sweatshirt.3')?'Your new apprentices can reproduce the old shoulder in a different cut. How much freedom will you give the director?':'',
   'h-drops':has(s,'h-official.2')?'The buyers from your trial left their numbers. What can you offer them between shows?':'',
-  'h-hire':f.joint_mandate?'The 2017 vote let you interview an outsider. Who should lead menswear?':has(s,'h-board-review.2')?'You limited the search to established designers. Who gets the job?':f.restricted_mandate?'The board refused the outside interview. Which of the two remaining candidates can bring in new buyers?':'The board approved the interview. Who should lead menswear?',
+  'h-hire':f.joint_mandate?'The 2017 vote let you interview the streetwear designer. Who should lead menswear?':has(s,'h-board-review.2')?'You limited the search to established designers. Who gets the job?':f.restricted_mandate?'The board refused to interview the streetwear designer. Which of the two remaining candidates can bring in new buyers?':'The board approved the interview. Who should lead menswear?',
   'h-story':f.open_criteria?'Street designers now sit on the committee. Who could they reach with a scholarship call?':''
  };
+ if(s.current==='h-hire'&&f.separate_showcase&&!has(s,'h-collab.2')){
+  changes['h-hire']=f.restricted_mandate?(has(s,'h-board-review.2')?'You limited the shortlist.':'The board blocked the streetwear candidate.')+' The showcase you funded now competes for buyers. Who can win them back?':'Your separate showcase now competes for buyers. The streetwear designer could bring them back. Who should lead?';
+ }
+ if(s.current==='h-stake'&&f.separate_showcase&&!has(s,'h-collab.2'))changes['h-stake']='Your showcase has become a rival fashion week. The label wants investment. How much control do you want in return?';
  return '<aside class="culture-context" aria-label="Cultural relevance"><div class="eyebrow">The house’s central challenge</div><h2>'+title+'</h2><p>'+(changes[s.current]||detail)+'</p></aside>';
 }
 const voices={
@@ -69,7 +73,7 @@ const voices={
 export function houseReceipt(s,h){
  let [source,...comments]=voices[h.scene]||['The board'];
  const f=s.flags;
- const comment=h.scene==='h-coalition'?f.joint_mandate?'You can offer a permanent place on the main line and consider an outside hire.':f.review_commissioned?'You can offer one season. The founder still has to agree.':f.board_veto?'The board keeps its veto. Strategy will hold you to it at the next vote.':'You can offer one season. Hiring a streetwear designer to lead menswear will take another vote.':h.scene==='h-board-review'?f.renewed_mandate?'All three portfolios go back on the table.':'HR crosses the independent designer off the shortlist.':comments[Number(h.choice.split('.')[1])-1];
+ const comment=h.scene==='h-coalition'?f.joint_mandate?'You can offer a permanent place on the main line and interview the streetwear designer.':f.review_commissioned?'You can offer one season. The founder still has to agree.':f.board_veto?'The board keeps its veto. Strategy will hold you to it at the next vote.':'You can offer one season. Hiring a streetwear designer to lead menswear will take another vote.':h.scene==='h-board-review'?f.renewed_mandate?'All three portfolios go back on the table.':'HR crosses the independent designer off the shortlist.':comments[Number(h.choice.split('.')[1])-1];
  return '<aside class="culture-context" aria-label="Cultural consequence"><strong>'+source+' · '+houseStanding(s.resources).label+'</strong><p>'+comment+'</p></aside>';
 }
 
@@ -137,8 +141,8 @@ const last={
  'reverse-rope.2':['portrait','A fee without a credit','An agreement changes hands across a desk beside the disputed portrait.','You pay the illustrator on Friday. On Saturday a customer asks who drew the face on the shirt. The shop assistant turns the tag over twice. Only your label’s name is there.'],
  'reverse-rope.3':['portrait','The illustrator goes public','The illustrator watches people photograph the display of printed shirts.','The illustrator posts a photo of the original sketch beside your shirt. A shop that stocks the shirt calls you. “Who did you hire to draw this?”'],
  'h-final-rope.1':['poppy','A credit on the campaign','The illustrator checks the poppy artwork beside the stopped press.','You delay the launch by a weekend to add the illustrator’s name to the posters. A week later, a Vauclair client calls to ask if the illustrator takes commissions.'],
- 'h-final-rope.2':['poppy','Who gets credit in the archive?','The executive passes a settlement envelope across the desk.','Vauclair pays the illustrator privately. When a student asks who drew the poppy, the archivist checks the campaign records. Only Vauclair is listed.'],
- 'h-final-rope.3':['poppy','The disputed poppy','An artist holds the poppy sketch up to a full-size campaign poster.','You run the campaign. By noon the board has seen the artist’s sketch beside your poster. A director asks, “What did we tell the press when that small label accused us of copying in 2010?”']
+ 'h-final-rope.2':['poppy','Who gets credit in the archive?','The executive passes a settlement envelope across the desk.','The retailer opens on schedule. A student asks who drew the poppy. The archivist checks the campaign records. Only Vauclair is listed.'],
+ 'h-final-rope.3':['poppy','The disputed poppy','An artist holds the poppy sketch up to a full-size campaign poster.','At the sold-out preview, a guest holds up the artist’s sketch beside your poster. A director asks, “What did we tell the press when that small label accused us of copying in 2010?”']
 };
 export function coda(s,mode){
  const id=s.history.at(-1).choice,[group,title,alt,line]=last[id];

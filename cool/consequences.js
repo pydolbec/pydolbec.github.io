@@ -32,7 +32,7 @@ const notes={
 'Training another pair of hands gives the senior cutters time to teach their techniques.|Colette will back shared production. The new cutters can also preserve the house’s signature shoulder.'],
 'h-committee':[
 'Applicants now help decide the entry rules.|These designers can introduce scholarship candidates outside the usual schools.',
-'A separate show gives new labels space without changing who selects the main lineup.|Colette can plan the extra work and will back a partnership.',
+'A separate show gives new labels space without changing who selects the main lineup.|Colette can plan for a partnership. The separate calendar could grow into a rival event.',
 'The same people still control access to the official shows.|The committee keeps its authority while buyers make their own discoveries.'],
 'h-official':[
 'Clients can plan their fittings, but new buyers have to wait between shows.|Nora has less evidence that the house understands younger buyers.',
@@ -40,7 +40,7 @@ const notes={
 'Your team has no new sales figures between collections.|Rival houses get a season’s head start testing demand.'],
 'h-coalition':[
 'You can approve a trial on your own. You also asked Nora to study demand.|The label’s founder still has to agree. You’ll have fresh evidence for the hiring vote.',
-'Marketing and a second director agreed to share authority.|You can offer a permanent partnership and interview an outsider without another vote.',
+'Marketing and a second director agreed to share authority.|You can offer a permanent partnership and interview the streetwear designer without another vote.',
 'You kept the final decision with the board.|André will resist giving up that authority at the hiring vote.'],
 'h-collab':[
 'The agreement ends after a single collection.|You get one season to turn the label’s customers into returning clients.',
@@ -50,7 +50,7 @@ const notes={
 'Private fittings and a limited supply keep the jacket scarce.|André has a new reason for clients to make a private appointment.',
 'The lower price puts the jacket within reach of more buyers.|Nora gains new customers. Private clients see more people wearing their jacket.'],
 'h-board-review':[
-'Nora and a second director agreed to consider someone from outside high fashion.|The streetwear designer joins the shortlist. You still choose who gets the job.',
+'Nora and a second director agreed to interview the streetwear designer.|The streetwear designer joins the shortlist. You still choose who gets the job.',
 'You restricted the shortlist to established fashion careers.|You can hire the workshop veteran or the couture designer.'],
 'h-hire':[
 'The new director brings a following from outside the house.|Colette and the new director will need to agree on how much of the old cut to keep.',
@@ -75,8 +75,8 @@ const notes={
 'The entire team stays on the seasonal collection.|Clients get the traditional finish. They wait until the next season to buy.'],
 'h-final-rope':[
 'You stopped production long enough to change the poster and pay the artist.|People can now trace the image to the person who drew it.',
-'The agreement covers payment without a change to the poster.|The illustrator earns a fee. Only Vauclair receives public credit.',
-'Legal clearance did nothing to settle who drew the original.|The illustrator’s post gives customers a second version of the story.'],
+'The fee settles the claim in time for launch, but the preview falls through.|The illustrator earns a fee. Only Vauclair receives public credit.',
+'Defending the print kept the exclusive preview. The artist still disputes the credit.|The illustrator’s post gives customers a second version of the story.'],
 copy:[
 'Posting the two images gave people a way to check who printed it first.|A magazine wants the story. You get to decide whose names it prints.',
 'Challenging Vauclair gave its lawyers a reason to examine your own logo.|You now have two claims to resolve and less cash to spend on them.',
@@ -214,9 +214,9 @@ export function consequence(s,h){
  const [key,i]=h.choice.split('.');
  let [why,impact]=notes[key][Number(i)-1].split('|');
  const f=s.flags,has=id=>s.history.some(x=>x.choice===id);
- if(h.choice==='h-coalition.2'&&!f.joint_mandate) [why,impact]=['Shared approval needs Marketing and one more director.','You can negotiate for one season. Hiring an outsider will take another vote.'];
+ if(h.choice==='h-coalition.2'&&!f.joint_mandate) [why,impact]=['Shared approval needs Marketing and one more director.','You can negotiate for one season. Interviewing the streetwear designer will take another vote.'];
  if(h.choice==='h-board-review.1'&&!f.renewed_mandate) [why,impact]=['An open search requires Marketing and a second director.','Only the workshop veteran and the couture designer remain eligible.'];
- if(h.choice==='h-hire.1') why=f.joint_mandate?'Your 2017 agreement already gave you authority to interview an outsider.':'The board’s hiring vote put the independent designer on your shortlist.';
+ if(h.choice==='h-hire.1') why=f.joint_mandate?'Your 2017 agreement already gave you authority to interview the streetwear designer.':'The board’s hiring vote put the independent designer on your shortlist.';
  if(h.choice==='h-collab.2')why='The board agreed to shared control before you met the founder.';
  if(h.choice==='paris.1'&&!f.credible_runway)[why,impact]=['The label hadn’t built enough street recognition to persuade the critics.','The runway brings no orders to pay for the next collection.'];
  if(h.choice==='post.1'&&h.effects.cr===3)why='People recognized your label from Rafi’s tour. They passed the photograph along.';

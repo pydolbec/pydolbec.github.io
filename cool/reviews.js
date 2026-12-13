@@ -49,7 +49,7 @@ export function reviewCopy(s){
    const [n,a,c]=positions(s);
    return ['Should you share creative control?',
     take('h-sweatshirt','You put hoodies in the boutiques. Younger shoppers came in, but some longtime clients questioned the change.','You set aside handbag and perfume profits. Nora can afford a slow launch.','Your new machines and apprentices give Colette room for another collection.'),
-    take('h-committee','Independent labels now help choose who shows in Paris. They can introduce you to designers your recruiters miss.','The separate showcase brings buyers to new labels while the old committee keeps control of the calendar.','You kept the committee closed. Buyers began finding designers outside the official shows.'),
+    take('h-committee','Independent labels now help choose who shows in Paris. They can introduce you to designers your recruiters miss.','Your separate show protects your slot. As its designers plan their own fashion week, a partnership could keep buyers close.','You kept the committee closed. Buyers began finding designers outside the official shows.'),
     'Tomorrow the board meets. '+(n.yes?'Nora sees demand. ':'Nora doubts enough buyers will come. ')+(a.yes?'André trusts the house’s reputation. ':'André fears losing exclusivity. ')+(c.yes?'Colette can take on the work.':'Colette’s workshop is full.')];
   }
   return ['How you led Vauclair',...assessments(s).map(item=>item.line)];

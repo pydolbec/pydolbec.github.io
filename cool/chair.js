@@ -26,5 +26,7 @@ export function mandate(s){
 export function boardResult(s,text){
  const m=meetingsFor(s).at(-1);
  if(!m?.proposed)return '';
- return '<aside class="meet-first roll-call"><h2>'+m.subject+' · '+m.status+'</h2><div class="roster">'+m.positions.map(({name,job,yes,why},i)=>'<div>'+(text?'':head(i))+'<p><b>'+name+' · '+job+' <span class="stance '+(yes?'for':'against')+'">'+(yes?'Yes':'No')+'</span></b>“'+why+'”</p></div>').join('')+'</div></aside>';
+ const votes=m.positions.filter(p=>p.yes).length;
+ const tally='· '+votes+' yes, '+(3-votes)+' no';
+ return '<aside class="meet-first roll-call"><h2>'+m.subject+' · '+m.status+' '+tally+'</h2><div class="roster">'+m.positions.map(({name,job,yes,why},i)=>'<div>'+(text?'':head(i))+'<p><b>'+name+' · '+job+' <span class="stance '+(yes?'for':'against')+'">'+(yes?'Yes':'No')+'</span></b>“'+why+'”</p></div>').join('')+'</div></aside>';
 }
