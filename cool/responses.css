@@ -1,0 +1,99 @@
+body #main .paper.chair-effect.paired{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+ gap:clamp(20px,3.3vw,48px);
+}
+#main .chair-effect .effect-body{min-width:0}
+#main .responses{background:#efdebfc4;border:1px solid #bc9e71;border-radius:6px;overflow:hidden}
+#main .responses h2{
+ margin:0;display:block;background:#183e36;color:#ffedcd;
+ font:bold 1.35rem/1.18 Georgia,serif;text-transform:none;letter-spacing:0;padding:12px 20px;
+}
+#main .responses .opinion{
+ display:flex;align-items:center;gap:16px;margin:0 18px;padding:18px 2px;
+ --ink:#44504c;--surface:#dcd9cd;
+}
+#main .responses .opinion+.opinion{border-top:1px solid #bca578aa}
+#main .responses [data-tone="Supportive"]{--ink:#174e3f;--surface:#c8ddc2}
+#main .responses [data-tone="Concerned"]{--ink:#784008;--surface:#f7d395}
+#main .responses [data-tone="Opposed"]{--ink:#852e23;--surface:#eec2ad}
+#main .opinion .portrait{width:clamp(52px,5.1vw,76px);box-shadow:0 0 0 2px #9c7247}
+#main .opinion>div{flex:1;min-width:0}
+#main .opinion .who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;font:1.05rem/1.2 system-ui}
+#main .who b{color:#174438}
+#main .who span{background:var(--surface);color:var(--ink);font-size:.94rem;font-weight:700;padding:3px 8px;border-radius:4px}
+#main .opinion p{font:1.19rem/1.24 Georgia,serif;margin-top:5px}
+#main .chair-effect .house-still,#dialog .house-still{margin:8px auto 14px;width:min(100%,46dvh);max-width:430px}
+#main .house-still .still,#dialog .house-still .still{display:block;width:100%;height:auto;margin:0}
+#dialog .house-still .plate{width:100%;aspect-ratio:3/2;overflow:hidden;position:relative}
+#dialog .house-still .plate img{display:block;width:200%;max-width:none;height:auto;position:absolute;left:var(--pos-x);top:var(--pos-y)}
+#main .chair-effect.trim .house-still{width:min(100%,33dvh)}
+#main .chair-effect.mini .house-still{width:min(100%,25dvh)}
+@media(max-width:1100px),(max-height:700px){
+ #main .responses .opinion{gap:11px;padding:12px 0;margin:0 13px}
+ #main .opinion .portrait{width:48px}
+ #main .opinion p{font-size:1.1rem}
+ #main .who b{font-size:1rem}
+}
+@media(max-width:850px) and (orientation:portrait){
+ body #main .paper.chair-effect.paired{display:flex;gap:9px}
+ #main .chair-effect .effect-body{display:contents}
+ #main .chair-effect .effect-item,#main .chair-effect .movement,#main .chair-effect h1,#main .chair-effect .echo-line{margin:0}
+ #main .chair-effect .effect-controls{order:3;margin:1px 0 0}
+ #main .chair-effect .house-still{width:min(55%,24dvh);margin:0 auto}
+ #main .responses h2{font-size:1.12rem;padding:7px 12px}
+ #main .opinion .who{gap:3px}
+ #main .responses .opinion{padding:9px 0;margin:0 10px;gap:8px}
+ #main .opinion .portrait{width:37px}
+ #main .who span{padding:2px 5px;font-size:.86rem}
+ #main .opinion p{font-size:1.02rem;line-height:1.18;margin-top:3px}
+ #main .chair-effect .movement{font-size:.93rem;gap:4px}
+ #main .chair-effect .movement span{padding:4px 6px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body #main .paper.chair-effect.paired{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+ #main .responses h2{font-size:1.09rem;padding:5px 10px}
+ #main .responses .opinion{padding:7px 0;margin:0 10px;gap:9px}
+ #main .opinion .portrait{width:40px}
+ #main .opinion .who{gap:3px;font-size:.94rem;line-height:1.1}
+ #main .opinion p{font-size:1rem;line-height:1.14;margin-top:3px}
+ #main .who b{font-size:.94rem}
+ #main .who span{font-size:.85rem;padding:2px 5px}
+ #main .chair-effect .house-still{width:31dvh;float:left;margin:3px 9px 4px 0}
+ #main .chair-effect .movement{clear:both}
+ #main .chair-effect .effect-controls{gap:6px}
+ #main .chair-effect .effect-controls button{padding-inline:8px}
+ #main .chair-effect.trim .opinion{padding:5px 0}
+ #main .chair-effect.mini .responses h2{display:none}
+ #main .chair-effect.mini .house-still{width:23dvh}
+ #main .chair-effect .roll-call .portrait{display:block;width:32px}
+}
+@media(max-width:730px) and (orientation:landscape){
+ #main .responses .opinion{gap:7px;margin:0 7px}
+ #main .opinion .portrait{width:30px}
+ #main .who b{font-size:.88rem}
+ #main .who span{padding:1px 3px;font-size:.8rem}
+}
+
+
+#main .responses h2 small{display:block;margin-top:3px;font:normal 1rem/1.2 system-ui;color:#f6e8cf}
+@media(max-height:540px) and (orientation:landscape){
+ #main .responses h2 small{font-size:.89rem}
+}
+
+@media(max-width:850px) and (orientation:portrait){
+ #main .chair-effect.mini .house-still{width:min(38%,15dvh);margin:0 auto}
+ #main .chair-effect.mini .opinion{padding-block:6px}
+ #main .chair-effect.mini .roll-call{padding:8px;order:initial}
+ #main .chair-effect.mini .roll-call h2{font-size:1.15rem}
+ #main .chair-effect.mini .roster{gap:7px;margin:6px 0 0}
+ #main .chair-effect.mini .roster p{font-size:1rem;line-height:1.16}
+ #main .chair-effect.mini .roster .portrait{width:36px}
+ #main .chair-effect.mini .roster>div{gap:8px}
+ body #main .paper.chair-effect.paired.mini{gap:6px}
+}
+
+@media(max-width:730px) and (max-height:540px) and (orientation:landscape){
+ body #main .paper.chair-effect.paired.mini{padding-block:5px}
+ #main .chair-effect.mini .effect-controls{margin-top:4px}
+ #main .chair-effect.mini .echo-line{margin-block:3px}
+}

@@ -134,7 +134,7 @@ main.addEventListener('click',event=>{
    fitSheet();main.querySelector('.'+({lead:'ending-lead',last:'last-page',more:'more-page'})[dest]+' button')?.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
   }else if(b.dataset.board==='votes')openDialog('What the directors think',hearing(state,textMode));
   else if(b.dataset.board==='guide')openBoard();
-  else if(b.dataset.receipt)openDialog(state.role==='house'?'The response at Vauclair':'Your budget',receiptDetail(state));
+  else if(b.dataset.receipt)openDialog(state.role==='house'?'The response at Vauclair':'Your budget',receiptDetail(state,textMode));
   else if(b.hasAttribute('data-continue-review')&&phase==='review')scene();
   else if(b.dataset.context)openDialog(story.scenes[state.current].title,background(state,saved(opposite(state.role))?.state,textMode));
   else if(b.dataset.step)fitScene(main,Number(b.dataset.step));

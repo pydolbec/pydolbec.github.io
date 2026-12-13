@@ -2,16 +2,16 @@ import {OTS} from './engine.js';
 import {story} from './content.js';
 import {consequence} from './consequences.js';
 import {interlude,houseReceipt,streetAfter} from './voices.js';
-import {movement,reply,boardResult} from './chair.js';
-import {directors} from './directors.js';
+import {movement,boardResult} from './chair.js';
+import {boardResponse} from './responses.js';
 import {period,plate} from './reviews.js';
 import {money,signedMoney,outcome,turnText,receipt,recordedAction} from './street-finance.js';
 
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const reactions={
- 'h-sweatshirt.1':[0,'A young shopper holds up a hoodie as a couture client watches.','Nora · Marketing','She came in for the hoodie. It’s her first time in this shop.','André · Strategy','Our best client asked if she’ll see our logo on every street corner.'],
+ 'h-sweatshirt.1':[0,'A young shopper holds up a hoodie as a couture client watches.'],
  'shelf.2':[1,'A queue stretches down the street outside the pop-up.','A customer','We came for the DJ. Where do we buy those shirts?','A retail buyer','Could your team do this in our store next spring?'],
- 'h-sweatshirt.3':[2,'The head cutter guides an apprentice at a new sewing machine.','Apprentice','Can I try the shoulder on the next one?','Colette · Workshop','Yes. I finally have time to show you how I do it.'],
+ 'h-sweatshirt.3':[2,'The head cutter guides an apprentice at a new sewing machine.'],
  'post.1':[3,'The studio crew wraps the last hoodie in brown paper.','Studio assistant','That’s the last parcel. What do we send the critic?','You','A photo. We’ve sold the one in their size.']
 };
 const existing={
@@ -27,18 +27,25 @@ const existing={
 const quote=([who,line])=>'<p><b>'+who+'</b> “'+line+'”</p>';
 function illustration(s,h,text){
  const shot=reactions[h.choice];
+ if(s.role==='house'){
+  if(text)return '';
+  const image=shot?plate(shot[0],shot[1],true):interlude(s,h,false);
+  return image?'<figure class="house-still">'+image+'</figure>':'';
+ }
  if(shot)return '<figure class="reaction">'+(text?'':plate(shot[0],shot[1],true))+'<figcaption>'+quote(shot.slice(2,4))+quote(shot.slice(4))+'</figcaption></figure>';
  const img=interlude(s,h,text),speech=existing[h.choice];
  if(!img&&!speech)return '';
  return '<figure class="reaction">'+img+(speech?'<figcaption>'+quote(speech)+'</figcaption>':'')+'</figure>';
 }
-export function receiptDetail(s){
+export function receiptDetail(s,text=false){
  const h=s.history.at(-1);
- return '<div class="account"><p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
+ const art=s.role==='house'?illustration(s,h,text):'';
+ const guest=s.role==='house'&&existing[h.choice]?quote(existing[h.choice]):'';
+ return '<div class="account">'+art+guest+'<p>'+turnText(s,h)+'</p>'+streetAfter(s,h)+(s.role==='house'?houseReceipt(s,h):receipt(s,h))+'</div>';
 }
 export function feedback(s,text){
- const h=s.history.at(-1),home=s.role==='house',first=h.scene==='h-outlets';
- let side=first?'<aside class="meet-first"><h2>Your three directors</h2><p>Your choices today will shape what these directors support in 2017.</p>'+directors(s,text,true)+'</aside>':illustration(s,h,text);
+ const h=s.history.at(-1),home=s.role==='house';
+ const art=illustration(s,h,text);
  const parts=consequence(s,h);
  let happened=h.carry?.now||outcome(s,h);
  if(h.choice==='h-sweatshirt.1')happened='The new line makes a profit. A private client asks why there’s a hoodie next to a handmade gown.';
@@ -50,12 +57,12 @@ export function feedback(s,text){
  const concise={
  'h-outlets.2':'Private clients book fittings again. Younger shoppers still walk past.',
  'h-outlet-pressure.1':'Boutique clients can now tell the two lines apart.',
- 'h-outlet-pressure.2':'The outlets keep selling. Colette asks how exclusive a half-price monogram can be.',
+ 'h-outlet-pressure.2':'The same initials now appear on full-price bags and discounted ones. Outlet sales hold up.',
  'h-board-review.2':'HR sets aside the independent designer’s portfolio.',
  'h-coalition.1':'Vauclair agrees to a one-season trial and a study of demand.',
  'h-coalition.3':'The board retains final approval over the designs.',
  'h-hire.1':'Reporters call before the new director has even seen his desk.',
- 'h-committee.1':'Established houses must publish their criteria for admitting a label.',
+ 'h-committee.1':'Streetwear designers gain a vote. The committee has to publish its selection rules.',
  'h-sweatshirt.2':'You put the profits from bags and perfume into a partnership fund.',
  'h-stake.1':'The founders bring their next budget to Vauclair.',
  'h-collab.2':'The permanent line goes ahead. Both names appear on every collection.',
@@ -79,15 +86,26 @@ export function feedback(s,text){
  if(concise[h.choice]&&!h.carry&&!['h-board-review','h-coalition'].includes(h.scene))happened=concise[h.choice];
  if(home){
   const vote=h.choice==='h-coalition.2'||h.choice==='h-board-review.1';
-  if(vote)side=boardResult(s,text);
-  else if(!side)side=reply(s,h,text);
+  const side=vote?boardResult(s,text):boardResponse(s,text);
   const next=period(s)!==-1?'Review '+['2010–13','2014–16','2017–20'][period(s)]:'Next scene';
   const key=h.scene==='h-hire'||h.scene==='h-codes';
-  const impact=h.carry?why:key?what:'';
-  return '<section class="paper effect chair-effect'+(side?' paired':'')+'"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
-   '<div class="effect-item"><p>'+esc(happened)+'</p></div>'+ (impact?'<p class="echo-line">'+esc(impact)+'</p>':'')+movement(h)+
+  let impact=h.carry?why:key?what:'';
+  if(h.choice==='h-drops.1')happened='More pieces sell at full price. The coats stay on schedule.';
+  if(h.choice==='h-story.2')happened='Students from new schools can now apply for funding.';
+  if(h.carry && ['h-story','h-drops'].includes(h.scene)){
+   const notes={
+    '2016 trial':'Buyers from the 2016 trial came back.',
+    '2017 pop-ups':'Some 2017 pop-up buyers now shop only with the other label.',
+    '2017 partnership':'The 2017 partnership still brings in new shoppers.',
+    'Committee seats':'Designers on your committee spread the word.'
+   };
+   impact='Earlier choices · '+h.carry.items.map(item=>notes[item.label]||item.text).join(' ');
+  }
+  return '<section class="paper effect chair-effect paired"><div class="effect-body"><div class="eyebrow">'+h.year+' · '+esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)+'</div><h1>'+esc(recordedAction(s,h))+'</h1>'+
+   art+'<div class="effect-item"><p>'+esc(happened)+'</p></div>'+ (impact?'<p class="echo-line">'+esc(impact)+'</p>':'')+movement(h)+
    '<div class="effect-controls"><button data-receipt="1">'+(h.carry?'See the earlier decisions':'Decision details')+'</button><button data-next>'+next+' →</button></div></div>'+side+'</section>';
  }
+ const side=art;
  const f=h.finance,d=f?f.after-f.before:0;
  const past=f?.entries.filter(e=>e.kind==='repayment'||(h.scene==='name'&&e.amount>0))||[];
  const cash=f?'<div class="delta" aria-label="Financial consequence"><b>'+(d?'Budget '+signedMoney(d):'Budget unchanged')+'</b> · Available now '+money(f.after)+(past.length?'<small>'+past.map(e=>e.reason+' '+signedMoney(e.amount)).join(' · ')+'</small>':'')+'</div>':'';
