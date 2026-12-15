@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raincheck · Umbrella simulator</title><link rel="stylesheet" href="style.css">
+</head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="umbrella" viewBox="0 0 24 24"><path d="M12 2v1m0 9v7a2.5 2.5 0 0 1-5 0"/><path d="M2 12a10.05 9 0 0 1 20 0q-2.5-1.6-5 0-2.5-1.6-5 0-2.5-1.6-5 0-2.5-1.6-5 0Z" fill="var(--gold)"/><path d="M7 12q.5-7 5-9 4.5 2 5 9"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.2"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.8 7M3 4v6h6"/></symbol>
+<symbol id="rain" viewBox="0 0 24 24"><path fill="#b8dafc" d="M6 15a5 5 0 0 1-.3-10 6.5 6.5 0 0 1 12 2 4 4 0 0 1 .3 8Z"/><path d="m8 18-1 2m6-2-1.5 4m6-4-1 2"/></symbol>
+<symbol id="side" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.9"/><path d="m8 21 4-6-1-4 2-3 3 5h3M6 13l2-4 5-1m-1 7 4 2 1 4"/></symbol>
+<symbol id="topicon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M1 12h4m14 0h4M12 19v4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8.5 6v12m7-12v12"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0C19 11 14 6 12 2Z"/><path d="M9 15q0 2 2 2.6"/></symbol>
+<symbol id="wand" viewBox="0 0 24 24"><path d="m3 18 12-12 3 3L6 21zM12 9l3 3M6 3v4M4 5h4m11 9v6m-3-3h6M19 2v3m-1.5-1.5h3"/></symbol>
+<symbol id="breeze" viewBox="0 0 24 24"><path d="M2 9h11a3 3 0 1 0-3-3m-8 7h17a2.5 2.5 0 1 0-2.5-2.5M4 17h9a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><svg><use href="#umbrella"/></svg>Raincheck</div><span class="subtitle">Umbrella simulator</span>
+  <button class="help" id="explain"><svg><use href="#info"/></svg><span>How it works</span></button>
+  <button class="reset" id="resetAll"><svg><use href="#reset"/></svg>Reset</button>
+</header>
+<main>
+<section class="live">
+  <div id="stage">
+    <canvas id="world" role="img" aria-label="Animated rain falling on a person under an adjustable umbrella on the waterfront"></canvas>
+    <div class="toolbar">
+      <div class="switcher">
+        <button id="aerial" aria-pressed="true"><svg><use href="#topicon"/></svg>Aerial</button>
+        <button id="sideView" aria-pressed="false"><svg><use href="#side"/></svg>Side view</button>
+        <button id="pov" aria-pressed="false"><svg><use href="#eye"/></svg>First person</button>
+      </div>
+      <button id="freeze" class="square" aria-label="Pause animation"><svg><use href="#pause"/></svg></button>
+      <button id="enlarge" class="square" aria-label="Expand view"><svg><use href="#expand"/></svg></button>
+    </div>
+    <div class="mapkey"><span class="wetground">Rain on ground</span><span class="safe">Sheltered</span><span class="hit">Hits you</span><button id="opacity" aria-pressed="true" title="Show or hide the canopy drawing">Canopy</button></div>
+    <div id="measure"><span></span></div>
+    <div class="scenefoot"><span><svg><use href="#breeze"/></svg><b id="motion"></b></span><button id="shelter" aria-pressed="false">Show shelter</button><span id="angle"></span></div>
+    <div class="bigControl"><label for="bigHeight">Height above head</label><input type="range" id="bigHeight" min="12" max="75"><output id="bigOutput"></output></div>
+  </div>
+  <div class="results card">
+  <section class="summary" aria-label="Exposure results">
+    <div id="ring"><strong id="score"></strong></div>
+    <div class="verdict"><h2>Rain blocked</h2><span id="state"></span></div>
+    <div class="amount"><div><svg><use href="#drop"/></svg><strong id="water"></strong></div>
+    <div>on you in <label class="select"><select id="minutes" aria-label="Exposure time"><option value="1">1 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="30">30 min</option><option value="60">60 min</option></select><svg><use href="#down"/></svg></label></div></div>
+    <div id="zones"></div>
+  </section>
+  <section id="suggest"><div><strong id="potential"></strong><span id="recommend"></span></div><button id="apply"></button></section>
+  </div>
+</section>
+<aside class="card">
+ <div class="sectionhead"><h2><svg><use href="#umbrella"/></svg>Umbrella</h2><label class="toggle"><span id="onoff">Open</span><input type="checkbox" id="open" aria-label="Open umbrella" checked><i></i></label></div>
+ <div id="canopy" class="ranges"></div>
+ <div class="sectionhead weather"><h2><svg><use href="#rain"/></svg>Weather</h2>
+ <label class="select preset"><select id="preset" aria-label="Weather preset"><option>Steady rain</option><option>Still air</option><option>Fine drizzle</option><option>Downpour</option><option>Strong wind</option><option disabled>Custom</option></select><svg><use href="#down"/></svg></label></div>
+ <div id="weather" class="ranges"></div>
+ <div class="sectionhead walker"><h2><svg><use href="#side"/></svg>Movement</h2></div>
+ <div id="pace" class="ranges"></div>
+</aside>
+<section class="card compare">
+ <div class="sectionhead"><h2>Protection by position</h2><button id="best">Best height at this tilt</button></div>
+ <p id="finding"></p>
+ <div class="plot"><div class="tiltlabels"><span>30° right</span><span>Upright</span><span>30° left</span></div><canvas id="chart" aria-label="Percentage blocked by height, from 12 to 75 cm, and tilt, from 30 degrees left to 30 degrees right"></canvas></div>
+ <div class="axis"><span>12 cm</span><span>Height above head</span><span>75 cm</span></div>
+ <div class="plotkey"><span class="point">You</span><span class="star">Best</span><span class="gradient">0% <i></i> 100% blocked</span></div>
+</section>
+</main>
+<dialog id="about"><div class="sectionhead"><h2>How it works</h2><button aria-label="Close" id="dismiss"><svg><use href="#close"/></svg></button></div>
+<p>In Aerial or Side view, the person faces right. The aerial scale adjusts to keep the entire shadow in view. Drag horizontally to tilt the umbrella left or right and vertically to change its height. You can also tap a direction or choose a position on the chart. In First person, right tilt leans ahead and left tilt leans back.</p>
+<h3>Reading the aerial map</h3>
+<p><b>Gold</b> shows the canopy from above. Tap Canopy to see through it completely. The white outline marks every path that would hit you without cover. The more of it that falls inside the green area, the better protected you are. <b>Green</b> shows the ground shielded by the umbrella. <b>Coral</b> shows where drops that strike your body would land if they continued to the pavement. <b>Blue</b> shows where rain reaches the ground. Rings illustrate impacts, sampled for visibility. The map shows instantaneous rain paths relative to you. When walking, the sheltered area moves with you.</p>
+<p>The shadow shifts downwind because a falling drop also moves sideways. At height <i>z</i>, the horizontal drift to ground level equals <i>z</i> times the relative horizontal speed divided by the fall speed. Drops can reach your feet even while your head stays fully covered.</p>
+<h3>Choosing a position</h3><p>Try best checks all 3,904 positions in 1 cm and 1° steps, at your current diameter and weather. It maximizes protection for your body. When positions tie, the suggestion favours a tilt that stays optimal across more heights, then smaller adjustments. The height is the vertical gap between the top of your head and the canopy hub. The shaft can telescope through a fixed grip 29 cm ahead of you and 1.42 m above ground. The canopy is a circular paraboloid with a depth of 34% of its radius.</p>
+<h3>How much rain gets through?</h3><p>Imagine tracing every drop that would strike you back toward the sky. The percentage whose paths cross the umbrella is <b>rain blocked</b>. The model uses a 3D curved canopy and a 1.75 m person approximated by overlapping rounded shapes, sampled on a 5 mm grid. Each drop counts only at its first contact.</p>
+<p id="comparison"></p><p>Rainfall in mm/h gives litres per square metre of horizontal area per hour. We divide each ray’s sampling area by the cosine of the rain angle to get its area on the ground. The volume is a projection for the selected time at the current settings. Pausing freezes the animation. The bars show each body region’s share of the total water reaching you. The side and first-person views are illustrations. The map and exposure figures use the calculated paths.</p>
+<h3>What counts as dry?</h3><p>Dry means zero modelled hits. For comparison, trace means less than 1 mL, damp means 1 to under 20 mL, wet means 20 to under 100 mL, and very wet means 100 mL or more. These are illustrative thresholds for water striking the body. Waterproof clothing could keep your skin dry.</p>
+<h3>Wind and drop size</h3><p>The model adds your walking speed to a headwind and subtracts a tailwind. Rain angle is measured from vertical. In Auto, larger drops fall faster using the <a href="https://journals.ametsoc.org/view/journals/atot/37/2/jtech-d-18-0026.1.xml" target="_blank" rel="noopener">Atlas et al. fall speed relation</a>. Drag fall speed to override it. Rainfall scales the water volume at a fixed angle.</p>
+<p>This is an idealized direct-rain model. Each drop travels at its selected vertical speed and moves horizontally with the steady wind along your path. All drops have the same diameter. The model ignores gusts, crosswinds, splash, runoff, evaporation, airflow around the person or canopy, the shaft, fabric absorption and motion of individual limbs. A sheltered patch may already be wet. The animated drops are a visual sample. Treat the estimates as comparisons under these assumptions, not field measurements.</p>
+</dialog>
+<script src="model.js"></script><script src="scene.js"></script><script src="art.js"></script><script src="aerial.js"></script><script src="app.js"></script>
+</body></html>
