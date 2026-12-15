@@ -140,3 +140,4 @@ function positions(q){
  return {rows,peak}
 }
 if(typeof module!=='undefined')module.exports={defaults,estimate,conditions,positions,shadowSlice,canopy,body,gripX,parts};
+globalThis.rainReference={parts,defaults};

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raincheck · Umbrella simulator</title><link rel="stylesheet" href="style.css">
+<title>Raincheck · Umbrella simulator</title><link rel="stylesheet" href="style.css?v=3">
 </head><body>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -23,10 +23,11 @@
 </defs></svg>
 <header>
   <div class="brand"><svg><use href="#umbrella"/></svg>Raincheck</div><span class="subtitle">Umbrella simulator</span>
-  <button class="help" id="explain"><svg><use href="#info"/></svg><span>How it works</span></button>
+  <button class="help" id="explain" aria-label="How it works"><svg><use href="#info"/></svg><span>How it works</span></button>
   <button class="reset" id="resetAll"><svg><use href="#reset"/></svg>Reset</button>
 </header>
 <main>
+<div class="simulator">
 <section class="live">
   <div id="stage">
     <canvas id="world" role="img" aria-label="Animated rain falling on a person under an adjustable umbrella on the waterfront"></canvas>
@@ -44,45 +45,82 @@
     <div class="scenefoot"><span><svg><use href="#breeze"/></svg><b id="motion"></b></span><button id="shelter" aria-pressed="false">Show shelter</button><span id="angle"></span></div>
     <div class="bigControl"><label for="bigHeight">Height above head</label><input type="range" id="bigHeight" min="12" max="75"><output id="bigOutput"></output></div>
   </div>
+  <div class="samplebar">
+    <b>View sample</b>
+    <label class="select"><select id="whichDrop" aria-label="Drop size shown in the scene"></select><svg><use href="#down"/></svg></label>
+    <label class="select"><select id="whichWind" aria-label="Wind shown in the scene"></select><svg><use href="#down"/></svg></label>
+    <button id="cycle" aria-pressed="false" title="Cycle through the selected wind scenarios">Cycle</button>
+  </div>
   <div class="results card">
   <section class="summary" aria-label="Exposure results">
     <div id="ring"><strong id="score"></strong></div>
-    <div class="verdict"><h2>Rain blocked</h2><span id="state"></span></div>
+    <div class="verdict"><h2>Avg. blocked</h2><span id="state"></span></div>
     <div class="amount"><div><svg><use href="#drop"/></svg><strong id="water"></strong></div>
     <div>on you in <label class="select"><select id="minutes" aria-label="Exposure time"><option value="1">1 min</option><option value="5">5 min</option><option value="10" selected>10 min</option><option value="30">30 min</option><option value="60">60 min</option></select><svg><use href="#down"/></svg></label></div></div>
     <div id="zones"></div>
   </section>
+  <button id="rangeLink"><span>Across wind scenarios</span><span id="rangeTrack"><i></i><b></b></span><strong id="variation"></strong><svg><use href="#info"/></svg></button>
   <section id="suggest"><div><strong id="potential"></strong><span id="recommend"></span></div><button id="apply"></button></section>
   </div>
 </section>
 <aside class="card">
  <div class="sectionhead"><h2><svg><use href="#umbrella"/></svg>Umbrella</h2><label class="toggle"><span id="onoff">Open</span><input type="checkbox" id="open" aria-label="Open umbrella" checked><i></i></label></div>
  <div id="canopy" class="ranges"></div>
+ <div id="heightNote" hidden></div>
  <div class="sectionhead weather"><h2><svg><use href="#rain"/></svg>Weather</h2>
- <label class="select preset"><select id="preset" aria-label="Weather preset"><option>Steady rain</option><option>Still air</option><option>Fine drizzle</option><option>Downpour</option><option>Strong wind</option><option disabled>Custom</option></select><svg><use href="#down"/></svg></label></div>
+ <label class="select preset"><select id="preset" aria-label="Weather preset"><option>Passing rain</option><option>Still air</option><option>Fine drizzle</option><option>Downpour</option><option>Strong wind</option><option>Crosswind</option><option>Original setup</option><option disabled>Custom</option></select><svg><use href="#down"/></svg></label></div>
  <div id="weather" class="ranges"></div>
- <div class="sectionhead walker"><h2><svg><use href="#side"/></svg>Movement</h2></div>
+ <div class="windsetter"><label for="bearing">Wind from</label><label class="select preset"><select id="bearing">
+ <option value="0">Right · headwind</option><option value="45">Bottom right</option><option value="90">Bottom · crosswind</option><option value="135">Bottom left</option><option value="180">Left · tailwind</option><option value="225">Top left</option><option value="270">Top · crosswind</option><option value="315">Top right</option>
+ </select><svg><use href="#down"/></svg></label></div>
+ <div id="gusts" class="ranges"></div>
+ <div class="windsetter"><label for="profile">Drop sizes</label><label class="select preset"><select id="profile"><option value="steady">Steady rain mix</option><option value="drizzle">Drizzle mix</option><option value="storm">Thunderstorm mix</option><option value="single">Single size</option></select><svg><use href="#down"/></svg></label></div>
+ <div id="distribution"><div class="sizeCaption">Average protection by drop size</div><div id="bars"></div><div id="spanLabel"></div><div id="diamLabel"></div></div>
+ <div id="single" class="ranges"></div>
+ <div class="sectionhead walker"><h2><svg><use href="#side"/></svg>Person</h2></div>
  <div id="pace" class="ranges"></div>
+ <details id="dimensions"><summary>Body &amp; grip settings</summary><div id="bodySettings" class="ranges"></div></details>
 </aside>
+</div>
+<div class="analysis">
 <section class="card compare">
  <div class="sectionhead"><h2>Protection by position</h2><button id="best">Best height at this tilt</button></div>
+ <div class="lean goals"><button id="mean" aria-pressed="true">Best average</button><button id="robust" aria-pressed="false">Best in worst wind</button></div>
  <p id="finding"></p>
- <div class="plot"><div class="tiltlabels"><span>30° right</span><span>Upright</span><span>30° left</span></div><canvas id="chart" aria-label="Percentage blocked by height, from 12 to 75 cm, and tilt, from 30 degrees left to 30 degrees right"></canvas></div>
+ <div class="plot"><div class="tiltlabels"><span>30° right</span><span>0°</span><span>30° left</span></div><canvas id="chart" aria-label="Percentage blocked by height, from 12 to 75 cm, and tilt, from 30 degrees left to 30 degrees right"></canvas></div>
  <div class="axis"><span>12 cm</span><span>Height above head</span><span>75 cm</span></div>
  <div class="plotkey"><span class="point">You</span><span class="star">Best</span><span class="gradient">0% <i></i> 100% blocked</span></div>
 </section>
+<section class="card scenarios" id="scenarios">
+ <div class="sectionhead"><h2>Changing wind</h2><button id="worst">View worst</button></div>
+ <p id="exposure"></p>
+ <div id="matrix"></div>
+ <p class="fineprint">Each row uses the full drop mix for that wind. Select a row to view an example. The range describes these scenarios only.</p>
+</section>
+<details class="card validation"><summary>Check against a real umbrella</summary>
+ <p>Use the same absorbent cover on two identical, stationary mannequins. Weigh each cover dry, then expose both side by side for the same time in the same rain. Shelter one with the umbrella. Weigh both covers again before water evaporates or runs off.</p>
+ <p>Match your settings to the test, including local wind, height and diameter. Enter the weight gained by each cover. Repeat at least three times, alternating positions. Avoid saturation and keep runoff from one setup away from the other.</p>
+ <form id="trial"><label>Uncovered (g)<input id="bare" type="number" required min="0.001" step="any"></label><label>With umbrella (g)<input id="held" type="number" required min="0" step="any"></label><button>Record</button></form>
+ <p id="trialNote"></p><div id="observations"></div>
+ <div class="trialbuttons"><button id="download">Download CSV</button><button id="removeLast">Undo last</button></div>
+ <p class="fineprint">Trials stay on this device when browser storage is available. Water retained in fabric is an approximation of direct exposure. Raincheck has not been calibrated against field data.</p>
+</details>
+</div>
 </main>
 <dialog id="about"><div class="sectionhead"><h2>How it works</h2><button aria-label="Close" id="dismiss"><svg><use href="#close"/></svg></button></div>
-<p>In Aerial or Side view, the person faces right. The aerial scale adjusts to keep the entire shadow in view. Drag horizontally to tilt the umbrella left or right and vertically to change its height. You can also tap a direction or choose a position on the chart. In First person, right tilt leans ahead and left tilt leans back.</p>
-<h3>Reading the aerial map</h3>
-<p><b>Gold</b> shows the canopy from above. Tap Canopy to see through it completely. The white outline marks every path that would hit you without cover. The more of it that falls inside the green area, the better protected you are. <b>Green</b> shows the ground shielded by the umbrella. <b>Coral</b> shows where drops that strike your body would land if they continued to the pavement. <b>Blue</b> shows where rain reaches the ground. Rings illustrate impacts, sampled for visibility. The map shows instantaneous rain paths relative to you. When walking, the sheltered area moves with you.</p>
-<p>The shadow shifts downwind because a falling drop also moves sideways. At height <i>z</i>, the horizontal drift to ground level equals <i>z</i> times the relative horizontal speed divided by the fall speed. Drops can reach your feet even while your head stays fully covered.</p>
-<h3>Choosing a position</h3><p>Try best checks all 3,904 positions in 1 cm and 1° steps, at your current diameter and weather. It maximizes protection for your body. When positions tie, the suggestion favours a tilt that stays optimal across more heights, then smaller adjustments. The height is the vertical gap between the top of your head and the canopy hub. The shaft can telescope through a fixed grip 29 cm ahead of you and 1.42 m above ground. The canopy is a circular paraboloid with a depth of 34% of its radius.</p>
-<h3>How much rain gets through?</h3><p>Imagine tracing every drop that would strike you back toward the sky. The percentage whose paths cross the umbrella is <b>rain blocked</b>. The model uses a 3D curved canopy and a 1.75 m person approximated by overlapping rounded shapes, sampled on a 5 mm grid. Each drop counts only at its first contact.</p>
-<p id="comparison"></p><p>Rainfall in mm/h gives litres per square metre of horizontal area per hour. We divide each ray’s sampling area by the cosine of the rain angle to get its area on the ground. The volume is a projection for the selected time at the current settings. Pausing freezes the animation. The bars show each body region’s share of the total water reaching you. The side and first-person views are illustrations. The map and exposure figures use the calculated paths.</p>
-<h3>What counts as dry?</h3><p>Dry means zero modelled hits. For comparison, trace means less than 1 mL, damp means 1 to under 20 mL, wet means 20 to under 100 mL, and very wet means 100 mL or more. These are illustrative thresholds for water striking the body. Waterproof clothing could keep your skin dry.</p>
-<h3>Wind and drop size</h3><p>The model adds your walking speed to a headwind and subtracts a tailwind. Rain angle is measured from vertical. In Auto, larger drops fall faster using the <a href="https://journals.ametsoc.org/view/journals/atot/37/2/jtech-d-18-0026.1.xml" target="_blank" rel="noopener">Atlas et al. fall speed relation</a>. Drag fall speed to override it. Rainfall scales the water volume at a fixed angle.</p>
-<p>This is an idealized direct-rain model. Each drop travels at its selected vertical speed and moves horizontally with the steady wind along your path. All drops have the same diameter. The model ignores gusts, crosswinds, splash, runoff, evaporation, airflow around the person or canopy, the shaft, fabric absorption and motion of individual limbs. A sheltered patch may already be wet. The animated drops are a visual sample. Treat the estimates as comparisons under these assumptions, not field measurements.</p>
+<p>Drag vertically to adjust height and horizontally to change tilt. In the aerial and side views, the person faces right. A right tilt leans ahead. Sideways tilt moves the canopy toward the top or bottom of the aerial map. Aim sets that sideways angle from the middle drop group and the central wind, up to 30°. Wind directions indicate where the wind comes from, measured clockwise from the right.</p>
+<h3>One scene, many rain paths</h3>
+<p><b>View sample</b> selects one combination of wind and drop size. The gold canopy is partly transparent. Tap Canopy to hide it. Green shows its shelter on the ground. The white outline shows the paths that would hit you without cover. Coral marks the ones getting through. Rings are an illustrative sample. In side view, Show shelter projects the full shade from the side. The first-person and side scenes are illustrations.</p>
+<p><b>Cycle</b> previews the different winds in sequence. The cycle is a visual tour. Its timing does not determine the calculations. The summary always combines all selected drops and wind conditions. The drop chart compares protection for each size over all winds. Original setup resets the body, umbrella and weather to the earlier example with uniform 2 mm drops.</p>
+<h3>Average and range</h3><p id="comparison"></p>
+<p>For each wind scenario we divide the amount intercepted by the umbrella on paths leading to your body by the amount that would otherwise reach you. The average uses total water across scenarios. We test the centre and both ends of each speed and direction range, assigning 50% to the centre and 25% to each end independently. Speeds cannot go below zero. These weights are assumptions. The extremes describe the selected scenarios, with no probability guarantee for actual weather.</p>
+<h3>How the comparison works</h3>
+<p>The chart tests 64 heights and 61 forward or backward tilts while holding sideways tilt and diameter fixed. Average maximizes total water saved. Worst wind maximizes the smallest fraction blocked in any tested wind. Gray cells indicate insufficient body clearance. A tie favours a position with better performance on the other measure, then less adjustment. The hub moves along the shaft as it rises, so height can also move the canopy sideways.</p>
+<h3>Drop sizes and physics</h3>
+<p>Mixed rain uses the <a href="https://gmd.copernicus.org/articles/7/799/2014/gmd-7-799-2014.pdf#page=6" target="_blank" rel="noopener">Marshall–Palmer and Joss distributions</a>. For diameter D in mm and rain rate R in mm/h, drop counts are proportional to exp(−a R⁻⁰·²¹ D). The slope coefficient is 4.1 for steady rain, 5.7 for drizzle and 3.0 for storms. These are empirical approximations, especially outside typical intensities.</p>
+<p>We integrate from 0.1 to 5.8 mm, weighting counts by drop volume and fall speed and normalizing to the chosen rainfall. Eleven size groups preserve water shares and average drift. Fall speeds follow <a href="https://journals.ametsoc.org/view/journals/atot/37/2/jtech-d-18-0026.1.xml" target="_blank" rel="noopener">Atlas et al.</a> above 0.6 mm and interpolate <a href="https://ceres.larc.nasa.gov/documents/STM/2013-05/13c-Cloud_group_20130506_CERES.pdf#page=30" target="_blank" rel="noopener">Gunn and Kinzer measurements</a> for smaller drops. Single size allows a speed override.</p>
+<p>Each drop follows a straight line at its fall speed, moving horizontally with the local wind relative to the walker. For each path we test the first contact with a body of overlapping ellipsoids and a finite paraboloid canopy. The depth is 34% of the radius. The grip is 33 cm below the top of the head. Each cell on the plane perpendicular to the rain has a horizontal catchment equal to its area divided by the cosine of the angle from vertical. Grid spacing is 1 cm for mixed rain and 5 mm for single drops.</p>
+<h3>What counts as dry?</h3><p>Dry means no sampled direct hits. Trace is under 1 mL, damp is 1 to under 20 mL, wet is 20 to under 100 mL and very wet is at least 100 mL. These are illustrative descriptions of water striking the body. The model excludes runoff, splashes, turbulent airflow around the umbrella, drop acceleration during gusts, changing posture, wind loads and clothing absorption. Results are uncalibrated estimates.</p>
 </dialog>
-<script src="model.js"></script><script src="scene.js"></script><script src="art.js"></script><script src="aerial.js"></script><script src="app.js"></script>
+<script src="model.js?v=3"></script><script src="weather.js?v=3"></script><script src="scene.js"></script><script src="art.js?v=3"></script><script src="aerial.js?v=3"></script><script src="sample.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>

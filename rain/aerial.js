@@ -7,9 +7,9 @@ function mapPath(pen,points,fill,stroke,w=1){
  if(fill){pen.fillStyle=fill;pen.fill()}
  if(stroke){pen.strokeStyle=stroke;pen.lineWidth=w;pen.stroke()}
 }
-function personAbove(c){
+function personAbove(c,p){
  // Vector artwork is in metres, centered on the body axis and facing +x.
- c.save();c.scale(.01,.01);c.lineCap='round';c.lineJoin='round';
+ c.save();c.scale(.01,.01*p.shoulders/54);c.lineCap='round';c.lineJoin='round';
  function el(x,y,rx,ry,color,line='#101d2e',w=1.3,angle=0){
    c.beginPath();c.ellipse(x,y,rx,ry,angle,0,2*PI);c.fillStyle=color;c.fill();
    if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke()}
@@ -28,12 +28,12 @@ function personAbove(c){
  el(-4,0,14,23,'#dd7210');
  for(let k of [-1,1]){
   c.save();c.scale(1,k);
-  let sleeve=[[-4,18],[2,21],[14,17],[23,9],[26,6]];
+  const reach=p.reach-29;let sleeve=[[-4,18],[2,21],[14+reach*.41,17],[23+reach*.83,9],[26+reach,6]];
   stroke(sleeve,'#172439',13);stroke(sleeve,'#cf670c',11);stroke(sleeve.map(([x,y])=>[x,y-1.5]),'#ffb414',8);
-  stroke([[7,21],[14,18],[21,12]],'#ffe585',1.6);
+  stroke([[7,21],[14+reach*.41,18],[21+reach*.75,12]],'#ffe585',1.6);
   el(0,20,8.5,6.5,'#ffbb16',null);
   stroke([[-6,20],[-3,23],[2,24]],'#ffe380',1.5);
-  stroke([[21,5],[29,10]],'#833b18',2.1);
+  c.translate(reach,0);stroke([[21,5],[29,10]],'#833b18',2.1);
   el(29,3.5,5,4.6,'#ffc07c');
   stroke([[30,2],[32,3]],'#ad5532',.9);
   c.restore()
@@ -49,11 +49,12 @@ function personAbove(c){
 }
 function canopyAbove(c,q){
  // The entire rim lies below the hub, so its projected centre shifts with tilt.
- const co=Math.cos(q.t),si=Math.sin(q.t),hub=q.cx,center=hub-si*q.depth,R=q.r;
- const pen=(x,y)=>[hub+x*co-si*q.depth*(x*x+y*y)/(R*R),y];
+ const co=q.nz,si=Math.hypot(q.nx,q.ny),hub=q.cx,center=hub-q.nx*q.depth,R=q.r;
+ const ang=Math.atan2(q.ny,q.nx),C=Math.cos(ang),S=Math.sin(ang);
+ const pen=(x,y)=>[hub+C*(x*co-si*q.k*(x*x+y*y))-S*y,q.cy+S*(x*co-si*q.k*(x*x+y*y))+C*y];
  const at=(a,r)=>pen(Math.cos(a)*r,Math.sin(a)*r);
  c.save();c.lineWidth=2/scaleMap;
- c.beginPath();c.moveTo(gripX,0);c.lineTo(hub,0);c.strokeStyle='#3e2914';c.lineWidth=5/scaleMap;c.stroke();c.lineWidth=2/scaleMap;c.strokeStyle='#ffd761';c.stroke();
+ c.beginPath();c.moveTo(q.gx,0);c.lineTo(hub,q.cy);c.strokeStyle='#3e2914';c.lineWidth=5/scaleMap;c.stroke();c.lineWidth=2/scaleMap;c.strokeStyle='#ffd761';c.stroke();
  for(let i=0;i<8;i++){
    let a=(i+.5)*PI/4,b=a+PI/4,pts=[];
    for(let j=0;j<15;j++)pts.push(at(a,R*j/15));
@@ -64,8 +65,8 @@ function canopyAbove(c,q){
    c.strokeStyle='#ffe58ab5';c.lineWidth=1.3/scaleMap;c.stroke();
    c.beginPath();c.arc(...at(a,R),2.8/scaleMap,0,PI*2);c.fillStyle='#ffdc69';c.fill();
  }
- c.beginPath();c.ellipse(center,0,R*co,R,0,0,2*PI);c.lineWidth=4/scaleMap;c.strokeStyle='#3328186b';c.stroke();c.strokeStyle='#ffda58';c.lineWidth=2.4/scaleMap;c.stroke();
- c.beginPath();c.arc(hub,0,5/scaleMap,0,2*PI);c.fillStyle='#ffcf39';c.strokeStyle='#422f20';c.lineWidth=1.7/scaleMap;c.fill();c.stroke();
+ c.beginPath();c.ellipse(center,q.cy-q.ny*q.depth,R*co,R,ang,0,2*PI);c.lineWidth=4/scaleMap;c.strokeStyle='#3328186b';c.stroke();c.strokeStyle='#ffda58';c.lineWidth=2.4/scaleMap;c.stroke();
+ c.beginPath();c.arc(hub,q.cy,5/scaleMap,0,2*PI);c.fillStyle='#ffcf39';c.strokeStyle='#422f20';c.lineWidth=1.7/scaleMap;c.fill();c.stroke();
  c.restore()
 }
 function makeGround(p,q,w,h,full){
@@ -74,10 +75,12 @@ function makeGround(p,q,w,h,full){
  c.setTransform(ratio,0,0,ratio,0,0);
  let lower=full?76:0;
  x0=w/2;y0=(h-lower)*.52;
- let span=shadowSlice(q,0),reach=p.open?Math.max(Math.abs(span[0]),Math.abs(span[1]),Math.abs(q.cx-q.depth*Math.sin(q.t))+q.r*Math.cos(q.t)):0;
- for(let [a,b] of q.paths)reach=Math.max(reach,Math.abs(a),Math.abs(b));
- // Keep one scale in x and y, and a fixed zoom while comparing nearby settings.
- scaleMap=Math.min((h-lower)*.57,(h-lower)*.323/q.r,w*.465/Math.max(1.36,reach));
+ const pts=capPolygon(q,'ground'),cap=capPolygon(q,'air');
+ let reach=1.36,span=.6;
+ const include=(x,y)=>{reach=Math.max(reach,Math.abs(x));span=Math.max(span,Math.abs(y))};
+ if(p.open)for(let [x,y] of pts.concat(cap))include(x,y);
+ for(let [a,b,y] of q.paths)for(let x of [a,b])include(x*q.ex-y*q.ey,x*q.ey+y*q.ex);
+ scaleMap=Math.min((h-lower)*.57,(h-lower)*.323/span,w*.465/reach);
  let S=scaleMap;
  const wash=c.createRadialGradient(x0,y0,0,x0,y0,Math.hypot(w,h)*.55);
  wash.addColorStop(0,'#315976');wash.addColorStop(.6,'#1a3c59');wash.addColorStop(1,'#0b233a');c.fillStyle=wash;c.fillRect(0,0,w,h);
@@ -99,20 +102,13 @@ function makeGround(p,q,w,h,full){
  }
  c.save();c.translate(x0,y0);c.scale(S,S);
  if(p.open){
-   // Sample the exact envelope, including non-rim tangencies.
-   let l=[],r=[];
-   for(let i=0;i<=320;i++){
-     let y=q.r*Math.sin((i/320-.5)*PI),[a,b]=shadowSlice(q,y);
-     l.push([a,y]);r.push([b,y])
-   }
-   const pts=l.concat(r.reverse());
    mapPath(c,pts,'#13c59668','#0a313f91',5/S);
    mapPath(c,pts,null,'#72f9cd',2/S)
  }
- groundBands=Array.from({length:120},()=>[]);
+ c.transform(q.ex,q.ey,-q.ey,q.ex,0,0);groundBands=new Map();
  c.beginPath();
  for(let [a,b,y,covered] of q.paths){
-   groundBands[Math.round((y+.3)/q.step-.5)].push([a,b,covered]);
+   let band=Math.floor(y/q.step);if(!groundBands.has(band))groundBands.set(band,[]);groundBands.get(band).push([a,b,covered]);
    if(!covered)c.rect(a,y-q.step*.5,b-a,q.step);
  }
  c.fillStyle='#ff7566';c.fill();
@@ -121,7 +117,7 @@ function makeGround(p,q,w,h,full){
  // catchment independently of which part is shielded by the umbrella.
  plotBody.width=mapBase.width;plotBody.height=mapBase.height;
  let a=bodyCtx;
- a.setTransform(ratio,0,0,ratio,0,0);a.translate(x0,y0);a.scale(S,S);
+ a.setTransform(ratio,0,0,ratio,0,0);a.translate(x0,y0);a.scale(S,S);a.transform(q.ex,q.ey,-q.ey,q.ex,0,0);
  a.strokeStyle='#f5fdff';a.lineWidth=3.4/S;a.lineJoin='round';
  for(let [l,r,y] of q.paths)a.strokeRect(l,y-q.step/2,r-l,q.step);
  a.globalCompositeOperation='destination-out';a.fillStyle='black';a.beginPath();
@@ -158,7 +154,7 @@ function overhead(p,q){
  const S=scaleMap;
  // A regular random sample of direct impacts per horizontal area. Previous
  // impacts advect past the observer if the person is walking.
- let drops=p.rate*1e-3/3600/(PI/6*(p.size*.001)**3);
+ let drops=p.rate*1e-3/3600/(PI/6*(q.drop*.001)**3);
  let raw=drops*.44*(w*h/S**2);
  let n=Math.min(w*h/690,Math.max(24,raw<40?raw:40+Math.sqrt(raw-40)*6)),walk=p.walk/3.6;
  for(let i=0;i<n;i++){
@@ -168,19 +164,18 @@ function overhead(p,q){
    seed=Math.imul(seed^(seed>>>15),0x846ca68b);
    seed=(seed^(seed>>>16))>>>0;
    let x=(rand()*w-x0)/S, y=(rand()*h-y0)/S;
-   let shade=p.open&&shadowSlice(q,y);
-   if(shade&&x>=shade[0]&&x<=shade[1])continue;
-   const bands=groundBands[Math.floor((y+.3)/q.step)];
-   if(bands&&bands.some(([l,r])=>x>=l&&x<=r))continue;
+   if(p.open&&Rain.intercept(q,q.ray,x,y,0))continue;
+   const bands=groundBands.get(Math.floor((y*q.ex-x*q.ey)/q.step));
+   if(bands&&bands.some(([l,r])=>x*q.ex+y*q.ey>=l&&x*q.ex+y*q.ey<=r))continue;
    let px=x0+S*(x-age*.44*walk),py=y0+S*y;
-   let r=Math.max(.8,(.004+age*.037)*Math.min(S,330)*Math.sqrt(p.size/2));
+   let r=Math.max(.8,(.004+age*.037)*Math.min(S,330)*Math.sqrt(q.drop/2));
    c.strokeStyle='rgba(144,216,255,'+(.72*(1-age))+')';c.lineWidth=1.1;
    c.beginPath();c.arc(px,py,r,0,PI*2);c.stroke();
    if(age<.43){c.fillStyle='#d6f6ffce';c.fillRect(px-1,py-1,2,2)}
    else{c.beginPath();c.arc(px,py,.51*r,0,PI*2);c.stroke()}
  }
  c.translate(x0,y0);c.scale(S,S);
- personAbove(c);
+ personAbove(c,p);
  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(plotBody,0,0);c.restore();
  if(p.open&&canopyVisible)canopyAbove(c,q);
  c.restore()

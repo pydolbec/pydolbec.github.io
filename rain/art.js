@@ -1,19 +1,13 @@
 let show=false;
 function shelter(q){
- const X=W/2+q.cx*scale,Y=floor-q.cz*scale,r=q.r*scale,h=q.depth*scale;
- const c=Math.cos(q.t),s=Math.sin(q.t),slope=q.u/q.v;
- let path=[];
- for(let i=-50;i<=50;i++){
-  let l=i*r/50,d=h*i*i/2500;
-  let x=X+c*l-s*d,y=Y+s*l+c*d;
-  path.push({x,y,end:x-(floor-y)*slope});
- }
- const left=path.reduce((a,b)=>a.end<b.end?a:b),right=path.reduce((a,b)=>a.end>b.end?a:b);
- g.save();g.beginPath();g.moveTo(left.end,floor);
- for(let j=path.indexOf(left),step=Math.sign(path.indexOf(right)-j);;j+=step){
-  const pt=path[j];g.lineTo(pt.x,pt.y);if(pt===right)break;
- }
- g.lineTo(right.end,floor);g.closePath();g.fillStyle='#ffdb4d33';g.fill();
+ // Project the edges of the three-dimensional shade in side view.
+ const cap=capPolygon(q,'side');
+ const raw=cap.map(([x,y])=>({x:W/2+x*scale,y:floor+y*scale,end:W/2+(x+y*q.u/q.v)*scale}));
+ let l=raw.reduce((a,b)=>a.end<b.end?a:b),r=raw.reduce((a,b)=>a.end>b.end?a:b);
+ const left=raw.indexOf(l),right=raw.indexOf(r);
+ g.save();g.beginPath();g.moveTo(l.end,floor);
+ for(let j=left;;j=(j+1)%raw.length){g.lineTo(raw[j].x,raw[j].y);if(j===right)break}
+ g.lineTo(r.end,floor);g.closePath();g.fillStyle='#ffdb4d33';g.fill();
  g.strokeStyle='#ffeb96';g.setLineDash([4,3]);g.stroke();g.restore()
 }
 function poly(points,c){
@@ -45,7 +39,8 @@ function person(p,q){
   g.save();g.translate(x,-h);poly([-9,-11,4,-11,8,-7,15,-5,16,-1,14,0,-10,0],ink);
   box(-9,-3,24,2,'#c2c6b6');box(-8,-10,10,5,'#613834');box(2,-7,6,3,'#92512b');box(7,-6,6,2,'#b26b40');box(2,-9,4,1,'#e8b767');g.restore()
  }
- leg(-1);leg(1);
+ g.save();g.scale(1,(p.stature-90)/85);leg(-1);leg(1);g.restore();
+ const shift=Math.round((175-p.stature)*scale/100);g.translate(0,shift);
  // Coat, hood and knapsack
  poly([-13,-128,8,-128,13,-118,15,-89,19,-72,12,-70,-21,-70,-18,-99],ink);
  poly([-12,-126,7,-126,11,-117,12,-91,16,-74,6,-72,-19,-73,-16,-99],gold);
@@ -54,13 +49,18 @@ function person(p,q){
  line(-1,-91,6,-94,shade,2);line(-1,-89,6,-92,sun);
  poly([-15,-121,-23,-118,-27,-108,-27,-88,-21,-84,-12,-85,-8,-114],ink);
  box(-24,-111,11,23,'#204053');box(-23,-114,10,6,'#355c69');box(-26,-105,8,14,ink);box(-25,-104,6,11,'#335469');box(-26,-101,7,2,'#ca7540');box(-24,-103,2,5,'#efaa50');
- let X=Math.round(q.cx*scale),Y=-Math.round(q.cz*scale),sx=Math.round(gripX*scale),sy=-129;
+ let X=Math.round(q.cx*scale),Y=-Math.round(q.cz*scale)-shift,sx=Math.round(q.gx*scale),sy=-129;
  if(p.open){
    let ex=sx-Math.round(23*Math.tan(q.t));
    line(X-1,Y,sx-1,sy,ink,4);line(sx-1,sy,ex-1,sy+23,ink,4);line(X,Y,sx,sy,'#a3b1ba',1);line(sx,sy,ex,sy+23,'#9ba6ac');
    box(ex,sy+22,9,4,ink);box(ex+6,sy+17,4,7,ink);
  }
- if(p.open){
+ if(p.open&&p.side){
+   const curve=capPolygon(q,'side',96).flatMap(([x,y])=>[x*scale,y*scale-shift]);
+   poly(curve,'#ffbe0a');
+   for(let j=0;j<curve.length;j+=2)line(curve[j],curve[j+1],curve[(j+2)%curve.length],curve[(j+3)%curve.length],ink,1);
+   line(X,Y,X-4,Y+5,'#ffde69',2);
+ }else if(p.open){
   // Dome panels are rasterized in the canopy's tilted local coordinates.
   const R=Math.round(q.r*scale),D=q.depth*scale,c=Math.cos(q.t),s=Math.sin(q.t);
   function point(x,y){return [X+x*c-y*s,Y+x*s+y*c]}
@@ -99,7 +99,7 @@ function person(p,q){
  line(-5,-93,hx+2,hy+4,gold,5);
  line(-4,-92,hx+5,hy+6,sun,2);line(-9,-112,-3,-116,sun,2);box(-11,-111,8,2,ochre);
  box(hx-4,hy+3,11,4,shade);box(hx-3,hy+3,11,2,sun);box(hx-3,hy-5,10,9,ink);box(hx-2,hy-4,8,7,'#fba565');box(hx-1,hy-4,6,2,'#ffd296');box(hx+2,hy,4,1,'#bb6744');
- seed=100+Math.floor(tNow*10);
+ g.translate(0,-shift);seed=100+Math.floor(tNow*10);
  // These are actual first contacts on the body grid.
  for(let n=0;n<Math.min(q.impacts.length,14);n++){
    const [x,z]=q.impacts[Math.floor(rand()*q.impacts.length)];
@@ -109,33 +109,30 @@ function person(p,q){
 }
 function drizzle(p,q,near){
  let dx=-Math.sin(q.a),dy=Math.cos(q.a),s=q.t;
- let n=W*(.36+Math.sqrt(p.rate)*.5)*Math.sqrt(2/p.size)*(near?.2:1);
+ let n=W*(.36+Math.sqrt(p.rate)*.5)*Math.sqrt(2/q.drop)*(near?.2:1);
  let X=W/2+q.cx*scale,Y=floor-q.cz*scale;
  let R=q.r*scale,D=q.depth*scale;
  let c=Math.cos(s),v=Math.sin(s);
- let cap=canopy(q);
+ 
  for(let i=0;i<n;i++){
    let speed=(near?1:.54)*(.67+rand()*.46)*scale;
    let x=(rand()*(W+64)-(first?0:q.u)*tNow*speed%(W+64)+W+64)%(W+64)-32;
    let y=(rand()*350+tNow*q.v*speed)%350-20;
-   let len=(2+rand()*5)*Math.sqrt(p.size/2)*(near?1.65:1)*Math.min(2,Math.hypot(q.v,q.u)/6);
+   let len=(2+rand()*5)*Math.sqrt(q.drop/2)*(near?1.65:1)*Math.min(2,Math.hypot(q.v,q.u)/6);
    if(p.open&&!first){
      let X0=(x-W/2)/scale,Z0=(floor-y)/scale;
-     let b=-Z0*dx-X0*dy,along=Z0*dy-X0*dx;
-     let gap=(along-cap(b,0))*scale;
-     if(gap<0){if(near||i%8)continue}
-     else len=Math.min(len,gap);
+     if(Rain.intercept(q,q.ray,X0,0,Z0)){if(near||i%8)continue}
    }
    if(first){
      let f=(x-W/2)/W,flow=q.u*.048;
      x=W/2+(x-W/2)*(1+flow*(y-145)/200);y+=Math.abs(f)*q.u*2;
-     line(x,y,x+f*flow*len,y+len*(1+flow*(y-150)/120),near?'#e2fbff9d':'#b5e1ff54')
+     line(x,y,x+(f*flow-q.cross/q.v)*len,y+len*(1+flow*(y-150)/120),near?'#e2fbff9d':'#b5e1ff54')
    } else line(x,y,x+dx*len,y+dy*len,near?'#e1faffac':'#b2e3ff4b')
  }
 }
 function povArt(p,q){
  if(!p.open)return;
- let x=W*.62, r=W*.75, y=Math.max(14,80+(q.t*108)-(p.height-35)*1.5+(p.width-110)*.45);
+ let x=W*(.62+q.ny*.26), r=W*.75, y=Math.max(14,80+(q.t*108)-(p.height-35)*1.5+(p.width-110)*.45);
  let hub=y-66-(p.height-35)*1.4;
  let a=x+(.1+Math.tan(q.t)*.18)*W;
  line(x-5,hub,a-5,343,ink,12);line(x-3,hub,a-3,343,'#526177',7);line(x-1,hub,a-1,343,'#95a6ae',2);
@@ -172,12 +169,12 @@ function paint(p,q){
  seed=123+Math.floor(tNow*14);
  for(let i=0;i<W*(.035+Math.sqrt(p.rate)*.025);i++){
    let x=rand()*W,y=283+rand()*76;
-   if(!first&&p.open&&Math.abs(y-floor)<8){let edge=shadowSlice(q,0),ground=(x-W/2)/scale;if(ground>=edge[0]&&ground<=edge[1])continue}
+   if(!first&&p.open&&Math.abs(y-floor)<8){if(Rain.intercept(q,q.ray,(x-W/2)/scale,0,0))continue}
    box(x,y,rand()*5+1,1,'#bceaff73');dot(x+1,y-1,'#addefdae');if(rand()<.45)dot(x+3,y-2,'#d3edffb5')
  }
  if(!first&&p.open&&show)shelter(q);
  seed=8812;drizzle(p,q,true);
- if(first){povArt(p,q);if(q.zones[0]){seed=643;for(let i=0;i<Math.min(30,q.zones[0]*2);i++){let x=rand()*W,y=rand()*300+18+(tNow*5+rand()*10)%18;oval(x,y,3,4,'#8fe0ff66');box(x-1,y-2,2,1,'#ebffffd9')}}}else person(p,q);
+ if(first){povArt(p,q);if(q.impacts.some(([x,z])=>z>q.gz+.08)){seed=643;for(let i=0;i<Math.min(30,q.zones[0]*2);i++){let x=rand()*W,y=rand()*300+18+(tNow*5+rand()*10)%18;oval(x,y,3,4,'#8fe0ff66');box(x-1,y-2,2,1,'#ebffffd9')}}}else person(p,q);
  grad(298,360,['#06172900','#05132635','#031124c9'],W);
  grad(0,75,['#03122584','#03122500'],W);
  let dpr=Math.min(2,window.devicePixelRatio||1),dw=Math.round(world.clientWidth*dpr),dh=Math.round(world.clientHeight*dpr);
