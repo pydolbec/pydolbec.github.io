@@ -9,7 +9,7 @@ from content import HOME_SEO, PAGE_DESC, SITE, UI, PUBS, TOPICS, MEDIA, COURSES,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import hashlib, unicodedata
 # GoatCounter analytics (cookieless). Set to the site code chosen at goatcounter.com; empty turns it off.
-GOATCOUNTER = ""
+GOATCOUNTER = "pydolbec"
 CSS_V = hashlib.md5(open(os.path.join(ROOT, "assets/css/site.css"), "rb").read()).hexdigest()[:8]
 LANGS = ["en", "fr"]
 e = html.escape
