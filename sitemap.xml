@@ -25,6 +25,9 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pydolbec.com/about/"/>
   </url>
   <url>
+    <loc>https://pydolbec.com/cool/</loc>
+  </url>
+  <url>
     <loc>https://pydolbec.com/media/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://pydolbec.com/media/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pydolbec.com/fr/media/"/>
@@ -35,6 +38,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://pydolbec.com/media/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pydolbec.com/fr/media/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pydolbec.com/media/"/>
+  </url>
+  <url>
+    <loc>https://pydolbec.com/rain/</loc>
   </url>
   <url>
     <loc>https://pydolbec.com/research/</loc>

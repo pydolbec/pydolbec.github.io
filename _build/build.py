@@ -8,6 +8,8 @@ from content import HOME_SEO, PAGE_DESC, SITE, UI, PUBS, TOPICS, MEDIA, COURSES,
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import hashlib, unicodedata
+# GoatCounter analytics (cookieless). Set to the site code chosen at goatcounter.com; empty turns it off.
+GOATCOUNTER = ""
 CSS_V = hashlib.md5(open(os.path.join(ROOT, "assets/css/site.css"), "rb").read()).hexdigest()[:8]
 LANGS = ["en", "fr"]
 e = html.escape
@@ -136,6 +138,12 @@ def pub_link(p):
     return f"https://doi.org/{p['doi']}" if p["doi"] else p.get("url", "#")
 
 
+def analytics():
+    if not GOATCOUNTER:
+        return ""
+    return f'<script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n'
+
+
 def head(lang, title, desc, path, img=None, ld=""):
     other = "fr" if lang == "en" else "en"
     t = UI[lang]
@@ -187,7 +195,7 @@ def head(lang, title, desc, path, img=None, ld=""):
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {ld}<link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
 <noscript><style>@media (max-width:820px){{.burger{{display:none}}.nav{{display:flex}}}}</style></noscript>
-</head>
+{analytics()}</head>
 <body id="top">
 <a class="skip" href="#main">{labels['skip']}</a>
 <header class="site-head"><div class="wrap">
@@ -714,6 +722,10 @@ def seo_files():
         paths.append(rel)
     entries = []
     for p in sorted(paths):
+        # Standalone pages (e.g. /cool/, /rain/) exist in English only: list them alone, without FR alternates.
+        if not os.path.isfile(os.path.join(ROOT, "fr", p, "index.html")):
+            entries.append(f'  <url>\n    <loc>{SITE["domain"]}{url("en", p)}</loc>\n  </url>')
+            continue
         alts = "".join(
             f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE["domain"]}{url(l, p)}"/>'
             for h, l in (("en", "en"), ("fr", "fr"), ("x-default", "en")))
