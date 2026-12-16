@@ -56,5 +56,29 @@ body[data-role="house"] .budget-head strong{white-space:normal}
 .compare-row p{margin-bottom:0}.comparison h3{margin:20px 0 8px;font-size:1.12rem}
 .different{display:inline-block;background:#27554d;color:white;padding:2px 6px;font:600 .85rem system-ui}
 #other-name{display:block;box-sizing:border-box;font-size:1rem;padding:12px;max-width:100%}
+body[data-phase=setup] #main{display:grid;align-items:center;min-height:calc(100svh - clamp(54px,7.6vh,78px))}
+body #main .story-opening{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(18px,3vw,48px);width:min(100%,1240px);padding:clamp(18px,3vw,44px)}
+#main .story-opening img{width:100%;height:auto;display:block;border:2px solid var(--ink)}
+#main .story-opening>div{min-width:0;overflow-wrap:anywhere}
+#main .story-opening .eyebrow{color:var(--accent);font:700 .82rem/1.3 system-ui;letter-spacing:.08em}
+#main .story-opening h1{margin:.2em 0 .38em;letter-spacing:-.035em;font:700 clamp(2rem,3.65vw,3.5rem)/1.04 Georgia,serif}
+#main .story-opening p{font:clamp(1.16rem,1.5vw,1.36rem)/1.38 Georgia,serif;margin:.68em 0}
+#main .story-opening button{width:auto;min-height:44px;padding:11px 22px;margin:1.3em 0 0;background:var(--jade);color:var(--cream);font:650 1.06rem/1.25 system-ui;border:0;box-shadow:none;transform:none}
+#main .story-opening button:hover{background:#0e332d}
+body[data-text-view=true] #main .story-opening{grid-template-columns:1fr;max-width:760px}
+@media(max-width:740px) and (orientation:portrait){
+ body #main .story-opening{grid-template-columns:1fr;gap:16px;padding:16px}
+ #main .story-opening img{max-height:25svh;object-fit:cover;object-position:50% 34%}
+ #main .story-opening h1{font-size:clamp(1.75rem,8vw,2.4rem)}
+ #main .story-opening p{font-size:1.1rem;line-height:1.32}
+ #main .story-opening button{margin-top:1em;width:100%;text-align:center}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body #main .story-opening{grid-template-columns:minmax(0,1fr) minmax(0,2fr);padding:12px;gap:16px}
+ #main .story-opening h1{font-size:1.65rem;margin:.1em 0}
+ #main .story-opening .eyebrow{font-size:.72rem}
+ #main .story-opening p{font-size:1rem;line-height:1.2;margin:.45em 0}
+ #main .story-opening button{font-size:1rem;min-height:40px;padding:8px 16px;margin-top:.5em}
+}
 @media(max-width:620px){.replay-note,.echo{display:block}.echo-print{max-width:100%}.replay-note button{margin-top:10px}.compare-row{grid-template-columns:1fr}.end-actions button{width:100%}.still{border-width:2px}}
 

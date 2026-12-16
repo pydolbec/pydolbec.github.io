@@ -28,7 +28,7 @@ textMode=storage.getItem('ots-text-view')==='true';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 
-let branch=null,expectedSave,pendingStart;
+let branch=null,expectedSave,pendingStart,opening;
 function resumeRole(role){
  const snapshot=storage.getItem(saveKey(role)),old=saved(role);
  if(!old)return false;
@@ -86,7 +86,7 @@ function sync(){
 }
 function finishRender(){if(persist()===false)return false;sync();fitSheet();const h=main.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}window.scrollTo({top:0,behavior:'instant'})}
 function intro(){
- branch=null; state=null;phase='intro';
+ branch=null;state=null;opening=null;phase='intro';
  const street=saved('street'),house=saved('house');
  const issues=['street','house'].map(role=>inspectSave(storage,role).issue).filter(Boolean);
  const resume=(s,role)=>s?`<button class="secondary" data-resume="${role}">Continue ${role==='street'?esc(s.state.name):'Maison Vauclair'}<small>${s.state.finished?'2020 · Your ending':s.state.year+' · '+s.state.history.length+' scene'+(s.state.history.length===1?'':'s')+' completed'}</small></button>`:'';
@@ -124,7 +124,7 @@ function reviewPage(){
  phase='review';main.innerHTML=banner()+review(state,textMode);finishRender();
 }
 function onward(){if(period(state)>=0)reviewPage();else scene()}
-function render(){if(!state)return intro();if(phase==='after')return after();if(phase==='review')return reviewPage();if(state.finished)return ending();scene()}
+function render(){if(phase==='setup')return setup();if(!state)return intro();if(phase==='after')return after();if(phase==='review')return reviewPage();if(state.finished)return ending();scene()}
 function openDialog(title,body){returnFocus=document.activeElement;dialog.scrollTop=0;dialog.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="dialog-close" data-close>Close</button></div>${body}`;dialog.showModal();dialog.querySelector('[data-close]').focus()}
 function closeDialog(){dialog.close();returnFocus?.focus()}
 function recap(show){
@@ -142,7 +142,32 @@ document.getElementById('house-pulse').addEventListener('click',e=>{
 });
 document.getElementById('board').addEventListener('click',()=>openBoard(state.history.length?'support':'guide'));
 function journal(){const canFork=state.finished&&!branch;openDialog('Decision journal',`<p>${esc(state.name)} · ${state.history.length} scene${state.history.length===1?'':'s'} · ${state.role==='house'?'<span class="journal-gauges">'+gauges(state)+'</span>':money(state.resources.$)+' available</p><p class="street-audiences">'+audience(state,false,textMode)}</p>${canFork?'<p>Choose a starting point. The original stays saved. Your replay lasts until you leave it or reload.</p>':''}${state.role==='house'?'<button class="journal-board" data-board-record="1">View board</button>':''}${obligations(state)}${completed(state).length?'<div class="journal-buttons">Reviews '+completed(state).map((name,i)=>'<button data-archive="'+i+'">'+name+'</button>').join('')+'</div><div class="journal-reviews" aria-live="polite"></div>':''}${state.history.length?state.history.map(h=>`<article class="journal-entry"><div class="eyebrow">${h.year} · ${esc(h.scene==='h-board-review'?'The menswear shortlist':story.scenes[h.scene].title)}</div><h3>${h.transition?"Story event":"Decision"} · ${esc(recordedAction(state,h))}</h3><p>${turnText(state,h)}</p>${h.finance?`<p class="journal-balance">${signedMoney(h.finance.after-h.finance.before)} · ${money(h.finance.after)} remaining</p>${lines(h)}`:''}${canFork&&!h.transition?'<button data-fork="'+state.history.indexOf(h)+'">Replay from here</button>':''}</article>`).join(''):'<p>Your first decision is still ahead of you.</p>'}`)}
-function start(role,name,snapshot){expectedSave=snapshot;branch=null;state=OTS.init(story,role,name||'Night Shift');phase='scene';scene()}
+// Keep the opening outside the decision history and leave any prior save intact until play begins.
+function start(role,name,snapshot){
+ expectedSave=snapshot;branch=null;state=null;
+ opening={role,name:name||'Night Shift'};phase='setup';setup();
+}
+function setup(){
+ const street=opening.role==='street';
+ const art=street?ACT_ONE_ART.mood[3]:ACT_ONE_ART['h-street-look'][1];
+ main.innerHTML=`<section class="paper story-opening">
+  ${textMode?'':`<img src="${art.src}" ${imageSize(art.src)} alt="${esc(art.alt)}">`}
+  <div>
+   <div class="eyebrow">2010 &middot; ${street?'Basement studio':'Paris, Vauclair headquarters'}</div>
+   ${street?`<h1>Forty shirts a week</h1>
+   <p>You and your friend Maya run <strong>${esc(opening.name)}</strong> out of a basement. Local skaters can spot your T-shirts from across the street. Fashion buyers in Paris have never heard of you.</p>
+   <p>You dream of showing a collection in Paris. For now, you and Maya watch the runway shows on a laptop while the ink dries.</p>
+   <p>Tonight, a model walks out at Maison Vauclair wearing a print you and Maya made last summer.</p>`:
+   `<h1>The Vauclair name</h1>
+   <p>You chair <strong>Maison Vauclair</strong>, a 160-year-old Paris fashion house. Your clients still come for private fittings. Their children queue for a small streetwear label’s T-shirts.</p>
+   <p>To win them over, your team copied one of the label’s prints for the runway. The designers have noticed.</p>
+   <p>Your outlets make good money selling bags with the Vauclair logo at half price. Your finance director wants twenty more outlets. How exclusive can Vauclair stay?</p>`}
+   <button data-begin="${opening.role}">${street?'Turn to Maya':'Meet the finance director'} &rarr;</button>
+  </div>
+ </section>`;
+ finishRender();
+ document.body.dataset.environment=street?'studio':'office';
+}
 function requestStart(role){pendingStart=storage.getItem(saveKey(role));const name=document.getElementById('name').value.trim().slice(0,24)||'Night Shift';if(inspectSave(storage,role).exists){openDialog('Start a new story?',`<p>This replaces the saved ${role==='street'?'streetwear':'house'} story in this browser. The other role’s story stays saved.</p><div class="dialog-actions"><button data-confirm-start="${role}" data-name="${esc(name)}">Start a new story</button><button data-close>Keep my saved story</button></div>`)}else start(role,name,pendingStart)}
 main.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b||b.disabled||(event.detail>1&&!b.dataset.step))return;
@@ -163,6 +188,9 @@ main.addEventListener('click',event=>{
   else if(b.dataset.fork!==undefined)fork(Number(b.dataset.fork));
   else if(b.dataset.switch)switchSide(b.dataset.switch);
   else if(b.dataset.start)requestStart(b.dataset.start);
+  else if(phase==='setup'&&b.dataset.begin===opening.role){
+   state=OTS.init(story,opening.role,opening.name);opening=null;scene();
+  }
   else if(b.dataset.resume){resumeRole(b.dataset.resume)}
   else if(b.dataset.transition&&phase==='scene'){
    const available=OTS.choices(story,state).filter(c=>c.available);
